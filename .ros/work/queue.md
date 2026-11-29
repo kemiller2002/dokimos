@@ -67,3 +67,4 @@
 | WI-0021 | Upgrade to echelon-current 1.42.0 (Praxis 3.25.0, Ordo 1.20.0, Forma 1.0.1 with Echelon theme 1.1.0, Folio 0.4.1) | complete |  | medium |
 | WI-0022 | INIT-012: draft architectural reliability verification requirements (RQ-DOKIMOS-ARCH-001) — automatable subset only | complete |  | medium |
 | WI-0023 | Upgrade to echelon-current 1.43.0 (Praxis 3.25.0 -> 3.26.0) | complete |  | medium |
+| WI-0024 | DOK-VC-ADV-001: coverage keeps the worst outcome for a repeated test identity (TRX theory rows, retries, reruns); supersedes PR #71 whose WI-0018 collided with main | complete |  | medium |
