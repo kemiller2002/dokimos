@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "dokimos",
-  "nextSeq": 24,
+  "nextSeq": 25,
   "items": [
     {
       "id": "DOK-WEB-001",
@@ -1142,6 +1142,27 @@
       "attachments": [],
       "createdAt": "2026-11-26T00:28:56.427Z",
       "updatedAt": "2026-11-26T00:37:35.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0024",
+      "title": "DOK-VC-ADV-001: coverage keeps the worst outcome for a repeated test identity (TRX theory rows, retries, reruns); supersedes PR #71 whose WI-0018 collided with main",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-29T08:53:37.130Z",
+      "updatedAt": "2026-11-29T08:56:01.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
