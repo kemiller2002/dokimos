@@ -1,0 +1,4 @@
+WI-0024 (DOK-VC-ADV-001) verification, 2026-11-29T08:56:01.000Z, on main a649d30 + change
+Full suite: Domain 4/4, Core 465/465, Cli 165/165 (634 total, 0 failed).
+Discrimination: with Coverage.fs reverted, Core = 461 passed / 4 failed (adversarial tests), proving the tests detect the defect.
+Toolchain: .NET SDK 10.0.404 with .NET 8 runtime.
