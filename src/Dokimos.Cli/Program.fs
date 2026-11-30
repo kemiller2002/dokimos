@@ -4,58 +4,7 @@ open System
 open System.IO
 open System.Text.Json
 open Dokimos.Core
-
-/// The result of one CLI invocation. Canonical data goes to stdout,
-/// diagnostics to stderr; the exit code is the machine-readable disposition.
-type Output =
-    { Stdout: string option
-      Stderr: string option
-      ExitCode: int }
-
-module Output =
-    let data (json: string) = { Stdout = Some json; Stderr = None; ExitCode = ExitCodes.Continue }
-
-    let dataWithCode code (json: string) = { Stdout = Some json; Stderr = None; ExitCode = code }
-
-    let error code diagnosticCode message =
-        { Stdout = None
-          Stderr = Some(Contracts.serialize (Contracts.diagnostic diagnosticCode message))
-          ExitCode = code }
-
-    let invalid diagnosticCode message = error ExitCodes.InvalidInvocation diagnosticCode message
-
-    let unavailable diagnosticCode message = error ExitCodes.EvidenceUnavailable diagnosticCode message
-
-/// `--name value` options (repeatable) and positional arguments.
-type Arguments =
-    { Positionals: string list
-      Options: Map<string, string list> }
-
-module Arguments =
-    let parse (args: string list) =
-        let rec go positionals options remaining =
-            match remaining with
-            | [] -> Ok { Positionals = List.rev positionals; Options = options |> Map.map (fun _ v -> List.rev v) }
-            | (name: string) :: value :: rest when name.StartsWith("--", StringComparison.Ordinal) && not (value.StartsWith("--", StringComparison.Ordinal)) ->
-                let key = name.Substring 2
-                go positionals (options |> Map.change key (fun existing -> Some(value :: defaultArg existing []))) rest
-            | name :: _ when name.StartsWith("--", StringComparison.Ordinal) -> Error $"option {name} requires a value"
-            | value :: rest -> go (value :: positionals) options rest
-        go [] Map.empty args
-
-    let tryOne name args = args.Options |> Map.tryFind name |> Option.bind List.tryLast
-
-    let many name args = args.Options |> Map.tryFind name |> Option.defaultValue []
-
-    let required name args =
-        match tryOne name args with
-        | Some value -> Ok value
-        | None -> Error $"missing required option --{name}"
-
-    let allowOnly (known: string list) args =
-        match args.Options |> Map.keys |> Seq.filter (fun k -> not (List.contains k known)) |> Seq.tryHead with
-        | Some unknown -> Error $"unknown option --{unknown}"
-        | None -> Ok args
+open Dokimos.Cli.CliInputs
 
 module Program =
     let options = JsonSerializerOptions(WriteIndented = true)
@@ -84,43 +33,12 @@ module Program =
         | Ok snapshot -> k snapshot
         | Error reason -> Output.unavailable (label + "-snapshot-unavailable") $"{label}: {reason}"
 
-    let private withArgs known args k =
-        match Arguments.parse args |> Result.bind (Arguments.allowOnly known) with
-        | Ok parsed -> k parsed
-        | Error message -> Output.invalid "invalid-arguments" message
-
-    let private optionalFile name args k =
-        match Arguments.tryOne name args with
-        | None -> k None
-        | Some path when File.Exists path -> k (Some(File.ReadAllText path))
-        | Some path -> Output.unavailable $"{name}-not-found" $"--{name} {path} does not exist"
-
     /// TRX inputs may be files or directories containing *.trx files.
     let private trxFiles (paths: string list) =
         paths
         |> List.collect (fun path ->
             if Directory.Exists path then Directory.EnumerateFiles(path, "*.trx", SearchOption.AllDirectories) |> Seq.sort |> Seq.toList
             else [ path ])
-
-    let version () =
-        let releaseVersion, sourceCommit = Installation.releaseOf DokimosInfo.version
-        Output.data (
-            Contracts.serialize
-                {| Contract = "dokimos.version"
-                   SchemaVersion = "1.1.0"
-                   SystemId = "dokimos"
-                   Repository = "kemiller2002/dokimos"
-                   Executable = "dokimos"
-                   CompatibilityAliases = ([]: string list)
-                   DokimosVersion = DokimosInfo.version
-                   ReleaseVersion = releaseVersion
-                   SourceCommit = sourceCommit
-                   Contracts =
-                    {| Snapshot = Contracts.supportedSnapshotSchemas
-                       Comparison = [ Contracts.ComparisonSchemaVersion ]
-                       Evaluation = [ Contracts.EvaluationSchemaVersion ]
-                       Policy = Contracts.supportedPolicySchemas |} |}
-        )
 
     let capabilities () =
         let determinism =
@@ -172,7 +90,7 @@ module Program =
             | _ -> Output.invalid "invalid-arguments" "usage: dokimos compare <before-snapshot> <after-snapshot>")
 
     let evaluate args =
-        withArgs [ "baseline"; "current"; "policy"; "at" ] args (fun parsed ->
+        withArgs [ "baseline"; "current"; "policy"; "at"; "exceptions" ] args (fun parsed ->
             match Arguments.required "baseline" parsed, Arguments.required "current" parsed, Arguments.required "policy" parsed with
             | Ok baselinePath, Ok currentPath, Ok policyPath ->
                 let asOf =
@@ -186,11 +104,12 @@ module Program =
                     match Contracts.readPolicy (File.ReadAllText policyPath) with
                     | Error reason -> Output.invalid "policy-invalid" reason
                     | Ok policy ->
+                        RatchetCommand.withGateExceptions asOf parsed policy (fun policy ->
                         readRequiredSnapshot "baseline" baselinePath (fun baseline ->
                             readRequiredSnapshot "current" currentPath (fun current ->
                                 let evaluation = Evaluation.evaluate asOf policy baseline current
                                 let dto = Contracts.evaluationDto evaluation
-                                Output.dataWithCode dto.ExitCode (Contracts.serialize dto)))
+                                Output.dataWithCode dto.ExitCode (Contracts.serialize dto))))
             | Error e, _, _
             | _, Error e, _
             | _, _, Error e -> Output.invalid "invalid-arguments" (e + "; usage: dokimos evaluate --baseline <snapshot> --current <snapshot> --policy <policy>"))
@@ -488,10 +407,15 @@ module Program =
             let root = Arguments.tryOne "root" parsed |> Option.defaultValue "."
             checksOutput command (Installation.verify (readRelative root)))
 
+    let claudeDefaults command args =
+        withArgs [ "root" ] args (fun parsed ->
+            let root = Arguments.tryOne "root" parsed |> Option.defaultValue "."
+            checksOutput command (ClaudeDefaults.verify (readRelative root)))
+
     /// Application-facing results contract: the evaluation plus stored
     /// history, projected for UIs and reports without recomputation.
     let results args =
-        withArgs [ "baseline"; "current"; "policy"; "store"; "at" ] args (fun parsed ->
+        withArgs [ "baseline"; "current"; "policy"; "store"; "at"; "exceptions" ] args (fun parsed ->
             match Arguments.required "baseline" parsed, Arguments.required "current" parsed, Arguments.required "policy" parsed with
             | Ok baselinePath, Ok currentPath, Ok policyPath ->
                 if not (File.Exists policyPath) then Output.invalid "policy-not-found" $"policy {policyPath} does not exist"
@@ -499,12 +423,13 @@ module Program =
                     match Contracts.readPolicy (File.ReadAllText policyPath) with
                     | Error reason -> Output.invalid "policy-invalid" reason
                     | Ok policy ->
+                        let asOf =
+                            Arguments.tryOne "at" parsed
+                            |> Option.bind (fun t -> match DateTimeOffset.TryParse t with | true, v -> Some v | _ -> None)
+                            |> Option.defaultValue DateTimeOffset.UtcNow
+                        RatchetCommand.withGateExceptions asOf parsed policy (fun policy ->
                         readRequiredSnapshot "baseline" baselinePath (fun baseline ->
                             readRequiredSnapshot "current" currentPath (fun current ->
-                                let asOf =
-                                    Arguments.tryOne "at" parsed
-                                    |> Option.bind (fun t -> match DateTimeOffset.TryParse t with | true, v -> Some v | _ -> None)
-                                    |> Option.defaultValue DateTimeOffset.UtcNow
                                 let evaluation = Evaluation.evaluate asOf policy baseline current
                                 let emit history = Output.data (Contracts.serialize (Results.build evaluation history))
                                 match Arguments.tryOne "store" parsed with
@@ -512,7 +437,7 @@ module Program =
                                 | Some root ->
                                     match FileSystemStore.openStore root |> Result.bind (fun store -> store.List()) with
                                     | Ok stored -> emit stored
-                                    | Error e -> storeError e))
+                                    | Error e -> storeError e)))
             | Error e, _, _
             | _, Error e, _
             | _, _, Error e -> Output.invalid "invalid-arguments" (e + "; usage: dokimos results --baseline b --current c --policy p [--store dir]"))
@@ -527,23 +452,39 @@ module Program =
               "  analyze <source-dir> [--git-history f]    raw repository analysis"
               "  snapshot <source-dir>... --repository r --revision sha [options]"
               "  compare <before-snapshot> <after-snapshot>"
-              "  evaluate --baseline b --current c --policy p"
+              "  ecir audit --manifest FILE --blueprint FILE   independent source conservation audit"
+              "  ecir recognition-audit --manifest FILE --blueprint FILE --report FILE [--decisions FILE] [--approvals FILE] [--packets DIR]   independent audit of an Ordo pattern-recognition report and its delegation packets"
+              "  construction verify ...                   independent construction verification (see `dokimos construction verify`)"
+              "  behavior verify ...                       build a candidate commit and drive its frozen oracle adapter (executes candidate code; see `dokimos behavior verify`)"
+              "  completion verify --packet F --authority F   independently verify revision-bound completion evidence"
+              "  evidence plan|record ...                  content-addressed evidence reuse, affected-test selection, and publication of passing and failing runs (see `dokimos evidence`)"
+              "  evaluate --baseline b --current c --policy p [--exceptions quality/exceptions.json]"
               "  results --baseline b --current c --policy p [--store dir]   application-facing results contract"
               "  store init|put|get|accept-baseline|baseline --store dir ..."
               "  init [--root .] [--version v] [--action-ref sha] [--source dir]...   install Dokimos into a repository"
               "  status|verify|doctor [--root .]           read-only installation health checks"
               "  upgrade [--root .] [--version v] [--action-ref sha] [--source dir]...   upgrade Dokimos-owned repository state"
               "  history [findings] --store dir [--repository r] [--metric id [--scope s]] [--file path]"
-              "exit codes: 0 continue, 1 unexpected fault, 2 invalid invocation, 3 evidence unavailable/invalid, 4 policy failure, 5 store conflict" ]
+              "  ratchet check|baseline init|baseline update|baseline diff|rules   baseline-derived change-quality ratchet (see `dokimos ratchet`)"
+              "  architecture check [--root .] [--json]   reliability architecture rules DOK-ARCH-001/005/006 (see `dokimos architecture`)"
+              "  verification compile|scaffold|coverage|probe|requirements ...   verification compiler: plan intake, test scaffolds, exact coverage, fault probes, manifest-driven requirement verification (see `dokimos verification`)"
+              "  identity [--root .] [--expected id] [--remote url]   ros.json repository identity conformance (0 consistent, 4 mismatch, 3 undetermined)"
+              "exit codes: 0 continue, 1 unexpected fault, 2 invalid invocation, 3 evidence unavailable/invalid, 4 policy failure or ratchet regression, 5 store conflict, 6 invalid or expired quality exceptions" ]
 
     /// Dispatches one invocation. Expected Dokimos outcomes are returned as
     /// values; only unexpected operational faults escape as exceptions.
     let dispatch (args: string list) =
         match args with
         | [ "version" ]
-        | [ "--version" ] -> version ()
+        | [ "--version" ] -> VersionCommand.report ()
         | [ "capabilities" ] -> capabilities ()
         | "compare" :: rest -> compare rest
+        | "ecir" :: "audit" :: rest -> EcirCommand.ecirAudit rest
+        | "ecir" :: "recognition-audit" :: rest -> EcirCommand.recognitionAudit rest
+        | "construction" :: "verify" :: rest -> ConstructionCommand.verify rest
+        | "behavior" :: "verify" :: rest -> BehaviorCommand.verify rest
+        | "completion" :: "verify" :: rest -> CompletionCommand.verify rest
+        | "evidence" :: rest -> EvidenceCommand.dispatch rest
         | "evaluate" :: rest -> evaluate rest
         | "snapshot" :: rest -> snapshot rest
         | "measure" :: rest -> measure rest
@@ -555,7 +496,12 @@ module Program =
         | "status" :: rest -> verify "status" rest
         | "verify" :: rest -> verify "verify" rest
         | "doctor" :: rest -> verify "doctor" rest
+        | "claude-defaults" :: "verify" :: rest -> claudeDefaults "claude-defaults verify" rest
         | "upgrade" :: rest -> upgrade rest
+        | "identity" :: rest -> IdentityCommand.identity rest
+        | "verification" :: rest -> VerificationCommand.dispatch rest
+        | "ratchet" :: rest -> RatchetCommand.dispatch rest
+        | "architecture" :: rest -> ArchitectureCommand.dispatch rest
         | _ -> Output.invalid "invalid-arguments" usage
 
     /// Aegis configuration for the CLI process. Faults are written as Aegis

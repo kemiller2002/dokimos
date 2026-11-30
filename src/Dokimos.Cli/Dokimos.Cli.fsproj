@@ -15,10 +15,25 @@
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../Dokimos.Core/Dokimos.Core.fsproj" /></ItemGroup>
   <ItemGroup>
+    <Compile Include="Arguments.fs" />
+    <Compile Include="RatchetCommand.fs" />
+    <Compile Include="ArchitectureCommand.fs" />
+    <Compile Include="IdentityCommand.fs" />
+    <Compile Include="VerificationCommand.fs" />
+    <Compile Include="CliInputs.fs" />
+    <Compile Include="EcirCommand.fs" />
+    <Compile Include="ConstructionGit.fs" />
+    <Compile Include="ConstructionOracleRunner.fs" />
+    <Compile Include="ConstructionCommand.fs" />
+    <Compile Include="BehaviorRunner.fs" />
+    <Compile Include="BehaviorCommand.fs" />
+    <Compile Include="CompletionCommand.fs" />
+    <Compile Include="EvidenceCommand.fs" />
+    <Compile Include="VersionCommand.fs" />
     <Compile Include="Program.fs" />
     <None Include="PACKAGE-README.md" Pack="true" PackagePath="README.md" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="EchelonFoundry.Aegis.Core" Version="1.0.0" />
+    <PackageReference Include="EchelonFoundry.Aegis.Core" Version="2.0.2" />
   </ItemGroup>
 </Project>

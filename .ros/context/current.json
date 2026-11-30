@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
   "protocolVersion": "1.0.0",
-  "repository": "echelon-design-system",
-  "actor": "claude",
+  "repository": "dokimos",
+  "actor": "anthropic/claude-code",
   "startedAt": "2026-09-28T15:17:34.602Z",
-  "updatedAt": "2026-09-30T07:28:51Z",
+  "updatedAt": "2026-11-30T12:17:37Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -600,6 +600,1572 @@
         "EXE-20260930T072829559Z-c72a8e40"
       ],
       "completedAt": "2026-09-30T07:28:51Z"
+    },
+    {
+      "id": "WI-0001",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/ros.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/sde.json"
+        },
+        {
+          "type": "documentation",
+          "path": "AGENTS.md"
+        },
+        {
+          "type": "implementation",
+          "path": ".github/actions/site-gate/action.yml"
+        }
+      ],
+      "updatedAt": "2026-10-06T12:28:26.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T122356953Z-c3733903"
+      ],
+      "latestCheckpoint": {
+        "id": "cca0ca1a09ede6fa408728f9",
+        "recordedAt": "2026-10-06T12:28:25.000Z",
+        "executionId": "EXE-20261006T122356953Z-c3733903",
+        "repository": "dokimos",
+        "branch": "chore/praxis-3.7.1",
+        "commit": "024bc3d977f6fe7fd51ba41d09ce84d914419dda",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "chore/praxis-3.7.1",
+        "remoteCommit": "024bc3d977f6fe7fd51ba41d09ce84d914419dda",
+        "summary": "upgrade applied, verified, pushed",
+        "nextAction": "complete, PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T12:28:26.000Z"
+    },
+    {
+      "id": "WI-0002",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/sde.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/praxis-validation.yml"
+        }
+      ],
+      "updatedAt": "2026-10-06T13:57:54.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T135643423Z-2bc06a55"
+      ],
+      "latestCheckpoint": {
+        "id": "ea30df53a1518be5393f9ef5",
+        "recordedAt": "2026-10-06T13:57:53.000Z",
+        "executionId": "EXE-20261006T135643423Z-2bc06a55",
+        "repository": "dokimos",
+        "branch": "chore/ordo-1.4.1",
+        "commit": "0f6da98111ae8c3efac1165a75e6eaf43cc00735",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "chore/ordo-1.4.1",
+        "remoteCommit": "0f6da98111ae8c3efac1165a75e6eaf43cc00735",
+        "summary": "Ordo 1.4.1 applied, verified, pushed",
+        "nextAction": "complete, PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T13:57:54.000Z"
+    },
+    {
+      "id": "WI-0003",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "implementation",
+          "path": "conditor.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/praxis-validation.yml"
+        }
+      ],
+      "updatedAt": "2026-10-06T16:31:02Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T162632343Z-9431628f"
+      ],
+      "latestCheckpoint": {
+        "id": "54a95726abfd16045988f4d6",
+        "recordedAt": "2026-10-06T16:30:16Z",
+        "executionId": "EXE-20261006T162632343Z-9431628f",
+        "repository": "dokimos",
+        "branch": "chore/echelon-current-372",
+        "commit": "9a48452ce6bb7b8f927602e7ccec62b2f007f60c",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "chore/echelon-current-372",
+        "remoteCommit": "9a48452ce6bb7b8f927602e7ccec62b2f007f60c",
+        "summary": "Upgraded dokimos to Praxis 3.7.2 / Ordo 1.4.2 (and Visual Engineering 1.0.1 where installed) and adopted Conditor against echelon-current.",
+        "nextAction": "Open the PR and merge once CI is green.",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T16:31:02Z",
+      "conclusion": "Toolchain at praxis 3.7.2 / ordo 1.4.2; conditor.json adopted; verifiers pass."
+    },
+    {
+      "id": "WI-0004",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "conditor.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".conditor/lock.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".conditor/authority/resolved-release-set.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/praxis-validation.yml"
+        }
+      ],
+      "updatedAt": "2026-10-08T07:15:58.685Z",
+      "telemetryExecutionIds": [
+        "EXE-20261008T071501399Z-ec895c7f"
+      ],
+      "latestCheckpoint": {
+        "id": "1fe8fc05136a1b8ce9d127b4",
+        "recordedAt": "2026-10-08T07:15:57.390Z",
+        "executionId": "EXE-20261008T071501399Z-ec895c7f",
+        "repository": "dokimos",
+        "branch": "chore/ordo-1.5.0",
+        "commit": "dbe8b6cb0230802b8d7a547ef0df4eb57b8fa4c3",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "chore/ordo-1.5.0",
+        "remoteCommit": "dbe8b6cb0230802b8d7a547ef0df4eb57b8fa4c3",
+        "summary": "conditor upgrade --current to echelon-current 1.2.0 (Ordo 1.4.2 -> 1.5.0) committed and pushed; local checks passed",
+        "nextAction": "Open the PR, get CI green and merge",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-08T07:15:58.685Z",
+      "conclusion": "Ordo 1.5.0 through echelon-current 1.2.0; local checks passed (log: /tmp/claude-0/-home-user-praxis/7bcb3038-90cc-534e-8e5b-9be62aa1de8c/scratchpad/sweep/logs/dokimos.log)"
+    },
+    {
+      "id": "WI-0005",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "actions/quality-gate/install.sh"
+        },
+        {
+          "type": "tests",
+          "path": "tests/actions/install-with-source-mapping.sh"
+        }
+      ],
+      "updatedAt": "2026-10-08T10:39:42.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261008T103901551Z-84c18228"
+      ],
+      "latestCheckpoint": {
+        "id": "2cef745dcf32fec2c4ecd788",
+        "recordedAt": "2026-10-08T10:39:41.000Z",
+        "executionId": "EXE-20261008T103901551Z-84c18228",
+        "repository": "dokimos",
+        "branch": "fix/action-install-isolated-nuget-config",
+        "commit": "ab1250aab1789bd9acace13caa431a059d8bf3ca",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "fix/action-install-isolated-nuget-config",
+        "remoteCommit": "ab1250aab1789bd9acace13caa431a059d8bf3ca",
+        "summary": "install.sh isolates its NuGet configuration; regression test and CI job",
+        "nextAction": "Merge after CI; consumers repin with dokimos upgrade --action-ref",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-08T10:39:42.000Z"
+    },
+    {
+      "id": "GH-30",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/ConstructionVerification.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Cli.Tests/ConstructionVerifyCliTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-12T17:18:19.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261012T164820603Z-47604cc0"
+      ],
+      "latestCheckpoint": {
+        "id": "63de186d475dc1ec455e406c",
+        "recordedAt": "2026-10-12T17:18:11.000Z",
+        "executionId": "EXE-20261012T164820603Z-47604cc0",
+        "repository": "dokimos",
+        "branch": "feat/gh-30-construction-verification",
+        "commit": "e05a04c45200bab7374eb1bdcdf5fb334f2a7f94",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "feat/gh-30-construction-verification",
+        "remoteCommit": "e05a04c45200bab7374eb1bdcdf5fb334f2a7f94",
+        "summary": "dokimos construction verify implemented with independent oracle execution, adversarial fixture tests for every finding code, schemas and docs; full suite green",
+        "nextAction": "Complete GH-30, build registry, validate, open draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-12T17:18:19.000Z"
+    },
+    {
+      "id": "WI-0006",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Cli/BehaviorCommand.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/BehaviorVerification.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Cli.Tests/BehaviorVerifyCliTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/BehaviorOracleTests.fs"
+        },
+        {
+          "type": "oracle",
+          "path": "oracles/construction/time-entry-timer/oracle-adapter.json"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/behavior-verification.md"
+        }
+      ],
+      "updatedAt": "2026-10-12T17:56:39.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261012T173646636Z-9af59377"
+      ],
+      "latestCheckpoint": {
+        "id": "7e59137e6bbaced2b866d202",
+        "recordedAt": "2026-10-12T17:56:27.000Z",
+        "executionId": "EXE-20261012T173646636Z-9af59377",
+        "repository": "dokimos",
+        "branch": "feat/gh-30-adapter-behavior-oracle",
+        "commit": "d8e77a94d2f5431ac48eccf74e696e9dcb2cc3f2",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "feat/gh-30-adapter-behavior-oracle",
+        "remoteCommit": "d8e77a94d2f5431ac48eccf74e696e9dcb2cc3f2",
+        "summary": "Frozen DOK-ORACLE-TIMER-ADAPTER-1 (own commit 0eff8bb), dokimos behavior verify runner, driver, schemas, tests and docs committed and pushed; full suite green locally",
+        "nextAction": "Complete WI-0006, registry build, validate, open draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-12T17:56:39.000Z"
+    },
+    {
+      "id": "WI-0007",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/ConstructionMechanical.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/ConstructionMechanicalWire.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Cli.Tests/MechanicalFirstCliTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/ConstructionMechanicalTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/construction-verification.md"
+        }
+      ],
+      "updatedAt": "2026-10-13T07:40:37.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T072057428Z-ef31810f"
+      ],
+      "latestCheckpoint": {
+        "id": "5080688ffb92b99fcceb6a0a",
+        "recordedAt": "2026-10-13T07:40:35.000Z",
+        "executionId": "EXE-20261013T072057428Z-ef31810f",
+        "repository": "dokimos",
+        "branch": "construct/mechanical-first-verification",
+        "commit": "a5a6a3838aaa92c4e1da12454f7215d1676d04ad",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "construct/mechanical-first-verification",
+        "remoteCommit": "a5a6a3838aaa92c4e1da12454f7215d1676d04ad",
+        "summary": "Mechanical-first checks implemented, tested (297 tests pass) and pushed",
+        "nextAction": "Lead integrates with Praxis prepared artifact; align field names if Praxis diverges",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T07:40:37.000Z"
+    },
+    {
+      "id": "WI-0008",
+      "type": "task",
+      "state": "active",
+      "semanticState": "active",
+      "evidence": [],
+      "updatedAt": "2026-10-13T20:37:05Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T203706514Z-33872914"
+      ],
+      "latestCheckpoint": {
+        "id": "fd43fad29aa5f6d7f0266374",
+        "recordedAt": "2026-10-13T20:44:40Z",
+        "executionId": "EXE-20261013T203706514Z-33872914",
+        "repository": "dokimos",
+        "branch": "claude/ordo-pattern-discovery-rd6l7x",
+        "commit": "a3dc8739144ed80cde906da9feb5a0ac1f90745d",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/ordo-pattern-discovery-rd6l7x",
+        "remoteCommit": "a3dc8739144ed80cde906da9feb5a0ac1f90745d",
+        "summary": "recognition-audit implemented, tested, pushed",
+        "nextAction": "PR review; use in arm-D benchmark harness",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      }
+    },
+    {
+      "id": "WI-0009",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/ConstructionDecisionChecks.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/ConstructionDecisionModel.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/ConstructionDecisionTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Cli.Tests/DecisionCompletenessCliTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/construction-verification.md"
+        }
+      ],
+      "updatedAt": "2026-10-13T23:05:02.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T230458947Z-6a423526"
+      ],
+      "latestCheckpoint": {
+        "id": "0454cae672bc2ab295c0afa3",
+        "recordedAt": "2026-10-13T23:05:01.000Z",
+        "executionId": "EXE-20261013T230458947Z-6a423526",
+        "repository": "dokimos",
+        "branch": "construct/decision-completeness",
+        "commit": "6ce4e16dcff8bebad07792a3b78ca4397ddaf0cb",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "construct/decision-completeness",
+        "remoteCommit": "6ce4e16dcff8bebad07792a3b78ca4397ddaf0cb",
+        "summary": "CONSTRUCT-010 phase 4 shipped on #38 as Dokimos 0.5.0; commits reconciled from colliding WI-0008",
+        "nextAction": "Lead verifies green CI and merges #38",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T23:05:02.000Z"
+    },
+    {
+      "id": "GH-34",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "site/test/ui-conformance/conformance.spec.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "quality/ui-conformance-evidence.json"
+        }
+      ],
+      "updatedAt": "2026-10-14T09:06:09.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261014T084254545Z-c2c5cb61"
+      ],
+      "latestCheckpoint": {
+        "id": "bc489e700cbe5be10cf2e7e4",
+        "recordedAt": "2026-10-14T09:06:07.000Z",
+        "executionId": "EXE-20261014T084254545Z-c2c5cb61",
+        "repository": "dokimos",
+        "branch": "feat/ui-conformance-2026-10",
+        "commit": "2e075d6811797067bb7d3ce4fa0a39e3e0419587",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "feat/ui-conformance-2026-10",
+        "remoteCommit": "2e075d6811797067bb7d3ce4fa0a39e3e0419587",
+        "summary": "ui:conformance suite, em breakpoints, evidence and gate step pushed",
+        "nextAction": "complete GH-34 and drive the PR to green",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-14T09:06:09.000Z"
+    },
+    {
+      "id": "INGEST-REQS-20261018",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "requirements/COLOR-CONTRACT-VERIFICATION.md"
+        },
+        {
+          "type": "implementation",
+          "path": "requirements/ENGINEERING-RELIABILITY.md"
+        },
+        {
+          "type": "tests",
+          "path": "docs/verification/requirements-ingestion-2026-10-18.md"
+        }
+      ],
+      "updatedAt": "2026-10-18T12:59:02.094Z",
+      "telemetryExecutionIds": [
+        "EXE-20261018T124842385Z-b72bbb9b"
+      ],
+      "latestCheckpoint": {
+        "id": "3462b9c753256d4c0cd9953f",
+        "recordedAt": "2026-10-18T12:58:40.554Z",
+        "executionId": "EXE-20261018T124842385Z-b72bbb9b",
+        "stepId": "STEP-20261018T124851198Z-ea9bbba6",
+        "repository": "dokimos",
+        "branch": "codex/ingest-outstanding-requirements-20261018",
+        "commit": "34623802f4d8e74f1fa44500fbcef45ff1c784a5",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos.git"
+        },
+        "remoteBranch": "codex/ingest-outstanding-requirements-20261018",
+        "remoteCommit": "34623802f4d8e74f1fa44500fbcef45ff1c784a5",
+        "summary": "Dokimos color and reliability sources ingested with canonical requirements",
+        "nextAction": "Complete the ingestion work item and open the review PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-18T12:59:02.094Z",
+      "conclusion": "All authorized source documents for this repository were canonically ingested; implementation requirements remain open."
+    },
+    {
+      "id": "PRAXIS-EXECUTIONS-COMPAT-20261018",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-18T13:03:46.706Z",
+      "telemetryExecutionIds": [
+        "EXE-20261018T130141708Z-ce235c1f"
+      ],
+      "latestCheckpoint": {
+        "id": "c4d2e36366cfd5b50d7b5b85",
+        "recordedAt": "2026-10-18T13:03:27.682Z",
+        "executionId": "EXE-20261018T130141708Z-ce235c1f",
+        "repository": "dokimos",
+        "branch": "codex/ingest-outstanding-requirements-20261018",
+        "commit": "6615b691d2db2adf81554b6f39efc0934963003d",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos.git"
+        },
+        "remoteBranch": "codex/ingest-outstanding-requirements-20261018",
+        "remoteCommit": "6615b691d2db2adf81554b6f39efc0934963003d",
+        "summary": "Aligned attribution policy with Praxis-managed execution state and verified pinned/current validators",
+        "nextAction": "Complete compatibility work and verify PR checks",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-18T13:03:46.706Z",
+      "conclusion": "Praxis-managed .ros/executions state is excluded from product attribution; pinned and current validator behavior was checked."
+    },
+    {
+      "id": "DOKIMOS-REL-001",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/CompletionVerification.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/CompletionVerificationTests.fs"
+        },
+        {
+          "type": "contract",
+          "path": "schemas/dokimos-completion-verification.schema.json"
+        }
+      ],
+      "updatedAt": "2026-10-18T22:55:52.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261018T183903101Z-7714101e"
+      ],
+      "latestCheckpoint": {
+        "id": "724c38ac40c9a3117dfa417f",
+        "recordedAt": "2026-10-18T22:55:48.000Z",
+        "executionId": "EXE-20261018T183903101Z-7714101e",
+        "repository": "dokimos",
+        "branch": "codex/implement-verification-contracts-20261018",
+        "commit": "a8b4cf69c838eb42f8b3bdd8b98a0f5a72d948c8",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos.git"
+        },
+        "remoteBranch": "codex/implement-verification-contracts-20261018",
+        "remoteCommit": "a8b4cf69c838eb42f8b3bdd8b98a0f5a72d948c8",
+        "summary": "Implemented independent, revision-bound completion verification with strict contracts, stable diagnostics, replay/fencing protection, evidence reuse rules, schemas, CLI, and tests.",
+        "nextAction": "Complete Praxis lifecycle state, open PR, and verify all hosted checks.",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-18T22:55:52.000Z"
+    },
+    {
+      "id": "DOKIMOS-REL-002",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/CompletionVerification.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Cli.Tests/CompletionVerifyCliTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-19T13:04:18.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261019T130409788Z-e3f12f36"
+      ],
+      "completedAt": "2026-10-19T13:04:18.000Z",
+      "conclusion": "Orchestrator re-ran dotnet test Dokimos.sln on 8230b8c: Domain 4/4, Core 278/278, Cli 136/136 (baseline 4/245/103)."
+    },
+    {
+      "id": "RELEASE-0-6-0",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-19T17:19:44.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261019T171941386Z-d445feff"
+      ],
+      "completedAt": "2026-10-19T17:19:44.000Z",
+      "conclusion": "Version 0.6.0 declared; completion.verify contract 1 added to release input"
+    },
+    {
+      "id": "DOKIMOS-REL-003",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/CompletionAttestation.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/CompletionAttestationBinding.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/CompletionAttestationTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Cli.Tests/CompletionAttestedCliTests.fs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/completion-verification.md"
+        }
+      ],
+      "updatedAt": "2026-10-20T08:15:01.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261020T075639052Z-311c2987"
+      ],
+      "latestCheckpoint": {
+        "id": "397d94c5ce0a590346448df6",
+        "recordedAt": "2026-10-20T08:14:55.000Z",
+        "executionId": "EXE-20261020T075639052Z-311c2987",
+        "repository": "dokimos",
+        "branch": "claude/echelon-reliability-integration-g8x7vn",
+        "commit": "589f586399edde0a209dfff2dfd6793c45b2a99f",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/echelon-reliability-integration-g8x7vn",
+        "remoteCommit": "589f586399edde0a209dfff2dfd6793c45b2a99f",
+        "summary": "Attested completion mode implemented (I4/I6), version 0.7.0, tests Domain 4 Core 322 Cli 143 pass; pushed 589f586",
+        "nextAction": "Complete DOKIMOS-REL-003, validate, commit Praxis state; Praxis agent runs end-to-end tests against /tmp/claude-0/dokimos-070/Dokimos.Cli.dll",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-20T08:15:01.000Z",
+      "conclusion": "Attested mode per run-02 I4/I6 implemented; Dokimos 0.7.0 prepared (not tagged). Tests Domain 4/4, Core 322/322, Cli 143/143."
+    },
+    {
+      "id": "WI-0010",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/EvidenceReuse.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/EvidenceReuseTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-27T15:47:59.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261027T152631937Z-9b051d48"
+      ],
+      "latestCheckpoint": {
+        "id": "5d10b23d69c646cbc51e2187",
+        "recordedAt": "2026-10-27T15:47:58.000Z",
+        "executionId": "EXE-20261027T152631937Z-9b051d48",
+        "repository": "dokimos",
+        "branch": "claude/rehearsal-5-prep-qlbywr",
+        "commit": "abe0784a71ee4b5239c4515f9c47cf62dd7f7eef",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/rehearsal-5-prep-qlbywr",
+        "remoteCommit": "abe0784a71ee4b5239c4515f9c47cf62dd7f7eef",
+        "summary": "Evidence reuse implemented: EvidenceReuse core, dokimos evidence plan, completion Provenance, schemas, docs, tests (517 green), R4 replay measurement",
+        "nextAction": "Indy-init: map verification-plan freshness vocabulary to content-addressed|per-commit|live and wire evidence plan into CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-27T15:47:59.000Z",
+      "conclusion": "Content-addressed evidence reuse extends the completion evidence contract; all suites green"
+    },
+    {
+      "id": "WI-0011",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "Directory.Build.props"
+        },
+        {
+          "type": "tests",
+          "path": "/tmp/claude-0/-home-user/cf565065-a168-5486-8bfa-956f257becfe/scratchpad/dokimos-0.8.0-tests.txt"
+        }
+      ],
+      "updatedAt": "2026-10-27T18:07:21Z",
+      "telemetryExecutionIds": [
+        "EXE-20261027T180316417Z-4c63d656"
+      ],
+      "latestCheckpoint": {
+        "id": "11aa3e7695b064c8ca2ae79b",
+        "recordedAt": "2026-10-27T18:07:19Z",
+        "executionId": "EXE-20261027T180316417Z-4c63d656",
+        "repository": "dokimos",
+        "branch": "claude/rehearsal-5-prep-qlbywr-release",
+        "commit": "ca181f51110c03fb2d265d2e7057d4da83018880",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/rehearsal-5-prep-qlbywr-release",
+        "remoteCommit": "ca181f51110c03fb2d265d2e7057d4da83018880",
+        "summary": "Version bumped to 0.8.0; build 0 warnings; tests 517 passed",
+        "nextAction": "Complete the work item, open the release PR, dispatch release.yml with version 0.8.0 after merge",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-27T18:07:21Z"
+    },
+    {
+      "id": "WI-0012",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/EvidenceStore.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/EvidencePublicationTests.fs"
+        },
+        {
+          "type": "experiment",
+          "path": "experiments/incremental-verification/results.json"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/evidence-reuse.md"
+        }
+      ],
+      "updatedAt": "2026-10-28T03:55:12.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261028T005533616Z-5175db25"
+      ],
+      "latestCheckpoint": {
+        "id": "1135fbbd44e39d0577f1d3f6",
+        "recordedAt": "2026-10-28T03:55:11.000Z",
+        "executionId": "EXE-20261028T005533616Z-5175db25",
+        "repository": "dokimos",
+        "branch": "claude/eii-g-evidence-publishing",
+        "commit": "852efe7ee379adefceee7a3e68274db2696c3225",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos.git"
+        },
+        "remoteBranch": "claude/eii-g-evidence-publishing",
+        "remoteCommit": "852efe7ee379adefceee7a3e68274db2696c3225",
+        "summary": "EII-G implemented, measured (replay of 20 commits) and documented; full suite 535/535",
+        "nextAction": "Complete WI-0012; human review and PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-28T03:55:12.000Z"
+    },
+    {
+      "id": "WI-0013",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "Directory.Build.props"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Cli.Tests/EvidencePlanCliTests.fs"
+        }
+      ],
+      "updatedAt": "2026-10-28T12:30:50Z",
+      "telemetryExecutionIds": [
+        "EXE-20261028T122919483Z-00b24ba8"
+      ],
+      "latestCheckpoint": {
+        "id": "bcd0873bed4ea45868b32484",
+        "recordedAt": "2026-10-28T12:30:42Z",
+        "executionId": "EXE-20261028T122919483Z-00b24ba8",
+        "repository": "dokimos",
+        "branch": "claude/echelon-speed-optimization-vtqjg4",
+        "commit": "819b91bd10882502ffbb6b17cbf8be8eb2420997",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/echelon-speed-optimization-vtqjg4",
+        "remoteCommit": "819b91bd10882502ffbb6b17cbf8be8eb2420997",
+        "summary": "Version 0.9.0 committed and pushed",
+        "nextAction": "Complete WI-0013",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-28T12:30:50Z"
+    },
+    {
+      "id": "WI-0014",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tests/actions/gate-revision.sh"
+        },
+        {
+          "type": "tests",
+          "path": "tests/actions/gate-revision.sh"
+        }
+      ],
+      "updatedAt": "2026-10-28T22:57:38.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261028T221925528Z-f61188fa"
+      ],
+      "latestCheckpoint": {
+        "id": "ae1d25740d3c6e8a3730467f",
+        "recordedAt": "2026-10-28T22:57:37.000Z",
+        "executionId": "EXE-20261028T221925528Z-f61188fa",
+        "repository": "dokimos",
+        "branch": "claude/echelon-autonomous-execution-ic4yhx",
+        "commit": "4694b58905f63409f936827398aff96b1830ceb8",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/echelon-autonomous-execution-ic4yhx",
+        "remoteCommit": "4694b58905f63409f936827398aff96b1830ceb8",
+        "summary": "Implemented and verified (see praxis docs/autonomous-execution)",
+        "nextAction": "Owner review and merge",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-28T22:57:38.000Z",
+      "conclusion": "Implemented and verified; part of praxis WI-0104"
+    },
+    {
+      "id": "DOK-VC-001",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/Verification/Coverage.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/VerificationTests.fs"
+        }
+      ],
+      "updatedAt": "2026-11-02T01:05:32Z",
+      "telemetryExecutionIds": [
+        "EXE-20261102T002054805Z-33665acb"
+      ],
+      "latestCheckpoint": {
+        "id": "0622cd207246a2e01b027f08",
+        "recordedAt": "2026-11-02T01:05:31Z",
+        "executionId": "EXE-20261102T002054805Z-33665acb",
+        "repository": "dokimos",
+        "branch": "claude/verification-compiler",
+        "commit": "db435028f0cb34a37fb4ff53ac31b6554964ce33",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/verification-compiler",
+        "remoteCommit": "db435028f0cb34a37fb4ff53ac31b6554964ce33",
+        "summary": "verification compiler implemented; R8 regression reproduces T34; 565 tests pass",
+        "nextAction": "owner review; Praxis gate integration",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-02T01:05:32Z"
+    },
+    {
+      "id": "WI-0015",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "experiments/verification-benchmarks/BENCHMARK-RESULTS.md"
+        },
+        {
+          "type": "tests",
+          "path": "experiments/verification-benchmarks/B1-approval/evidence/coverage-final.json"
+        }
+      ],
+      "updatedAt": "2026-11-02T01:43:24Z",
+      "telemetryExecutionIds": [
+        "EXE-20261102T014308473Z-2b2bb3e6"
+      ],
+      "latestCheckpoint": {
+        "id": "8c56f028aecddc48ac989bb0",
+        "recordedAt": "2026-11-02T01:43:23Z",
+        "executionId": "EXE-20261102T014308473Z-2b2bb3e6",
+        "repository": "dokimos",
+        "branch": "claude/verification-benchmarks",
+        "commit": "fb7e0e8cf23a03901fbc9b60f5e40b2f01a2613a",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/verification-benchmarks",
+        "remoteCommit": "fb7e0e8cf23a03901fbc9b60f5e40b2f01a2613a",
+        "summary": "B1 11/11 and B2 9/9 verified; 12/12 probes detected",
+        "nextAction": "owner review",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-02T01:43:24Z"
+    },
+    {
+      "id": "DOK-REL-0100",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "Directory.Build.props"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Cli.Tests"
+        }
+      ],
+      "updatedAt": "2026-11-02T20:28:42Z",
+      "telemetryExecutionIds": [
+        "EXE-20261102T202539825Z-675bb106"
+      ],
+      "completedAt": "2026-11-02T20:28:42Z"
+    },
+    {
+      "id": "DOK-REL-0110",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "Directory.Build.props"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Cli.Tests"
+        }
+      ],
+      "updatedAt": "2026-11-03T19:21:55Z",
+      "telemetryExecutionIds": [
+        "EXE-20261103T191919478Z-fa0a9140"
+      ],
+      "latestCheckpoint": {
+        "id": "834767098ab78623be6882cd",
+        "recordedAt": "2026-11-03T19:21:53Z",
+        "executionId": "EXE-20261103T191919478Z-fa0a9140",
+        "repository": "dokimos",
+        "branch": "claude/rehearsal-009-preflight-smoke-c69xgt",
+        "commit": "4b7f53cced59f6de3e2c4673520094490d3c2596",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/rehearsal-009-preflight-smoke-c69xgt",
+        "remoteCommit": "4b7f53cced59f6de3e2c4673520094490d3c2596",
+        "summary": "Version bumped to 0.11.0; 593 tests pass",
+        "nextAction": "Merge the PR, then dispatch Release 0.11.0",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-03T19:21:55Z"
+    },
+    {
+      "id": "WI-0016",
+      "type": "defect",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/Verification/RequirementJudging.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/RequirementVerificationTests.fs"
+        }
+      ],
+      "updatedAt": "2026-11-04T05:45:30.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261104T054327330Z-61b3ce63"
+      ],
+      "latestCheckpoint": {
+        "id": "893bfc357b9e06efc161a380",
+        "recordedAt": "2026-11-04T05:45:29.000Z",
+        "executionId": "EXE-20261104T054327330Z-61b3ce63",
+        "repository": "dokimos",
+        "branch": "claude/rehearsal-009-early-stop-hcy044",
+        "commit": "22e7c86b70e18bc14833594a16716e14a25e9073",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/rehearsal-009-early-stop-hcy044",
+        "remoteCommit": "22e7c86b70e18bc14833594a16716e14a25e9073",
+        "summary": "url-input component added with tests and docs; pushed",
+        "nextAction": "Review and merge draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-04T05:45:30.000Z",
+      "conclusion": "url-input accepted; Dokimos.Core.Tests 436/436 pass"
+    },
+    {
+      "id": "DOK-REL-0111",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "Directory.Build.props"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Cli.Tests"
+        }
+      ],
+      "updatedAt": "2026-11-04T09:07:26.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261104T085513388Z-a8b59ad4"
+      ],
+      "completedAt": "2026-11-04T09:07:26.000Z",
+      "conclusion": "Version 0.11.1 carries the url-input component (#67); Core 436/436, Domain 4/4, Cli 157/157 pass. Tagging, publishing and echelon-current registration are owner steps (Indy-init ODR-RG-03)."
+    },
+    {
+      "id": "WI-0017",
+      "type": "fix",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "package.json"
+        },
+        {
+          "type": "tests",
+          "path": "package-lock.json"
+        }
+      ],
+      "updatedAt": "2026-11-09T14:30:10.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261109T142948234Z-acd26e36"
+      ],
+      "latestCheckpoint": {
+        "id": "8f7bccaffec65ceaf8fbaf0d",
+        "recordedAt": "2026-11-09T14:30:06.000Z",
+        "executionId": "EXE-20261109T142948234Z-acd26e36",
+        "repository": "dokimos",
+        "branch": "claude/repoint-forma-url",
+        "commit": "73f7ebf2521620ea8c72b4af4f3e218a16ae55fa",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/repoint-forma-url",
+        "remoteCommit": "73f7ebf2521620ea8c72b4af4f3e218a16ae55fa",
+        "summary": "Forma 0.3.0 pinned at canonical forma release URL; integrity unchanged; clean npm ci passes",
+        "nextAction": "Complete work item, open PR, observe CI, merge",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-09T14:30:10.000Z",
+      "conclusion": "URL repointed to the identical artifact (sha512 unchanged); clean npm ci verified locally; CI to confirm."
+    },
+    {
+      "id": "WI-0018",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Cli/Dokimos.Cli.fsproj"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/ci.yml"
+        }
+      ],
+      "updatedAt": "2026-11-25T13:10:48.928Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T121724448Z-d62d73b0"
+      ],
+      "latestCheckpoint": {
+        "id": "c8a187b291f3e2725387573a",
+        "recordedAt": "2026-11-25T13:10:34.704Z",
+        "executionId": "EXE-20261125T121724448Z-d62d73b0",
+        "repository": "dokimos",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "eaf02cf4cd973be1528f4316ae9b64077f2599be",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "eaf02cf4cd973be1528f4316ae9b64077f2599be",
+        "summary": "Aegis pins retargeted 2.0.0 -> 2.0.1; restore, build and tests green on the global.json SDK",
+        "nextAction": "Complete WI-0018; update PR to 2.0.1 and confirm CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "blockReason": "Blocked on Aegis 2.0.1: Aegis 2.0.0 nuspec requires FSharp.Core >= 11.0.101, so restore fails with NU1605 against the repository FSharp.Core pin; pins will be retargeted to 2.0.1",
+      "completedAt": "2026-11-25T13:10:48.928Z"
+    },
+    {
+      "id": "WI-0019",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Cli/VerificationCommand.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/Verification/RequirementOrdo.fs"
+        },
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/Verification/RequirementVerification.fs"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/ci.yml"
+        }
+      ],
+      "updatedAt": "2026-11-25T15:25:54.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T152137090Z-0b4b8f20"
+      ],
+      "latestCheckpoint": {
+        "id": "7b83088e9991ceee3f238d84",
+        "recordedAt": "2026-11-25T15:25:48.000Z",
+        "executionId": "EXE-20261125T152137090Z-0b4b8f20",
+        "repository": "dokimos",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "3202d434fe1cfb14dcc25e628ab9a3001e68cfe1",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "3202d434fe1cfb14dcc25e628ab9a3001e68cfe1",
+        "summary": "Nullness helpers replace nonNull at the four FS3262 sites; build 0/0 on SDK 10.0.404 and 11.0.100; tests pass on SDK 10 (4+436+157)",
+        "nextAction": "Complete WI-0019 and confirm PR #72 CI build-test-gate",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-25T15:25:54.000Z"
+    },
+    {
+      "id": "WI-0020",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Cli/Dokimos.Cli.fsproj"
+        },
+        {
+          "type": "tests",
+          "path": "src/Dokimos.Cli/Dokimos.Cli.fsproj"
+        }
+      ],
+      "updatedAt": "2026-11-25T15:56:34Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T153949425Z-742f3fe7"
+      ],
+      "latestCheckpoint": {
+        "id": "2a04b06fcd3a0a177f2d2555",
+        "recordedAt": "2026-11-25T15:56:34Z",
+        "executionId": "EXE-20261125T153949425Z-742f3fe7",
+        "repository": "dokimos",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "94ba7b40999d40c0f4f772d52e45953c35a054ec",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "94ba7b40999d40c0f4f772d52e45953c35a054ec",
+        "summary": "Aegis pins at 2.0.2; builds 0 warnings on SDK 10 and 11; tests pass",
+        "nextAction": "Merge after review",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-25T15:56:34Z"
+    },
+    {
+      "id": "WI-0021",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "conditor.json"
+        },
+        {
+          "type": "tests",
+          "path": "results-ui/test/render.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-11-25T18:12:03.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T175629782Z-34dc241c"
+      ],
+      "latestCheckpoint": {
+        "id": "db3db6cf5f268c3913c588f9",
+        "recordedAt": "2026-11-25T18:11:59.000Z",
+        "executionId": "EXE-20261125T175629782Z-34dc241c",
+        "repository": "dokimos",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "ba2c7e419b8bf6b3e9a98341d4d6b62e6da50458",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "ba2c7e419b8bf6b3e9a98341d4d6b62e6da50458",
+        "summary": "Upgraded to echelon-current 1.42.0 (Praxis 3.25.0, Ordo 1.20.0, Forma 1.0.1 + Echelon theme 1.1.0, Folio 0.4.1); results UI migrated; .NET 597 and node 101 tests pass",
+        "nextAction": "Open a draft PR and watch CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-25T18:12:03.000Z"
+    },
+    {
+      "id": "WI-0022",
+      "type": "requirements",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/ReliabilityArchitecture.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/ReliabilityArchitectureTests.fs"
+        }
+      ],
+      "updatedAt": "2026-11-26T00:34:33.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T201448769Z-55568c41"
+      ],
+      "latestCheckpoint": {
+        "id": "794a2f2b7e5aea734c7169b7",
+        "recordedAt": "2026-11-26T00:34:32.000Z",
+        "executionId": "EXE-20261125T201448769Z-55568c41",
+        "repository": "dokimos",
+        "branch": "claude/echelon-availability-architecture-ezhitq",
+        "commit": "fa904dec8cd8d6554927196985a8ed17184f83f6",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/echelon-availability-architecture-ezhitq",
+        "remoteCommit": "fa904dec8cd8d6554927196985a8ed17184f83f6",
+        "summary": "DOK-ARCH-001/005/006 implemented with fixtures, tests (629 passing), rule docs and FP measurement",
+        "nextAction": "Owner review via PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "blockReason": "Draft requirements pushed; awaiting owner review of the PR. Completion needs implementation+tests evidence (no 'requirements' completion type configured), which belong to a later implementation work item.",
+      "completedAt": "2026-11-26T00:34:33.000Z"
+    },
+    {
+      "id": "WI-0023",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "conditor.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".conditor/lock.json"
+        },
+        {
+          "type": "tests",
+          "path": "tests"
+        }
+      ],
+      "updatedAt": "2026-11-26T00:37:35.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261126T002907806Z-8792c9a8"
+      ],
+      "latestCheckpoint": {
+        "id": "62b351decc29a12ca6d2c7e2",
+        "recordedAt": "2026-11-26T00:37:34.000Z",
+        "executionId": "EXE-20261126T002907806Z-8792c9a8",
+        "repository": "dokimos",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "07809b421f7f659e4cff28153f1dfc72da816312",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "07809b421f7f659e4cff28153f1dfc72da816312",
+        "summary": "Moved dokimos to echelon-current 1.43.0 via Conditor 0.10.30 (Praxis 3.25.0 -> 3.26.0); Release build, 597 .NET tests, 101 site tests, site build/audit and results-UI render/audit/pdf, praxis validate pass.",
+        "nextAction": "Open draft PR and watch CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-26T00:37:35.000Z"
+    },
+    {
+      "id": "WI-0024",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/Verification/TestResults.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/AdversarialVerificationTests.fs"
+        },
+        {
+          "type": "test-result",
+          "path": "quality/evidence/WI-0024-full-suite-after-fix.txt"
+        }
+      ],
+      "updatedAt": "2026-11-29T08:56:01.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261129T085427621Z-0b996507"
+      ],
+      "completedAt": "2026-11-29T08:56:01.000Z",
+      "conclusion": "Worst-outcome merge; 634/634 pass; 4 adversarial tests fail without the fix."
+    },
+    {
+      "id": "WI-0025",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/ClaudeDefaults.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/ClaudeDefaultsTests.fs"
+        }
+      ],
+      "updatedAt": "2026-11-30T07:37:02Z",
+      "telemetryExecutionIds": [
+        "EXE-20261130T073341091Z-19d9aa48"
+      ],
+      "latestCheckpoint": {
+        "id": "7b195d02474f8fb45b808f1e",
+        "recordedAt": "2026-11-30T07:36:55Z",
+        "executionId": "EXE-20261130T073341091Z-19d9aa48",
+        "repository": "dokimos",
+        "branch": "claude/dokimos-claude-defaults-conformance",
+        "commit": "435df99c7149a32c3fe760107ddb215ecf3c5457",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/dokimos-claude-defaults-conformance",
+        "remoteCommit": "435df99c7149a32c3fe760107ddb215ecf3c5457",
+        "summary": "ClaudeDefaults check, CLI, requirement DOK-OPS-030, tests pushed",
+        "nextAction": "open draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-30T07:37:02Z"
+    },
+    {
+      "id": "WI-0026",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "site/lib/charts.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "site/test/build.test.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "quality/ui-conformance-evidence.json"
+        }
+      ],
+      "updatedAt": "2026-11-30T12:17:37Z",
+      "telemetryExecutionIds": [
+        "EXE-20261130T121120846Z-b3bbcc87"
+      ],
+      "latestCheckpoint": {
+        "id": "871a24cd74a541f32d92af3e",
+        "recordedAt": "2026-11-30T12:17:35Z",
+        "executionId": "EXE-20261130T121120846Z-b3bbcc87",
+        "repository": "dokimos",
+        "branch": "feat/ui-conformance-2026-10",
+        "commit": "1462d874bf537c52a4efb8805261e0d4f1d68535",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "feat/ui-conformance-2026-10",
+        "remoteCommit": "1462d874bf537c52a4efb8805261e0d4f1d68535",
+        "summary": "Merged main, fixed trajectory label clip (CI validate root cause), re-baselined UI conformance evidence (424 pass, 0 fail)",
+        "nextAction": "Complete, validate, push Praxis state, drive CI green",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-30T12:17:37Z"
     }
   ]
 }

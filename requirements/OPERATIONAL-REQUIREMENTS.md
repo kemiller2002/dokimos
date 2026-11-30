@@ -210,3 +210,27 @@ second application. Dokimos MUST NOT duplicate that resolver locally.
 
 Status (2026-10-02): proven on linux-x64 by Conditor's generic Registry
 lifecycle path (see `docs/operations/OPERATIONAL-EVIDENCE.md`).
+
+## Governed-repository Claude Code defaults (Praxis #316)
+
+**DOK-OPS-030 — Claude Code defaults conformance.** Dokimos SHALL report whether
+a governed repository carries Conditor's versioned Claude Code defaults
+(Claude defaults v1; `DF-CON-2026-A009`, Conditor `docs/claude-code-defaults.md`),
+as pure checks over file contents in the `Installation.verify` result shape,
+exposed as `dokimos claude-defaults verify --root <repository>`. The checks
+SHALL report: `CLAUDE.md` is present and references `AGENTS.md`;
+`.claude/settings.json` parses as a JSON object; every default read deny is
+present (local additions allowed); no deny blocks CSV, JSONL, lockfiles, logs
+or requirements paths (a finding, because that evidence must stay readable);
+and a model is set (a non-default model is informational, not a failure).
+Every finding about deny lists SHALL state that deny lists are not a security
+boundary, because repository permission rules do not apply in
+multi-repository cloud sessions.
+
+Done when: `ClaudeDefaultsTests` prove a conforming repository passes, local
+additions and a non-default model are accepted, and each of these is a
+finding: absent or non-referencing `CLAUDE.md`, absent or unparseable
+settings, each missing default deny, a malformed deny list, a missing model,
+and denies that block evidence paths.
+
+Status (2026-11-30): implemented in `src/Dokimos.Core/ClaudeDefaults.fs`.

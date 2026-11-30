@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "dokimos",
-  "nextSeq": 1,
+  "nextSeq": 27,
   "items": [
     {
       "id": "DOK-WEB-001",
@@ -466,6 +466,776 @@
       "createdAt": "2026-09-29T14:53:58Z",
       "updatedAt": "2026-09-30T07:28:51Z",
       "createdBy": "claude",
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0001",
+      "title": "Move dokimos to Praxis 3.7.1 (ROS -> Praxis rename) and Ordo 1.4.0",
+      "description": null,
+      "tags": [
+        "praxis",
+        "ordo",
+        "toolchain"
+      ],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T12:23:55.324Z",
+      "updatedAt": "2026-10-06T12:28:26.000Z",
+      "createdBy": "anthropic/claude-code",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "claude-opus-5-5",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0002",
+      "title": "Move dokimos to Ordo 1.4.1",
+      "description": null,
+      "tags": [
+        "ordo",
+        "toolchain"
+      ],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T13:56:26.181Z",
+      "updatedAt": "2026-10-06T13:57:54.000Z",
+      "createdBy": "anthropic/claude-code",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0003",
+      "title": "Move dokimos to Praxis 3.7.2, Ordo 1.4.2, Visual Engineering 1.0.1 and adopt Conditor",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T16:26:29.929Z",
+      "updatedAt": "2026-10-06T16:31:02Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0004",
+      "title": "Move dokimos to Ordo 1.5.0 via echelon-current 1.2.0 (conditor upgrade --current)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-08T07:15:00.557Z",
+      "updatedAt": "2026-10-08T07:15:58.685Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0005",
+      "title": "quality-gate action: install the pinned Dokimos tool with an isolated NuGet configuration, so a consumer's package source mapping cannot break it",
+      "description": "Found on kemiller2002/fides#16: install.sh runs 'dotnet tool install --add-source <feed>' in the consumer's workspace. NuGet reads the consumer's NuGet.config, and when it declares packageSourceMapping (as Conditor's release-asset feed does), --add-source is refused ('cannot be combined with package source mapping') and the gate never runs. Install from RUNNER_TEMP with --configfile pointing at a config that clears every source and names only the checksum-verified release feed; add a CI regression test that runs install.sh in a workspace with source mapping.",
+      "tags": [
+        "action",
+        "defect"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-08T10:38:46.000Z",
+      "updatedAt": "2026-10-08T10:39:42.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "GH-25",
+      "title": "Add Forma icon usage audit from pinned registry",
+      "description": null,
+      "tags": [],
+      "priority": "high",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-10-08T22:47:49.356Z",
+      "updatedAt": "2026-10-08T22:47:49.356Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "github-issue",
+      "sourceReference": "https://github.com/kemiller2002/dokimos/issues/25"
+    },
+    {
+      "id": "WI-0006",
+      "title": "Adapter-driven behavioral oracle run for the timer workflow (GH-30 follow-up): frozen adapter contract, DOK-ORACLE-TIMER-ADAPTER-1, behavior verify runner",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-12T17:36:38.352Z",
+      "updatedAt": "2026-10-12T17:56:39.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0007",
+      "title": "CONSTRUCT-008: independent mechanical-first construction checks in dokimos construction verify",
+      "description": null,
+      "tags": [
+        "construction"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-13T07:20:50.224Z",
+      "updatedAt": "2026-10-13T07:40:37.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0008",
+      "title": "Independent audit of Ordo pattern recognition reports and delegation packets (ORDO-PATTERN-001)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "ready",
+      "attachments": [],
+      "createdAt": "2026-10-13T20:37:02.316Z",
+      "updatedAt": "2026-10-13T20:37:05Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0009",
+      "title": "CONSTRUCT-010 phase 4 (Dokimos): independent decision-completeness verification in dokimos construction verify (formerly WI-0008 on this branch; id collided with dokimos#37)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-13T23:02:10.753Z",
+      "updatedAt": "2026-10-13T23:05:02.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "GH-34",
+      "title": "Assess and adopt universal UI layout/action conformance (UI-LAYOUT-INTERACTION@1.0.0) for the Dokimos site, results UI and printable report (#34)",
+      "description": null,
+      "tags": [
+        "ui-conformance"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-14T08:42:49.000Z",
+      "updatedAt": "2026-10-14T09:06:09.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "github",
+      "sourceReference": "https://github.com/kemiller2002/dokimos/issues/34"
+    },
+    {
+      "id": "INGEST-REQS-20261018",
+      "title": "Ingest outstanding Praxis requirement sources",
+      "description": "Claim and derive canonical requirements from Dokimos color and reliability sources; preserve provenance and keep implementation work separate.",
+      "tags": [
+        "requirements",
+        "ingestion"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-18T12:48:41.464Z",
+      "updatedAt": "2026-10-18T12:59:02.094Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": "2026-10-18 ingestion request"
+    },
+    {
+      "id": "DOKIMOS-REL-001",
+      "title": "Implement independent completion-evidence verification",
+      "description": "Implement RQ-DOKIMOS-REL-001 after the REL-ORDO-001 contract is available.",
+      "tags": [
+        "requirements",
+        "implementation"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-18T12:53:20.121Z",
+      "updatedAt": "2026-10-18T22:55:52.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "Praxis inbox",
+      "sourceReference": "INPUT-f1620e8ac38269ea"
+    },
+    {
+      "id": "PRAXIS-EXECUTIONS-COMPAT-20261018",
+      "title": "Exclude Praxis-managed execution state from attribution",
+      "description": "Add .ros/executions/** to the existing managed-state ignore list so the pinned validator does not classify Praxis execution envelopes as product changes.",
+      "tags": [
+        "governance",
+        "compatibility"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-18T13:01:40.650Z",
+      "updatedAt": "2026-10-18T13:03:46.706Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "CI validation",
+      "sourceReference": "percepta/actions/runs/39129621742"
+    },
+    {
+      "id": "DOKIMOS-REL-002",
+      "title": "Close REL-DOKIMOS-001 verification gaps: replay spelling, freshness, validation binding",
+      "description": "Follow-up audit of DOKIMOS-REL-001 for the Echelon reliability integration: fail closed on consumed-digest case, optional freshness window, validation-bound evidence, negative tests.",
+      "tags": [
+        "requirements",
+        "implementation"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-19T13:03:49.000Z",
+      "updatedAt": "2026-10-19T13:04:18.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "Praxis inbox",
+      "sourceReference": "INPUT-f1620e8ac38269ea"
+    },
+    {
+      "id": "RELEASE-0-6-0",
+      "title": "Prepare Dokimos 0.6.0 (independent completion verification)",
+      "description": null,
+      "tags": [
+        "release"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-19T17:19:36.000Z",
+      "updatedAt": "2026-10-19T17:19:44.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "DOKIMOS-REL-003",
+      "title": "Attested completion evidence (REL-001 F1)",
+      "description": "REL-001 C3b showed Praxis-supplied observations can be forged by the agent. Implement attested mode (run02 contracts I4/I6): TrustedVerifierKeys and ValidationPolicyDigest on dokimos.completion-authority/1, optional Attestation (DSSE v1, ECDSA P-256/SHA-256) on evidence observations, binding rules and DOK.COMPLETION.ATTESTATION_* / EVIDENCE_UNATTESTED codes; release 0.7.0.",
+      "tags": [
+        "requirements",
+        "implementation"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-20T07:56:33.000Z",
+      "updatedAt": "2026-10-20T08:15:01.000Z",
+      "createdBy": "anthropic/claude-code",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0010",
+      "title": "Rehearsal 5 workstream C: provenance-safe content-addressed evidence reuse and affected-test selection",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-27T15:26:16.148Z",
+      "updatedAt": "2026-10-27T15:47:59.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0011",
+      "title": "Release Dokimos 0.8.0 (evidence reuse, PR #56) for the Rehearsal 5 dependency set",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-27T18:02:47.570Z",
+      "updatedAt": "2026-10-27T18:07:21Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0012",
+      "title": "EII Workstream G: independent publication of passing and failing evidence in the evidence store; capability declaration; replay measurement",
+      "description": "Requirement source: .praxis/inbox/documents/2026-10-28-EII-G-evidence-publishing.md",
+      "tags": [],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-28T00:55:28.000Z",
+      "updatedAt": "2026-10-28T03:55:12.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "praxis-inbox",
+      "sourceReference": ".praxis/inbox/documents/2026-10-28-EII-G-evidence-publishing.md"
+    },
+    {
+      "id": "WI-0013",
+      "title": "Release Dokimos 0.9.0 (mandatory final verification, PR #59) for the Rehearsal 6 dependency set",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-28T12:29:08.181Z",
+      "updatedAt": "2026-10-28T12:30:50Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0014",
+      "title": "Quality-gate revision input: bind evidence to the pull-request head an unattended merge is authorized for (praxis WI-0104)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-28T22:19:16.425Z",
+      "updatedAt": "2026-10-28T22:57:38.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0015",
+      "title": "Verification-compiler benchmarks B1/B2 (Rehearsal 9 preparation)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-02T01:42:53.533Z",
+      "updatedAt": "2026-11-02T01:43:24Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0016",
+      "title": "Dokimos componentMatches lacks url-input (Indy Init Rehearsal 009: INV-029 fails V1 exists)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-04T05:43:17.214Z",
+      "updatedAt": "2026-11-04T05:45:30.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "DOK-REL-0111",
+      "title": "Release 0.11.1: url-input requirement component (dokimos#67) for Rehearsal 010",
+      "description": "Version bump so a released, qualified Dokimos carries the url-input fix merged in #67 (Indy-init Rehearsal 010 readiness; the owner tags, publishes and registers it in echelon-current).",
+      "tags": [
+        "release"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-04T08:55:05.000Z",
+      "updatedAt": "2026-11-04T09:07:26.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "claude",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0017",
+      "title": "DOK-URL-001: repoint the pinned Forma 0.3.0 release URL (old echelon-design-system URL now 404)",
+      "description": "Source: .praxis/inbox/documents/2026-11-09-DOK-URL-001-forma-release-url.md",
+      "tags": [
+        "dependencies"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-09T14:29:47.000Z",
+      "updatedAt": "2026-11-09T14:30:10.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0018",
+      "title": "Upgrade Aegis 1.0.0 -> 2.0.0 (echelon-current 1.40.0)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-25T12:17:20.426Z",
+      "updatedAt": "2026-11-25T13:10:48.928Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0019",
+      "title": "Make F# nullness handling compile cleanly on both .NET 10 and .NET 11 SDKs (FS3262)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-25T15:21:29.026Z",
+      "updatedAt": "2026-11-25T15:25:54.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0020",
+      "title": "Move Aegis 2.0.1 pins to 2.0.2 (WebAssembly detached-capture hang fix)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-25T15:39:36.072Z",
+      "updatedAt": "2026-11-25T15:56:34Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0021",
+      "title": "Upgrade to echelon-current 1.42.0 (Praxis 3.25.0, Ordo 1.20.0, Forma 1.0.1 with Echelon theme 1.1.0, Folio 0.4.1)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-25T17:56:28.492Z",
+      "updatedAt": "2026-11-25T18:12:03.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0022",
+      "title": "INIT-012: draft architectural reliability verification requirements (RQ-DOKIMOS-ARCH-001) — automatable subset only",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-25T20:14:30.404Z",
+      "updatedAt": "2026-11-26T00:34:33.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0023",
+      "title": "Upgrade to echelon-current 1.43.0 (Praxis 3.25.0 -> 3.26.0)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-26T00:28:56.427Z",
+      "updatedAt": "2026-11-26T00:37:35.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0024",
+      "title": "DOK-VC-ADV-001: coverage keeps the worst outcome for a repeated test identity (TRX theory rows, retries, reruns); supersedes PR #71 whose WI-0018 collided with main",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-29T08:53:37.130Z",
+      "updatedAt": "2026-11-29T08:56:01.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0025",
+      "title": "Conformance check for Conditor Claude Code defaults (Praxis #316)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-30T07:33:37.555Z",
+      "updatedAt": "2026-11-30T07:37:02Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0026",
+      "title": "Re-baseline GH-34 UI conformance after merging main (Forma 1.0.1, Folio 0.4.1, Playwright 1.63.0) and fix the site-home 768px chart-label overflow CI failure",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-30T12:11:16.574Z",
+      "updatedAt": "2026-11-30T12:17:37Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
       "source": "manual",
       "sourceReference": null
     }

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "name": "dokimos",
+  "registryAuthority": {
+    "kind": "resolved-release-set",
+    "path": ".conditor/authority/resolved-release-set.json",
+    "sha256": "4851c24d52cf3a7ef6dd2ccec26ef7a97c769dd06076b51dfede387c5a8cf8c9"
+  },
+  "components": [
+    {
+      "id": "ordo",
+      "version": "1.20.0",
+      "required": true
+    },
+    {
+      "id": "praxis",
+      "version": "3.26.0",
+      "required": true
+    },
+    {
+      "id": "visual-engineering",
+      "version": "1.0.1",
+      "required": true
+    },
+    {
+      "id": "forma",
+      "version": "1.0.1",
+      "required": true
+    },
+    {
+      "id": "echelon-theme",
+      "version": "1.1.0",
+      "required": true
+    },
+    {
+      "id": "folio",
+      "version": "0.4.1",
+      "required": true
+    }
+  ],
+  "requirements": [],
+  "execution": {
+    "enabled": false
+  }
+}
