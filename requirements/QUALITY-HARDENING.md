@@ -1,6 +1,6 @@
 # Dokimos Quality-Hardening Requirements
 
-Status: proposed requirements
+Status: DOK-QUAL-001, -002, -005 and -008 implemented (issue #16, `docs/quality/RATCHET-RULES.md`); DOK-QUAL-003, -004, -006 and -007 proposed
 Date: 2026-10-04
 
 These requirements make architectural shortcuts and unsafe failure defaults visible as evidence. Dokimos remains an evidence and policy system, not the semantic authority for application architecture.
