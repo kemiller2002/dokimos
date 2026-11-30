@@ -68,3 +68,4 @@
 | WI-0022 | INIT-012: draft architectural reliability verification requirements (RQ-DOKIMOS-ARCH-001) — automatable subset only | complete |  | medium |
 | WI-0023 | Upgrade to echelon-current 1.43.0 (Praxis 3.25.0 -> 3.26.0) | complete |  | medium |
 | WI-0024 | DOK-VC-ADV-001: coverage keeps the worst outcome for a repeated test identity (TRX theory rows, retries, reruns); supersedes PR #71 whose WI-0018 collided with main | complete |  | medium |
+| WI-0025 | Conformance check for Conditor Claude Code defaults (Praxis #316) | complete |  | medium |
