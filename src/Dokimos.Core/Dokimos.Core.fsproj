@@ -26,6 +26,14 @@
     <Compile Include="CanonicalComparison.fs" />
     <Compile Include="Evaluation.fs" />
     <Compile Include="Json.fs" />
+    <Compile Include="EvidenceCheckpoint.fs" />
+    <Compile Include="EvidenceReuse.fs" />
+    <Compile Include="FinalVerification.fs" />
+    <Compile Include="CompletionAttestation.fs" />
+    <Compile Include="CompletionAttestationBinding.fs" />
+    <Compile Include="CompletionVerification.fs" />
+    <Compile Include="CompletionWire.fs" />
+    <Compile Include="EvidenceReuseWire.fs" />
     <Compile Include="RepositoryIdentity.fs" />
     <Compile Include="PolicyDecoders.fs" />
     <Compile Include="Contracts.fs" />
@@ -34,6 +42,7 @@
     <Compile Include="History.fs" />
     <Compile Include="HistoryContract.fs" />
     <Compile Include="Installation.fs" />
+    <Compile Include="ClaudeDefaults.fs" />
     <Compile Include="Results.fs" />
     <Compile Include="QualityRules.fs" />
     <Compile Include="SourceLexing.fs" />
@@ -42,6 +51,8 @@
     <Compile Include="Ratchet.fs" />
     <Compile Include="RatchetDtos.fs" />
     <Compile Include="RatchetContract.fs" />
+    <Compile Include="ReliabilityArchitecture.fs" />
+    <Compile Include="ReliabilityArchitectureContract.fs" />
     <Compile Include="EcirAudit.fs" />
     <Compile Include="ConstructionCanonical.fs" />
     <Compile Include="ConstructionDecisionModel.fs" />
@@ -64,6 +75,17 @@
     <Compile Include="BehaviorOracle.fs" />
     <Compile Include="BehaviorVerification.fs" />
     <Compile Include="BehaviorWire.fs" />
+    <Compile Include="Verification/Obligations.fs" />
+    <Compile Include="Verification/JavaScriptLexing.fs" />
+    <Compile Include="Verification/TestScan.fs" />
+    <Compile Include="Verification/TestResults.fs" />
+    <Compile Include="Verification/Coverage.fs" />
+    <Compile Include="Verification/Scaffold.fs" />
+    <Compile Include="Verification/FaultProbe.fs" />
+    <Compile Include="Verification/RequirementEvidence.fs" />
+    <Compile Include="Verification/RequirementJudging.fs" />
+    <Compile Include="Verification/RequirementVerification.fs" />
+    <Compile Include="Verification/RequirementOrdo.fs" />
     <EmbeddedResource Include="ConstructionHarness.fsx" LogicalName="Dokimos.Core.ConstructionHarness.fsx" />
     <EmbeddedResource Include="BehaviorDriver.fsx" LogicalName="Dokimos.Core.BehaviorDriver.fsx" />
   </ItemGroup>

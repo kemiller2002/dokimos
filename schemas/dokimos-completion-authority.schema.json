@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echelonfoundry.com/dokimos/schemas/completion-authority",
+  "title": "Dokimos completion verification authority",
+  "description": "Host-supplied authoritative expectations and independent evidence observations for one completion attempt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["SchemaVersion", "WorkItemId", "ClaimToken", "FencingGeneration", "ExpectedCommit", "ExpectedVerificationRevision", "SupportedOrdoContractVersions", "ExpectedOrdoContractDigest", "RequiredRequirementIds", "RequiredDecisionIds", "RequiredConflictResolutionIds", "RequiredValidationNames", "Evidence", "ConsumedPacketDigests"],
+  "properties": {
+    "SchemaVersion": { "const": "dokimos.completion-authority/1" },
+    "WorkItemId": { "type": "string", "minLength": 1 },
+    "ClaimToken": { "type": "string", "minLength": 1 },
+    "FencingGeneration": { "type": "integer", "minimum": 0 },
+    "ExpectedCommit": { "$ref": "#/$defs/revision" },
+    "ExpectedVerificationRevision": { "$ref": "#/$defs/revision" },
+    "SupportedOrdoContractVersions": { "$ref": "#/$defs/identifiers" },
+    "ExpectedOrdoContractDigest": { "$ref": "#/$defs/digest" },
+    "RequiredRequirementIds": { "$ref": "#/$defs/identifiers" },
+    "RequiredDecisionIds": { "$ref": "#/$defs/identifiers" },
+    "RequiredConflictResolutionIds": { "$ref": "#/$defs/identifiers" },
+    "RequiredValidationNames": { "$ref": "#/$defs/identifiers" },
+    "Evidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["Id", "Digest", "Revision", "Status", "Reusable"],
+        "properties": {
+          "Id": { "type": "string", "minLength": 1 },
+          "Digest": { "$ref": "#/$defs/digest" },
+          "Revision": { "$ref": "#/$defs/revision" },
+          "Status": { "enum": ["passed", "failed", "unavailable"] },
+          "Reusable": { "type": "boolean" },
+          "ObservedAt": {
+            "$ref": "#/$defs/instant",
+            "description": "Optional. When the host observed this evidence. Required for freshness when ClaimAcquiredAt or LeaseExpiresAt is present."
+          },
+          "Validation": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional. The validation this observation proves; when present only that validation may cite it, and that validation must cite at least one evidence item bound to it."
+          },
+          "Provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["EvidenceIdentity", "Freshness", "ProducedAtRevision"],
+            "description": "Optional (added after Dokimos 0.7.0). Where and under which content-addressed identity (dokimos.evidence-identity/1) the evidence was produced. ProducedAtRevision different from Revision means the evidence is carried forward: it must be Reusable and content-addressed. Live evidence is never reusable; per-commit evidence never crosses a commit.",
+            "properties": {
+              "EvidenceIdentity": { "$ref": "#/$defs/digest" },
+              "Freshness": { "enum": ["content-addressed", "per-commit", "live"] },
+              "ProducedAtRevision": { "$ref": "#/$defs/revision" }
+            }
+          },
+          "Attestation": {
+            "$ref": "#/$defs/dsseEnvelope",
+            "description": "Optional (attested mode). The DSSE v1 envelope of an echelon.verification-receipt/1 signed by a trusted verifier. Required for evidence satisfying a required validation when TrustedVerifierKeys is non-empty; ignored otherwise. Its shape is judged semantically (DOK.COMPLETION.ATTESTATION_MALFORMED), so this schema only requires an object."
+          }
+        }
+      }
+    },
+    "ConsumedPacketDigests": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/digest" }
+    },
+    "ClaimAcquiredAt": {
+      "$ref": "#/$defs/instant",
+      "description": "Optional. When the current claim/lease was acquired. Non-reusable evidence observed earlier is stale."
+    },
+    "LeaseExpiresAt": {
+      "$ref": "#/$defs/instant",
+      "description": "Optional. When the current lease expires. Requires EvaluatedAt; evaluation or evidence at or after expiry is stale."
+    },
+    "EvaluatedAt": {
+      "$ref": "#/$defs/instant",
+      "description": "Optional. Host-supplied evaluation instant. Dokimos never reads the clock, so receipts stay deterministic."
+    },
+    "TrustedVerifierKeys": {
+      "type": "array",
+      "description": "Optional. Verifier keys whose signed receipts the host trusts. A non-empty list selects attested mode; absent or empty keeps 0.6.0 behaviour.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["KeyId", "Algorithm", "PublicKey"],
+        "properties": {
+          "KeyId": { "$ref": "#/$defs/digest", "description": "sha256: + hex SHA-256 of the SubjectPublicKeyInfo DER; must match PublicKey." },
+          "Algorithm": { "const": "ecdsa-p256-sha256" },
+          "PublicKey": { "type": "string", "minLength": 1, "contentEncoding": "base64", "description": "Base64 SubjectPublicKeyInfo DER of an ECDSA P-256 key." }
+        }
+      }
+    },
+    "ValidationPolicyDigest": {
+      "$ref": "#/$defs/digest",
+      "description": "Optional. sha256: digest of the host-owned echelon.validation-policy/1 file that every attested receipt must bind."
+    }
+  },
+  "$defs": {
+    "revision": { "type": "string", "pattern": "^(?:[0-9A-Fa-f]{40}|[0-9A-Fa-f]{64})$" },
+    "digest": { "type": "string", "pattern": "^sha256:[0-9A-Fa-f]{64}$" },
+    "instant": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,7})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "dsseEnvelope": {
+      "type": "object",
+      "description": "DSSE v1 envelope: payloadType, base64 payload and signatures [{ keyid, sig }] (ECDSA P-256 / SHA-256, IEEE P1363 r||s, over the DSSE PAE)."
+    },
+    "identifiers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

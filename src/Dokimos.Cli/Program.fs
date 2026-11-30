@@ -40,26 +40,6 @@ module Program =
             if Directory.Exists path then Directory.EnumerateFiles(path, "*.trx", SearchOption.AllDirectories) |> Seq.sort |> Seq.toList
             else [ path ])
 
-    let version () =
-        let releaseVersion, sourceCommit = Installation.releaseOf DokimosInfo.version
-        Output.data (
-            Contracts.serialize
-                {| Contract = "dokimos.version"
-                   SchemaVersion = "1.1.0"
-                   SystemId = "dokimos"
-                   Repository = "kemiller2002/dokimos"
-                   Executable = "dokimos"
-                   CompatibilityAliases = ([]: string list)
-                   DokimosVersion = DokimosInfo.version
-                   ReleaseVersion = releaseVersion
-                   SourceCommit = sourceCommit
-                   Contracts =
-                    {| Snapshot = Contracts.supportedSnapshotSchemas
-                       Comparison = [ Contracts.ComparisonSchemaVersion ]
-                       Evaluation = [ Contracts.EvaluationSchemaVersion ]
-                       Policy = Contracts.supportedPolicySchemas |} |}
-        )
-
     let capabilities () =
         let determinism =
             function
@@ -427,6 +407,11 @@ module Program =
             let root = Arguments.tryOne "root" parsed |> Option.defaultValue "."
             checksOutput command (Installation.verify (readRelative root)))
 
+    let claudeDefaults command args =
+        withArgs [ "root" ] args (fun parsed ->
+            let root = Arguments.tryOne "root" parsed |> Option.defaultValue "."
+            checksOutput command (ClaudeDefaults.verify (readRelative root)))
+
     /// Application-facing results contract: the evaluation plus stored
     /// history, projected for UIs and reports without recomputation.
     let results args =
@@ -471,6 +456,8 @@ module Program =
               "  ecir recognition-audit --manifest FILE --blueprint FILE --report FILE [--decisions FILE] [--approvals FILE] [--packets DIR]   independent audit of an Ordo pattern-recognition report and its delegation packets"
               "  construction verify ...                   independent construction verification (see `dokimos construction verify`)"
               "  behavior verify ...                       build a candidate commit and drive its frozen oracle adapter (executes candidate code; see `dokimos behavior verify`)"
+              "  completion verify --packet F --authority F   independently verify revision-bound completion evidence"
+              "  evidence plan|record ...                  content-addressed evidence reuse, affected-test selection, and publication of passing and failing runs (see `dokimos evidence`)"
               "  evaluate --baseline b --current c --policy p [--exceptions quality/exceptions.json]"
               "  results --baseline b --current c --policy p [--store dir]   application-facing results contract"
               "  store init|put|get|accept-baseline|baseline --store dir ..."
@@ -479,6 +466,8 @@ module Program =
               "  upgrade [--root .] [--version v] [--action-ref sha] [--source dir]...   upgrade Dokimos-owned repository state"
               "  history [findings] --store dir [--repository r] [--metric id [--scope s]] [--file path]"
               "  ratchet check|baseline init|baseline update|baseline diff|rules   baseline-derived change-quality ratchet (see `dokimos ratchet`)"
+              "  architecture check [--root .] [--json]   reliability architecture rules DOK-ARCH-001/005/006 (see `dokimos architecture`)"
+              "  verification compile|scaffold|coverage|probe|requirements ...   verification compiler: plan intake, test scaffolds, exact coverage, fault probes, manifest-driven requirement verification (see `dokimos verification`)"
               "  identity [--root .] [--expected id] [--remote url]   ros.json repository identity conformance (0 consistent, 4 mismatch, 3 undetermined)"
               "exit codes: 0 continue, 1 unexpected fault, 2 invalid invocation, 3 evidence unavailable/invalid, 4 policy failure or ratchet regression, 5 store conflict, 6 invalid or expired quality exceptions" ]
 
@@ -487,13 +476,15 @@ module Program =
     let dispatch (args: string list) =
         match args with
         | [ "version" ]
-        | [ "--version" ] -> version ()
+        | [ "--version" ] -> VersionCommand.report ()
         | [ "capabilities" ] -> capabilities ()
         | "compare" :: rest -> compare rest
         | "ecir" :: "audit" :: rest -> EcirCommand.ecirAudit rest
         | "ecir" :: "recognition-audit" :: rest -> EcirCommand.recognitionAudit rest
         | "construction" :: "verify" :: rest -> ConstructionCommand.verify rest
         | "behavior" :: "verify" :: rest -> BehaviorCommand.verify rest
+        | "completion" :: "verify" :: rest -> CompletionCommand.verify rest
+        | "evidence" :: rest -> EvidenceCommand.dispatch rest
         | "evaluate" :: rest -> evaluate rest
         | "snapshot" :: rest -> snapshot rest
         | "measure" :: rest -> measure rest
@@ -505,9 +496,12 @@ module Program =
         | "status" :: rest -> verify "status" rest
         | "verify" :: rest -> verify "verify" rest
         | "doctor" :: rest -> verify "doctor" rest
+        | "claude-defaults" :: "verify" :: rest -> claudeDefaults "claude-defaults verify" rest
         | "upgrade" :: rest -> upgrade rest
         | "identity" :: rest -> IdentityCommand.identity rest
+        | "verification" :: rest -> VerificationCommand.dispatch rest
         | "ratchet" :: rest -> RatchetCommand.dispatch rest
+        | "architecture" :: rest -> ArchitectureCommand.dispatch rest
         | _ -> Output.invalid "invalid-arguments" usage
 
     /// Aegis configuration for the CLI process. Faults are written as Aegis

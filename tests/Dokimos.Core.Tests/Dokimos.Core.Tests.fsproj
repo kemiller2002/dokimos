@@ -37,9 +37,16 @@
     <Compile Include="CapabilitiesTests.fs" />
     <Compile Include="EvaluationTests.fs" />
     <Compile Include="ContractsTests.fs" />
+    <Compile Include="CompletionVerificationTests.fs" />
+    <Compile Include="CompletionAttestationFixtures.fs" />
+    <Compile Include="CompletionAttestationTests.fs" />
+    <Compile Include="CompletionAttestationIntakeTests.fs" />
+    <Compile Include="EvidenceReuseTests.fs" />
+    <Compile Include="EvidencePublicationTests.fs" />
     <Compile Include="RepositoryIdentityTests.fs" />
     <Compile Include="QualitySignalsTests.fs" />
     <Compile Include="QualityRatchetTests.fs" />
+    <Compile Include="ReliabilityArchitectureTests.fs" />
     <Compile Include="EvidenceStoreTests.fs" />
     <Compile Include="HistoryTests.fs" />
     <Compile Include="EcirAuditTests.fs" />
@@ -49,7 +56,11 @@
     <Compile Include="ConstructionEvidenceTests.fs" />
     <Compile Include="ConstructionMechanicalTests.fs" />
     <Compile Include="ConstructionDecisionFixtures.fs" />
+    <Compile Include="ClaudeDefaultsTests.fs" />
     <Compile Include="ConstructionDecisionTests.fs" />
     <Compile Include="BehaviorOracleTests.fs" />
+    <Compile Include="VerificationTests.fs" />
+    <Compile Include="AdversarialVerificationTests.fs" />
+    <Compile Include="RequirementVerificationTests.fs" />
   </ItemGroup>
 </Project>

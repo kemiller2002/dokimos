@@ -1,7 +1,7 @@
 {
   "name": "dokimos-site",
   "private": true,
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Static public website for Dokimos. The F# system itself builds with dotnet; this manifest only drives the site and its Echelon verification tooling.",
   "type": "module",
   "engines": {
@@ -23,11 +23,12 @@
     "icons:audit": "node tools/icon-usage-audit.mjs"
   },
   "devDependencies": {
-    "@echelon-foundry/design-system": "https://github.com/kemiller2002/echelon-design-system/releases/download/v0.3.0/echelon-foundry-design-system-0.3.0.tgz",
-    "@echelon-foundry/print-components": "github:kemiller2002/folio#8fd8516dddd599290ad302974210832086112e25",
+    "@echelon-foundry/design-system": "https://github.com/kemiller2002/forma/releases/download/v1.0.1/echelon-foundry-design-system-1.0.1.tgz",
+    "@echelon-foundry/echelon-theme": "https://github.com/kemiller2002/echelon-design-system/releases/download/v1.1.0/echelon-foundry-echelon-theme-1.1.0.tgz",
+    "@echelon-foundry/print-components": "https://github.com/kemiller2002/folio/releases/download/v0.4.1/echelon-foundry-print-components-0.4.1.tgz",
     "@echelon-foundry/visual-engineering": "1.0.1",
     "@playwright/test": "1.56.1",
     "axe-core": "4.13.0",
-    "playwright": "1.56.1"
+    "playwright": "1.63.0"
   }
 }

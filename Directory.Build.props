@@ -8,16 +8,16 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <DebugType>none</DebugType>
     <!-- Dokimos release version. Release tags are dokimos-v$(Version). -->
-    <Version>0.5.0</Version>
+    <Version>0.11.1</Version>
     <Authors>Echelon Foundry</Authors>
     <IsPackable>false</IsPackable>
     <RepositoryUrl>https://github.com/kemiller2002/dokimos</RepositoryUrl>
-    <!-- MIT (LICENSE). As sole copyright holder the owner can license later
-         versions differently; published versions stay MIT. -->
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- Current source uses PolyForm Noncommercial 1.0.0 (LICENSE).
+         Previously published versions retain their original licenses. -->
+    <PackageLicenseExpression>PolyForm-Noncommercial-1.0.0</PackageLicenseExpression>
     <!-- FSharp.Core is pinned rather than implied by whichever SDK builds the
          solution, so every toolchain produces the same dependency graph.
-         Aegis.Core 1.0.0 requires FSharp.Core >= 10.1.400. -->
+         Aegis.Core 2.0.2 requires FSharp.Core >= 10.1.400. -->
     <DisableImplicitFSharpCoreReference>true</DisableImplicitFSharpCoreReference>
   </PropertyGroup>
   <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.fsproj'">
