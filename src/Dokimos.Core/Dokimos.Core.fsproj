@@ -42,6 +42,7 @@
     <Compile Include="History.fs" />
     <Compile Include="HistoryContract.fs" />
     <Compile Include="Installation.fs" />
+    <Compile Include="ClaudeDefaults.fs" />
     <Compile Include="Results.fs" />
     <Compile Include="QualityRules.fs" />
     <Compile Include="SourceLexing.fs" />

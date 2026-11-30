@@ -407,6 +407,11 @@ module Program =
             let root = Arguments.tryOne "root" parsed |> Option.defaultValue "."
             checksOutput command (Installation.verify (readRelative root)))
 
+    let claudeDefaults command args =
+        withArgs [ "root" ] args (fun parsed ->
+            let root = Arguments.tryOne "root" parsed |> Option.defaultValue "."
+            checksOutput command (ClaudeDefaults.verify (readRelative root)))
+
     /// Application-facing results contract: the evaluation plus stored
     /// history, projected for UIs and reports without recomputation.
     let results args =
@@ -491,6 +496,7 @@ module Program =
         | "status" :: rest -> verify "status" rest
         | "verify" :: rest -> verify "verify" rest
         | "doctor" :: rest -> verify "doctor" rest
+        | "claude-defaults" :: "verify" :: rest -> claudeDefaults "claude-defaults verify" rest
         | "upgrade" :: rest -> upgrade rest
         | "identity" :: rest -> IdentityCommand.identity rest
         | "verification" :: rest -> VerificationCommand.dispatch rest
