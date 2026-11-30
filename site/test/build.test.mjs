@@ -162,6 +162,23 @@ test("charts have text alternatives and data tables", () => {
   assert.equal(all(/Data table for this chart/g, home).length, 2, "each homepage chart needs a data table");
 });
 
+// Regression (ULI-L05): with a 188-unit label column, "Best demonstrated (D) 31"
+// fitted the local fallback monospace with 5 px to spare and was clipped by
+// the SVG edge on CI's (0.63em per character measured at 768 px). Every
+// left-anchored trajectory label must fit inside the viewBox at 0.65em.
+test("trajectory chart labels fit inside the chart at a wide monospace advance", () => {
+  const home = read("index.html");
+  const svg = all(/<svg class="chart trajectory-chart"[^>]*viewBox="0 0 (\d+) \d+"[^>]*>([\s\S]*?)<\/svg>/g, home);
+  assert.equal(svg.length, 1, "homepage should render one trajectory chart");
+  const width = Number(svg[0][1]);
+  const labels = all(/<text x="([\d.]+)" y="[\d.]+">([^<]+)<\/text>/g, svg[0][2]);
+  assert.ok(labels.some((label) => label[2].startsWith("Best demonstrated")), "the best-demonstrated label must be checked");
+  labels.forEach(([, x, text]) => {
+    const right = Number(x) + text.length * 12 * 0.65;
+    assert.ok(right <= width, `"${text}" ends at ${right.toFixed(1)} of ${width} at 0.65em per character`);
+  });
+});
+
 test("status is never conveyed by colour alone", () => {
   documents.forEach(({ file, html }) => {
     const opened = all(/<span class="(?:state|status) /g, html).length;

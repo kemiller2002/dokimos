@@ -1,7 +1,8 @@
-// Vendored verbatim from @echelon-foundry/forma-conformance 0.1.0 (unpublished;
-// kemiller2002/forma PR #158, packages/conformance/src/index.mjs at commit
-// 8a0bfac8a2941e638c0b29ad67ccfd4405c4278b). Replace this directory with the
-// published package when it is released; do not edit below this header.
+// Vendored verbatim from @echelon-foundry/forma-conformance 0.1.0:
+// kemiller2002/forma packages/conformance/src/index.mjs at merge commit
+// f37be1661c13670ccf38746b14e2783624bfdeca (PR #158; byte-identical to the
+// PR head 8a0bfac). Replace this directory with the published package when
+// it is released; do not edit below this header.
 
 import { expect } from "@playwright/test";
 import {

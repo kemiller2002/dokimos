@@ -52,8 +52,8 @@ export const surfaces = [
   { id: "results-report", origin: "UI_RESULTS_ORIGIN", path: "/report.html", kind: "print", groups: [], print: true },
 ];
 
-const FORMA = "Forma (kemiller2002/forma); the results UI renders the pinned Forma 0.3.0 release";
-const FOLIO = "Folio (kemiller2002/folio); the report renders @echelon-foundry/print-components 0.3.0";
+const FORMA = "Forma (kemiller2002/forma); the results UI renders the pinned Forma 1.0.1 release";
+const FOLIO = "Folio (kemiller2002/folio); the report renders @echelon-foundry/print-components 0.4.1";
 const ECHELON = "Echelon Foundry (kemiller2002/echelon-foundry); site/assets/css/echelon-foundry.css is its unmodified, hash-pinned stylesheet";
 const SITE = SITE_PAGES.map(([id]) => id);
 const RESULTS = RESULTS_PAGES.map((name) => `results-${name}`);
@@ -68,17 +68,7 @@ export const exceptions = [
     surfaces: RESULTS,
     check: "word integrity in tables",
     reason:
-      "Forma sets `:where(td, th) { overflow-wrap: anywhere }`, so the automatic table layout squeezes data-grid columns until short words split across lines (\"require|d-eviden|ce\", \"reposit|ory\"). Data-grid wrapping is Forma's primitive (ULI-L03).",
-    owner: FORMA,
-    reviewTrigger: "the next Forma release the results UI pins: re-run ui:conformance and remove this exception when the check passes",
-  },
-  {
-    ruleId: "ULI-L05",
-    surfaces: RESULTS,
-    check: "page overflow at 200% text",
-    widths: [390, 768],
-    reason:
-      "At 200% text Forma's stacked data grid keeps its label track at `minmax(6.5rem, 0.4fr)`, leaving status lozenges no room, so they escape the viewport. The stacked data-grid composition is Forma's primitive (ULI-L03/L09).",
+      "Forma sets `:where(h1, …, td, th, …) { overflow-wrap: anywhere }`, so the automatic table layout squeezes data-grid columns until short words split across lines (\"require|d-eviden|ce\", \"reposit|ory\"). Data-grid wrapping is Forma's primitive (ULI-L03).",
     owner: FORMA,
     reviewTrigger: "the next Forma release the results UI pins: re-run ui:conformance and remove this exception when the check passes",
   },
@@ -97,21 +87,17 @@ export const exceptions = [
     surfaces: ["site-home"],
     check: "page overflow",
     widths: [320, 390],
-    escapes: (escape) => escape.startsWith('text "'),
+    // Only SVG text that is off-screen inside the scroller: a run ending
+    // within the viewport is clipped by the SVG edge itself, a real defect
+    // this exception must not hide.
+    escapes: (escape, width) => {
+      const extent = /^text ".*" (-?[\d.]+)\.\.(-?[\d.]+)$/.exec(escape);
+      return extent !== null && Number(extent[2]) > width;
+    },
     reason:
-      "False positive in the forma-conformance overflow helper: chart SVG labels sit inside the trajectory and hotspot charts' labelled, focusable `role=region` scroller (the contract's permitted contained scroller; the page itself does not scroll). The helper stops at the SVG's own `overflow: hidden` and never reaches that scroller, so it reports the labels as escaping.",
+      "False positive in the forma-conformance overflow helper: at phone widths the 600px chart SVGs sit inside the trajectory and hotspot charts' labelled, focusable `role=region` scroller (the contract's permitted contained scroller; the page itself does not scroll), so labels past the viewport edge are reachable by scrolling that region. The helper stops at the SVG's own `overflow: hidden` and never reaches the scroller, so it reports those labels as escaping. Covers only text runs that end beyond the viewport.",
     owner: "Forma (kemiller2002/forma): @echelon-foundry/forma-conformance measureOverflow",
     reviewTrigger: "the next forma-conformance release: re-vendor it, re-run ui:conformance and remove this exception when the check passes",
-  },
-  {
-    ruleId: "ULI-L05",
-    surfaces: ["results-report"],
-    check: "page overflow",
-    widths: [320, 390],
-    reason:
-      "On a phone-width screen preview Folio's print stylesheet wraps tables in a contained scroller but leaves long unbreakable identifiers (sha256 digests, build versions) in the title page and integrity list unwrapped, so the preview scrolls horizontally. Printed A4 output and the PDF have no overflow (measured).",
-    owner: FOLIO,
-    reviewTrigger: "the next print-components release Dokimos pins: re-run ui:conformance and remove this exception when the check passes",
   },
   {
     ruleId: "ULI-L09",
@@ -140,5 +126,5 @@ export const covering = (surfaceId, check, report, width) =>
       exception.surfaces.includes(surfaceId) &&
       exception.check === check &&
       (!exception.widths || exception.widths.includes(width)) &&
-      (!exception.escapes || ((report.escapes ?? []).length > 0 && report.escapes.every(exception.escapes))),
+      (!exception.escapes || ((report.escapes ?? []).length > 0 && report.escapes.every((escape) => exception.escapes(escape, width)))),
   );

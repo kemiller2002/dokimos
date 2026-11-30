@@ -1,7 +1,7 @@
 {
   "standardVersion": "1.0.0",
   "repository": "kemiller2002/dokimos",
-  "revision": "32a3801c55efd0d74f0d152786b3506479e4e77a",
+  "revision": "e02d372e670fb1c6718eb6438122e8834666967b",
   "classification": "app-ui",
   "surfaces": [
     {
@@ -81,7 +81,7 @@
           "expectedOutcome": "the URL targets #main-content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/\", post=\"http://127.0.0.1:40969/#main-content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/\", post=\"http://127.0.0.1:33229/#main-content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -95,7 +95,7 @@
           "expectedOutcome": "/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/#ui-conformance-start\", post=\"http://127.0.0.1:40969/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/#ui-conformance-start\", post=\"http://127.0.0.1:33229/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -109,7 +109,7 @@
           "expectedOutcome": "/how-it-works/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/\", post=\"http://127.0.0.1:40969/how-it-works/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/\", post=\"http://127.0.0.1:33229/how-it-works/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -123,7 +123,7 @@
           "expectedOutcome": "/quality-model/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/\", post=\"http://127.0.0.1:40969/quality-model/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/\", post=\"http://127.0.0.1:33229/quality-model/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -137,7 +137,7 @@
           "expectedOutcome": "/metrics/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/\", post=\"http://127.0.0.1:40969/metrics/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/\", post=\"http://127.0.0.1:33229/metrics/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -151,7 +151,7 @@
           "expectedOutcome": "/architecture/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/\", post=\"http://127.0.0.1:40969/architecture/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/\", post=\"http://127.0.0.1:33229/architecture/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -179,7 +179,7 @@
           "expectedOutcome": "/metrics/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Explore what Dokimos measures\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/\", post=\"http://127.0.0.1:40969/metrics/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Explore what Dokimos measures\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/\", post=\"http://127.0.0.1:33229/metrics/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -207,7 +207,7 @@
           "expectedOutcome": "the URL targets #quality-over-time and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"See the full trajectory\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/\", post=\"http://127.0.0.1:40969/#quality-over-time\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"See the full trajectory\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/\", post=\"http://127.0.0.1:33229/#quality-over-time\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -221,7 +221,7 @@
           "expectedOutcome": "/metrics/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Read every metric definition and its limitations\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/\", post=\"http://127.0.0.1:40969/metrics/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Read every metric definition and its limitations\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/\", post=\"http://127.0.0.1:33229/metrics/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -249,7 +249,7 @@
           "expectedOutcome": "/quality-model/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Read the full quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/\", post=\"http://127.0.0.1:40969/quality-model/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Read the full quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/\", post=\"http://127.0.0.1:33229/quality-model/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -333,7 +333,7 @@
           "expectedOutcome": "/architecture/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"See the architecture and boundaries\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/\", post=\"http://127.0.0.1:40969/architecture/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"See the architecture and boundaries\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/\", post=\"http://127.0.0.1:33229/architecture/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -347,7 +347,7 @@
           "expectedOutcome": "/how-it-works/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"See how an analysis runs\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/\", post=\"http://127.0.0.1:40969/how-it-works/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"See how an analysis runs\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/\", post=\"http://127.0.0.1:33229/how-it-works/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -397,23 +397,23 @@
           "id": "site-home#24",
           "control": {
             "role": "link",
-            "name": "32a3801"
+            "name": "e02d372"
           },
-          "intent": "open https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a",
-          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a (destination verified; the external service is not exercised)",
+          "intent": "open https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b",
+          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b (destination verified; the external service is not exercised)",
           "status": "pass",
           "evidence": [
-            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a"
+            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b"
           ],
           "resetStrategy": "not activated; no state"
         }
       ],
       "evidence": [
-        "ULI-L05 EXCEPTION @320px page overflow: document scrollWidth 320 vs clientWidth 320; 21 text run(s) escaping the viewport or a clipping container (text \"Warn threshold 45\" 474.9..571.2 | text \"Baseline (A) 42\" 474.9..559.9 | text \"Best demonstrated (D) 31\" 474.9..610.8 | text \"+6 over best\" 474.9..542.9 | text \"no value (failed)\" 296.4..392.7 | text \"33\" 344.5..355.8 | text \"33\" 402.9..414.3 | text \"37\" 461.4..472.7 | text \"F\" 347.1..353.2 | text \"f18c4e2\" 332.0..368.3 | text \"G\" 405.5..411.7 | text \"a6e7d93\" 390.5..426.8 | text \"H\" 464.0..470.1 | text \"b0c5a18\" 448.9..485.2 | text \"Complex and changing\" 457.4..581.9 | text \"Changing, simple\" 482.3..581.9 | text \"Commits touching the file in the last 90\" 329.9..589.8 | text \"5\" 324.4..329.6 | text \"InvoiceRules.fs\" 447.9..532.8 | text \"Statements.fs\" 283.9..357.5 | text \"Routes.fs\" 476.8..527.8)",
+        "ULI-L05 EXCEPTION @320px page overflow: document scrollWidth 320 vs clientWidth 320; 21 text run(s) escaping the viewport or a clipping container (text \"Warn threshold 45\" 456.1..552.3 | text \"Baseline (A) 42\" 456.1..541.0 | text \"Best demonstrated (D) 31\" 456.1..592.0 | text \"+6 over best\" 456.1..524.0 | text \"no value (failed)\" 285.6..381.9 | text \"33\" 331.0..342.4 | text \"33\" 386.7..398.1 | text \"37\" 442.5..453.8 | text \"F\" 333.6..339.8 | text \"f18c4e2\" 318.5..354.8 | text \"G\" 389.3..395.5 | text \"a6e7d93\" 374.3..410.5 | text \"H\" 445.1..451.3 | text \"b0c5a18\" 430.0..466.3 | text \"Complex and changing\" 457.4..581.9 | text \"Changing, simple\" 482.3..581.9 | text \"Commits touching the file in the last 90\" 329.9..589.8 | text \"5\" 324.4..329.6 | text \"InvoiceRules.fs\" 447.9..532.8 | text \"Statements.fs\" 283.9..357.5 | text \"Routes.fs\" 476.8..527.8)",
         "ULI-L09 PASS @320px inline gutter: no rendered text or control touches a viewport edge",
         "ULI-L06 PASS @320px word integrity in tables: no label word is split across lines",
         "ULI-L06 PASS @320px primary navigation label integrity: content fits; box on screen",
-        "ULI-L05 EXCEPTION @390px page overflow: document scrollWidth 390 vs clientWidth 390; 16 text run(s) escaping the viewport or a clipping container (text \"Warn threshold 45\" 474.9..571.2 | text \"Baseline (A) 42\" 474.9..559.9 | text \"Best demonstrated (D) 31\" 474.9..610.8 | text \"+6 over best\" 474.9..542.9 | text \"no value (failed)\" 296.4..392.7 | text \"33\" 402.9..414.3 | text \"37\" 461.4..472.7 | text \"G\" 405.5..411.7 | text \"a6e7d93\" 390.5..426.8 | text \"H\" 464.0..470.1 | text \"b0c5a18\" 448.9..485.2 | text \"Complex and changing\" 457.4..581.9 | text \"Changing, simple\" 482.3..581.9 | text \"Commits touching the file in the last 90\" 329.9..589.8 | text \"InvoiceRules.fs\" 447.9..532.8 | text \"Routes.fs\" 476.8..527.8)",
+        "ULI-L05 EXCEPTION @390px page overflow: document scrollWidth 390 vs clientWidth 390; 15 text run(s) escaping the viewport or a clipping container (text \"Warn threshold 45\" 456.1..552.3 | text \"Baseline (A) 42\" 456.1..541.0 | text \"Best demonstrated (D) 31\" 456.1..592.0 | text \"+6 over best\" 456.1..524.0 | text \"33\" 386.7..398.1 | text \"37\" 442.5..453.8 | text \"G\" 389.3..395.5 | text \"a6e7d93\" 374.3..410.5 | text \"H\" 445.1..451.3 | text \"b0c5a18\" 430.0..466.3 | text \"Complex and changing\" 457.4..581.9 | text \"Changing, simple\" 482.3..581.9 | text \"Commits touching the file in the last 90\" 329.9..589.8 | text \"InvoiceRules.fs\" 447.9..532.8 | text \"Routes.fs\" 476.8..527.8)",
         "ULI-L09 PASS @390px inline gutter: no rendered text or control touches a viewport edge",
         "ULI-L06 PASS @390px word integrity in tables: no label word is split across lines",
         "ULI-L06 PASS @390px primary navigation label integrity: content fits; box on screen",
@@ -425,7 +425,7 @@
         "ULI-L09 PASS @1280px inline gutter: no rendered text or control touches a viewport edge",
         "ULI-L06 PASS @1280px word integrity in tables: no label word is split across lines",
         "ULI-L06 PASS @1280px primary navigation label integrity: content fits; box on screen",
-        "ULI-L05 EXCEPTION @390px page overflow at 200% text: document scrollWidth 556 vs clientWidth 390; 65 text run(s) escaping the viewport or a clipping container (h1 \"Know whether your codebase is getting be\" 32.0..431.2 | p \"Dokimos records code-quality evidence at\" 32.0..422.4 | a \"View the project on GitHub\" 71.4..418.6 | dd \"42\" 364.1..425.6 | dd \"31\" 364.1..425.6 | dd \"37\" 360.6..425.6 | p \"Better than where it started. Worse than\" 80.0..417.1 | p \"in a demonstration repository.\" 80.0..392.6 | h2 \"Quality dimensions, each labelled with h\" 32.0..398.5 | span \"Implemented\" 315.0..475.4 | span \"Implemented\" 320.8..481.3 | span \"Implemented\" 378.2..538.7 | span \"Implemented\" 278.1..438.6 | span \"Implemented\" 284.3..444.7 | span \"Implemented\" 275.8..436.2 | span \"Experimental\" 301.7..476.8 | span \"Experimental\" 320.1..495.2 | span \"Experimental\" 323.6..498.7 | span \"Experimental\" 284.8..459.9 | span \"Experimental\" 339.2..514.2 | span \"Experimental\" 307.7..482.8 | span \"Experimental\" 222.6..397.6 | span \"Experimental\" 243.0..418.1 | span \"Planned\" 338.3..440.4 | span \"Planned\" 317.8..420.0 | text \"Warn threshold 45\" 490.9..587.2 | text \"Baseline (A) 42\" 490.9..575.9 | text \"Best demonstrated (D) 31\" 490.9..626.8 | text \"+6 over best\" 490.9..558.9 | text \"no value (failed)\" 312.4..408.7 | text \"33\" 418.9..430.3 | text \"37\" 477.4..488.7 | text \"G\" 421.5..427.7 | text \"a6e7d93\" 406.5..442.8 | text \"H\" 480.0..486.1 | text \"b0c5a18\" 464.9..501.2 | h2 \"An observation is not a judgment.\" 32.0..399.3 | p \"Policies can change without falsifying h\" 32.0..394.7 | h2 \"Complexity is a risk only where the code\" 32.0..392.6 | text \"Complex and changing\" 473.4..597.9 | text \"Changing, simple\" 498.3..597.9 | text \"Commits touching the file in the last 90\" 345.9..605.8 | text \"InvoiceRules.fs\" 463.9..548.8 | text \"Routes.fs\" 492.8..543.8 | p \"Maintainability-hotspot finding for src/\" 65.0..408.5 | span \"First observed\" 314.8..519.1 | p \"Complexity 42, 6 commits. No earlier sna\" 272.0..412.3 | span \"Improved\" 314.8..431.5 | p \"Complexity 39, 6 commits.\" 272.0..412.3 | span \"Improved\" 314.8..431.5 | p \"Complexity 34, 5 commits.\" 272.0..412.3 | span \"Resolved\" 314.8..431.5 | p \"Complexity 31, 4 commits.\" 272.0..412.3 | span \"Not evaluated\" 314.8..504.4 | p \"No complexity value: no transition is re\" 272.0..407.5 | span \"Resurfaced\" 315.8..461.7 | p \"Complexity 33, 5 commits.\" 272.0..412.3 | span \"Persistent\" 315.8..461.7 | p \"Complexity 33, 6 commits.\" 272.0..412.3 | span \"Regressed\" 315.8..447.1 | p \"Complexity 37, 7 commits.\" 272.0..412.3 | p \"Rule: the value must not exceed the best\" 209.6..419.9 | span \"Derived assessment\" 242.6..399.2 | h2 \"The first longitudinal dataset is Dokimo\" 32.0..404.1 | p \"Rendered from the accepted baseline in t\" 32.0..394.7)",
+        "ULI-L05 EXCEPTION @390px page overflow at 200% text: document scrollWidth 556 vs clientWidth 390; 65 text run(s) escaping the viewport or a clipping container (h1 \"Know whether your codebase is getting be\" 32.0..431.2 | p \"Dokimos records code-quality evidence at\" 32.0..422.4 | a \"View the project on GitHub\" 71.4..418.6 | dd \"42\" 364.1..425.6 | dd \"31\" 364.1..425.6 | dd \"37\" 360.6..425.6 | p \"Better than where it started. Worse than\" 80.0..417.1 | p \"in a demonstration repository.\" 80.0..392.6 | h2 \"Quality dimensions, each labelled with h\" 32.0..398.5 | span \"Implemented\" 315.0..475.4 | span \"Implemented\" 320.8..481.3 | span \"Implemented\" 378.2..538.7 | span \"Implemented\" 278.1..438.6 | span \"Implemented\" 284.3..444.7 | span \"Implemented\" 275.8..436.2 | span \"Experimental\" 301.7..476.8 | span \"Experimental\" 320.1..495.2 | span \"Experimental\" 323.6..498.7 | span \"Experimental\" 284.8..459.9 | span \"Experimental\" 339.2..514.2 | span \"Experimental\" 307.7..482.8 | span \"Experimental\" 222.6..397.6 | span \"Experimental\" 243.0..418.1 | span \"Planned\" 338.3..440.4 | span \"Planned\" 317.8..420.0 | text \"Warn threshold 45\" 472.1..568.3 | text \"Baseline (A) 42\" 472.1..557.0 | text \"Best demonstrated (D) 31\" 472.1..608.0 | text \"+6 over best\" 472.1..540.0 | text \"no value (failed)\" 301.6..397.9 | text \"33\" 402.7..414.1 | text \"37\" 458.5..469.8 | text \"G\" 405.3..411.5 | text \"a6e7d93\" 390.3..426.5 | text \"H\" 461.1..467.3 | text \"b0c5a18\" 446.0..482.3 | h2 \"An observation is not a judgment.\" 32.0..399.3 | p \"Policies can change without falsifying h\" 32.0..394.7 | h2 \"Complexity is a risk only where the code\" 32.0..392.6 | text \"Complex and changing\" 473.4..597.9 | text \"Changing, simple\" 498.3..597.9 | text \"Commits touching the file in the last 90\" 345.9..605.8 | text \"InvoiceRules.fs\" 463.9..548.8 | text \"Routes.fs\" 492.8..543.8 | p \"Maintainability-hotspot finding for src/\" 65.0..408.5 | span \"First observed\" 314.8..519.1 | p \"Complexity 42, 6 commits. No earlier sna\" 272.0..412.3 | span \"Improved\" 314.8..431.5 | p \"Complexity 39, 6 commits.\" 272.0..412.3 | span \"Improved\" 314.8..431.5 | p \"Complexity 34, 5 commits.\" 272.0..412.3 | span \"Resolved\" 314.8..431.5 | p \"Complexity 31, 4 commits.\" 272.0..412.3 | span \"Not evaluated\" 314.8..504.4 | p \"No complexity value: no transition is re\" 272.0..407.5 | span \"Resurfaced\" 315.8..461.7 | p \"Complexity 33, 5 commits.\" 272.0..412.3 | span \"Persistent\" 315.8..461.7 | p \"Complexity 33, 6 commits.\" 272.0..412.3 | span \"Regressed\" 315.8..447.1 | p \"Complexity 37, 7 commits.\" 272.0..412.3 | p \"Rule: the value must not exceed the best\" 209.6..419.9 | span \"Derived assessment\" 242.6..399.2 | h2 \"The first longitudinal dataset is Dokimo\" 32.0..404.1 | p \"Rendered from the accepted baseline in t\" 32.0..394.7)",
         "ULI-L05 EXCEPTION @768px page overflow at 200% text: document scrollWidth 1083 vs clientWidth 768; 10 text run(s) escaping the viewport or a clipping container (a \"Architecture\" 755.2..910.2 | a \"Source\" 974.2..1061.1 | p \"Status is checked against the accepted b\" 462.5..852.1 | p \"Question answered: is this file better o\" 406.2..822.7 | p \"Policies can change without falsifying h\" 463.3..826.0 | p \"Question answered: where is risk concent\" 456.6..886.5 | p \"States are the ones defined in the Dokim\" 366.5..769.6 | p \"Open each level to follow the chain.\" 426.4..816.0 | p \"Rendered from the accepted baseline in t\" 468.1..817.4 | p \"Integration happens through explicit evi\" 381.7..771.3)",
         "ULI-L05 PASS @1280px page overflow at 200% text: document scrollWidth 1280 vs clientWidth 1280; 0 text run(s) escaping the viewport or a clipping container",
         "ULI-A01 PASS @1280px in-page destinations: every in-page link names an existing element",
@@ -491,7 +491,7 @@
           "expectedOutcome": "the URL targets #main-content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/how-it-works/\", post=\"http://127.0.0.1:40969/how-it-works/#main-content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/how-it-works/\", post=\"http://127.0.0.1:33229/how-it-works/#main-content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -505,7 +505,7 @@
           "expectedOutcome": "/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/how-it-works/\", post=\"http://127.0.0.1:40969/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/how-it-works/\", post=\"http://127.0.0.1:33229/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -519,7 +519,7 @@
           "expectedOutcome": "/how-it-works/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/how-it-works/#ui-conformance-start\", post=\"http://127.0.0.1:40969/how-it-works/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/how-it-works/#ui-conformance-start\", post=\"http://127.0.0.1:33229/how-it-works/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -533,7 +533,7 @@
           "expectedOutcome": "/quality-model/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/how-it-works/\", post=\"http://127.0.0.1:40969/quality-model/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/how-it-works/\", post=\"http://127.0.0.1:33229/quality-model/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -547,7 +547,7 @@
           "expectedOutcome": "/metrics/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/how-it-works/\", post=\"http://127.0.0.1:40969/metrics/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/how-it-works/\", post=\"http://127.0.0.1:33229/metrics/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -561,7 +561,7 @@
           "expectedOutcome": "/architecture/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/how-it-works/\", post=\"http://127.0.0.1:40969/architecture/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/how-it-works/\", post=\"http://127.0.0.1:33229/architecture/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -687,7 +687,7 @@
           "expectedOutcome": "/quality-model/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"the quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/how-it-works/\", post=\"http://127.0.0.1:40969/quality-model/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"the quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/how-it-works/\", post=\"http://127.0.0.1:33229/quality-model/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -723,13 +723,13 @@
           "id": "site-how-it-works#17",
           "control": {
             "role": "link",
-            "name": "32a3801"
+            "name": "e02d372"
           },
-          "intent": "open https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a",
-          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a (destination verified; the external service is not exercised)",
+          "intent": "open https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b",
+          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b (destination verified; the external service is not exercised)",
           "status": "pass",
           "evidence": [
-            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a"
+            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b"
           ],
           "resetStrategy": "not activated; no state"
         }
@@ -817,7 +817,7 @@
           "expectedOutcome": "the URL targets #main-content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/quality-model/\", post=\"http://127.0.0.1:40969/quality-model/#main-content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/quality-model/\", post=\"http://127.0.0.1:33229/quality-model/#main-content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -831,7 +831,7 @@
           "expectedOutcome": "/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/quality-model/\", post=\"http://127.0.0.1:40969/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/quality-model/\", post=\"http://127.0.0.1:33229/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -845,7 +845,7 @@
           "expectedOutcome": "/how-it-works/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/quality-model/\", post=\"http://127.0.0.1:40969/how-it-works/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/quality-model/\", post=\"http://127.0.0.1:33229/how-it-works/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -859,7 +859,7 @@
           "expectedOutcome": "/quality-model/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/quality-model/#ui-conformance-start\", post=\"http://127.0.0.1:40969/quality-model/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/quality-model/#ui-conformance-start\", post=\"http://127.0.0.1:33229/quality-model/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -873,7 +873,7 @@
           "expectedOutcome": "/metrics/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/quality-model/\", post=\"http://127.0.0.1:40969/metrics/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/quality-model/\", post=\"http://127.0.0.1:33229/metrics/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -887,7 +887,7 @@
           "expectedOutcome": "/architecture/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/quality-model/\", post=\"http://127.0.0.1:40969/architecture/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/quality-model/\", post=\"http://127.0.0.1:33229/architecture/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -915,7 +915,7 @@
           "expectedOutcome": "/metrics/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"metrics page\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/quality-model/\", post=\"http://127.0.0.1:40969/metrics/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"metrics page\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/quality-model/\", post=\"http://127.0.0.1:33229/metrics/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -929,7 +929,7 @@
           "expectedOutcome": "/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"overview's demonstration trajectory\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/quality-model/\", post=\"http://127.0.0.1:40969/#quality-over-time\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"overview's demonstration trajectory\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/quality-model/\", post=\"http://127.0.0.1:33229/#quality-over-time\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -965,13 +965,13 @@
           "id": "site-quality-model#11",
           "control": {
             "role": "link",
-            "name": "32a3801"
+            "name": "e02d372"
           },
-          "intent": "open https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a",
-          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a (destination verified; the external service is not exercised)",
+          "intent": "open https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b",
+          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b (destination verified; the external service is not exercised)",
           "status": "pass",
           "evidence": [
-            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a"
+            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b"
           ],
           "resetStrategy": "not activated; no state"
         }
@@ -1059,7 +1059,7 @@
           "expectedOutcome": "the URL targets #main-content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/metrics/\", post=\"http://127.0.0.1:40969/metrics/#main-content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/metrics/\", post=\"http://127.0.0.1:33229/metrics/#main-content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1073,7 +1073,7 @@
           "expectedOutcome": "/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/metrics/\", post=\"http://127.0.0.1:40969/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/metrics/\", post=\"http://127.0.0.1:33229/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1087,7 +1087,7 @@
           "expectedOutcome": "/how-it-works/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/metrics/\", post=\"http://127.0.0.1:40969/how-it-works/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/metrics/\", post=\"http://127.0.0.1:33229/how-it-works/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1101,7 +1101,7 @@
           "expectedOutcome": "/quality-model/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/metrics/\", post=\"http://127.0.0.1:40969/quality-model/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/metrics/\", post=\"http://127.0.0.1:33229/quality-model/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1115,7 +1115,7 @@
           "expectedOutcome": "/metrics/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/metrics/#ui-conformance-start\", post=\"http://127.0.0.1:40969/metrics/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/metrics/#ui-conformance-start\", post=\"http://127.0.0.1:33229/metrics/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1129,7 +1129,7 @@
           "expectedOutcome": "/architecture/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/metrics/\", post=\"http://127.0.0.1:40969/architecture/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/metrics/\", post=\"http://127.0.0.1:33229/architecture/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1157,7 +1157,7 @@
           "expectedOutcome": "the URL targets #status-implemented and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"See the list\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/metrics/\", post=\"http://127.0.0.1:40969/metrics/#status-implemented\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"See the list\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/metrics/\", post=\"http://127.0.0.1:33229/metrics/#status-implemented\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1171,7 +1171,7 @@
           "expectedOutcome": "the URL targets #status-experimental and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"See the list\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/metrics/\", post=\"http://127.0.0.1:40969/metrics/#status-experimental\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"See the list\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/metrics/\", post=\"http://127.0.0.1:33229/metrics/#status-experimental\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1185,7 +1185,7 @@
           "expectedOutcome": "the URL targets #status-planned and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"See the list\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/metrics/\", post=\"http://127.0.0.1:40969/metrics/#status-planned\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"See the list\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/metrics/\", post=\"http://127.0.0.1:33229/metrics/#status-planned\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1683,13 +1683,13 @@
           "id": "site-metrics#45",
           "control": {
             "role": "link",
-            "name": "32a3801"
+            "name": "e02d372"
           },
-          "intent": "open https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a",
-          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a (destination verified; the external service is not exercised)",
+          "intent": "open https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b",
+          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b (destination verified; the external service is not exercised)",
           "status": "pass",
           "evidence": [
-            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a"
+            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b"
           ],
           "resetStrategy": "not activated; no state"
         }
@@ -1777,7 +1777,7 @@
           "expectedOutcome": "the URL targets #main-content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/architecture/\", post=\"http://127.0.0.1:40969/architecture/#main-content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/architecture/\", post=\"http://127.0.0.1:33229/architecture/#main-content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1791,7 +1791,7 @@
           "expectedOutcome": "/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/architecture/\", post=\"http://127.0.0.1:40969/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/architecture/\", post=\"http://127.0.0.1:33229/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1805,7 +1805,7 @@
           "expectedOutcome": "/how-it-works/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/architecture/\", post=\"http://127.0.0.1:40969/how-it-works/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/architecture/\", post=\"http://127.0.0.1:33229/how-it-works/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1819,7 +1819,7 @@
           "expectedOutcome": "/quality-model/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/architecture/\", post=\"http://127.0.0.1:40969/quality-model/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/architecture/\", post=\"http://127.0.0.1:33229/quality-model/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1833,7 +1833,7 @@
           "expectedOutcome": "/metrics/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/architecture/\", post=\"http://127.0.0.1:40969/metrics/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/architecture/\", post=\"http://127.0.0.1:33229/metrics/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1847,7 +1847,7 @@
           "expectedOutcome": "/architecture/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/architecture/#ui-conformance-start\", post=\"http://127.0.0.1:40969/architecture/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/architecture/#ui-conformance-start\", post=\"http://127.0.0.1:33229/architecture/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -1911,13 +1911,13 @@
           "id": "site-architecture#10",
           "control": {
             "role": "link",
-            "name": "32a3801"
+            "name": "e02d372"
           },
-          "intent": "open https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a",
-          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a (destination verified; the external service is not exercised)",
+          "intent": "open https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b",
+          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b (destination verified; the external service is not exercised)",
           "status": "pass",
           "evidence": [
-            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a"
+            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b"
           ],
           "resetStrategy": "not activated; no state"
         }
@@ -2005,7 +2005,7 @@
           "expectedOutcome": "the URL targets #main-content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/404.html\", post=\"http://127.0.0.1:40969/404.html#main-content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to main content\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/404.html\", post=\"http://127.0.0.1:33229/404.html#main-content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2019,7 +2019,7 @@
           "expectedOutcome": "/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/404.html\", post=\"http://127.0.0.1:40969/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Dokimos home\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/404.html\", post=\"http://127.0.0.1:33229/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2033,7 +2033,7 @@
           "expectedOutcome": "/how-it-works/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/404.html\", post=\"http://127.0.0.1:40969/how-it-works/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/404.html\", post=\"http://127.0.0.1:33229/how-it-works/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2047,7 +2047,7 @@
           "expectedOutcome": "/quality-model/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/404.html\", post=\"http://127.0.0.1:40969/quality-model/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/404.html\", post=\"http://127.0.0.1:33229/quality-model/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2061,7 +2061,7 @@
           "expectedOutcome": "/metrics/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/404.html\", post=\"http://127.0.0.1:40969/metrics/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/404.html\", post=\"http://127.0.0.1:33229/metrics/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2075,7 +2075,7 @@
           "expectedOutcome": "/architecture/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/404.html\", post=\"http://127.0.0.1:40969/architecture/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/404.html\", post=\"http://127.0.0.1:33229/architecture/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2103,7 +2103,7 @@
           "expectedOutcome": "/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Go to the Dokimos overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/404.html\", post=\"http://127.0.0.1:40969/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Go to the Dokimos overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/404.html\", post=\"http://127.0.0.1:33229/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2117,7 +2117,7 @@
           "expectedOutcome": "/how-it-works/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/404.html\", post=\"http://127.0.0.1:40969/how-it-works/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"How it works\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/404.html\", post=\"http://127.0.0.1:33229/how-it-works/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2131,7 +2131,7 @@
           "expectedOutcome": "/quality-model/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/404.html\", post=\"http://127.0.0.1:40969/quality-model/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Quality model\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/404.html\", post=\"http://127.0.0.1:33229/quality-model/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2145,7 +2145,7 @@
           "expectedOutcome": "/metrics/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/404.html\", post=\"http://127.0.0.1:40969/metrics/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/404.html\", post=\"http://127.0.0.1:33229/metrics/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2159,7 +2159,7 @@
           "expectedOutcome": "/architecture/ loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:40969/404.html\", post=\"http://127.0.0.1:40969/architecture/\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Architecture\": expected post-state observed after activation (pre=\"http://127.0.0.1:33229/404.html\", post=\"http://127.0.0.1:33229/architecture/\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2195,13 +2195,13 @@
           "id": "site-not-found#14",
           "control": {
             "role": "link",
-            "name": "32a3801"
+            "name": "e02d372"
           },
-          "intent": "open https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a",
-          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a (destination verified; the external service is not exercised)",
+          "intent": "open https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b",
+          "expectedOutcome": "navigates to the external destination https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b (destination verified; the external service is not exercised)",
           "status": "pass",
           "evidence": [
-            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/32a3801c55efd0d74f0d152786b3506479e4e77a"
+            "ULI-A01 PASS: the destination is an absolute https URL: https://github.com/kemiller2002/dokimos/commit/e02d372e670fb1c6718eb6438122e8834666967b"
           ],
           "resetStrategy": "not activated; no state"
         }
@@ -2256,7 +2256,7 @@
           "expectedOutcome": "the URL targets #content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html\", post=\"http://127.0.0.1:40719/index.html#content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html\", post=\"http://127.0.0.1:41615/index.html#content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2270,7 +2270,7 @@
           "expectedOutcome": "/index.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html#ui-conformance-start\", post=\"http://127.0.0.1:40719/index.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html#ui-conformance-start\", post=\"http://127.0.0.1:41615/index.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2284,7 +2284,7 @@
           "expectedOutcome": "/changes.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html\", post=\"http://127.0.0.1:40719/changes.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html\", post=\"http://127.0.0.1:41615/changes.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2298,7 +2298,7 @@
           "expectedOutcome": "/hotspots.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html\", post=\"http://127.0.0.1:40719/hotspots.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html\", post=\"http://127.0.0.1:41615/hotspots.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2312,7 +2312,7 @@
           "expectedOutcome": "/findings.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html\", post=\"http://127.0.0.1:40719/findings.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html\", post=\"http://127.0.0.1:41615/findings.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2326,7 +2326,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html\", post=\"http://127.0.0.1:40719/trends.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html\", post=\"http://127.0.0.1:41615/trends.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2340,7 +2340,7 @@
           "expectedOutcome": "/drilldown.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html\", post=\"http://127.0.0.1:40719/drilldown.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html\", post=\"http://127.0.0.1:41615/drilldown.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2354,7 +2354,7 @@
           "expectedOutcome": "/provenance.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html\", post=\"http://127.0.0.1:40719/provenance.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html\", post=\"http://127.0.0.1:41615/provenance.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2368,7 +2368,7 @@
           "expectedOutcome": "/provenance.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Why each is unavailable\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html\", post=\"http://127.0.0.1:40719/provenance.html#unavailable\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Why each is unavailable\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html\", post=\"http://127.0.0.1:41615/provenance.html#unavailable\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2382,7 +2382,7 @@
           "expectedOutcome": "/findings.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Finding lifecycle\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html\", post=\"http://127.0.0.1:40719/findings.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Finding lifecycle\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html\", post=\"http://127.0.0.1:41615/findings.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2396,7 +2396,7 @@
           "expectedOutcome": "/hotspots.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"What makes each a hotspot\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html\", post=\"http://127.0.0.1:40719/hotspots.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"What makes each a hotspot\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html\", post=\"http://127.0.0.1:41615/hotspots.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2410,7 +2410,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/index.html\", post=\"http://127.0.0.1:40719/trends.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/index.html\", post=\"http://127.0.0.1:41615/trends.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         }
@@ -2428,7 +2428,7 @@
         "ULI-L05 PASS @1280px page overflow: document scrollWidth 1280 vs clientWidth 1280; 0 text run(s) escaping the viewport or a clipping container",
         "ULI-L09 PASS @1280px inline gutter: no rendered text or control touches a viewport edge",
         "ULI-L06 EXCEPTION @1280px word integrity in tables: words split across lines: repository, regression",
-        "ULI-L05 EXCEPTION @390px page overflow at 200% text: document scrollWidth 560 vs clientWidth 390; 26 text run(s) escaping the viewport or a clipping container (span \"Unavailable\" 334.8..480.5 | span \"Unavailable\" 334.8..480.5 | span \"Failed\" 334.8..414.3 | span \"Unavailable\" 334.8..480.5 | span \"Unavailable\" 334.8..480.5 | span \"Unavailable\" 334.8..480.5 | span \"Unavailable\" 334.8..480.5 | span \"Warning\" 334.8..427.6 | span \"Unavailable\" 334.8..480.5 | span \"Unavailable\" 334.8..480.5 | span \"Unavailable\" 334.8..480.5 | span \"Unavailable\" 334.8..480.5 | span \"Warning\" 334.8..427.6 | span \"Warning\" 334.8..427.6 | span \"Unavailable\" 334.8..480.5 | span \"Unavailable\" 334.8..480.5 | span \"Unavailable\" 334.8..480.5 | span \"Unavailable\" 334.8..480.5 | span \"Collection failed\" 334.8..560.0 | span \"Failed\" 334.8..414.3 | span \"Incompatible\" 334.8..493.8 | span \"Not evaluated\" 334.8..507.0 | span \"Observed only\" 334.8..507.0 | span \"Passed\" 334.8..414.3 | span \"Unavailable\" 334.8..480.5 | span \"Warning\" 334.8..427.6)",
+        "ULI-L05 PASS @390px page overflow at 200% text: document scrollWidth 390 vs clientWidth 390; 0 text run(s) escaping the viewport or a clipping container",
         "ULI-L05 PASS @768px page overflow at 200% text: document scrollWidth 768 vs clientWidth 768; 0 text run(s) escaping the viewport or a clipping container",
         "ULI-L05 PASS @1280px page overflow at 200% text: document scrollWidth 1280 vs clientWidth 1280; 0 text run(s) escaping the viewport or a clipping container",
         "ULI-A01 PASS @1280px in-page destinations: every in-page link names an existing element",
@@ -2461,7 +2461,7 @@
           "expectedOutcome": "the URL targets #content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/changes.html\", post=\"http://127.0.0.1:40719/changes.html#content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/changes.html\", post=\"http://127.0.0.1:41615/changes.html#content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2475,7 +2475,7 @@
           "expectedOutcome": "/index.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/changes.html\", post=\"http://127.0.0.1:40719/index.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/changes.html\", post=\"http://127.0.0.1:41615/index.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2489,7 +2489,7 @@
           "expectedOutcome": "/changes.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/changes.html#ui-conformance-start\", post=\"http://127.0.0.1:40719/changes.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/changes.html#ui-conformance-start\", post=\"http://127.0.0.1:41615/changes.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2503,7 +2503,7 @@
           "expectedOutcome": "/hotspots.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/changes.html\", post=\"http://127.0.0.1:40719/hotspots.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/changes.html\", post=\"http://127.0.0.1:41615/hotspots.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2517,7 +2517,7 @@
           "expectedOutcome": "/findings.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/changes.html\", post=\"http://127.0.0.1:40719/findings.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/changes.html\", post=\"http://127.0.0.1:41615/findings.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2531,7 +2531,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/changes.html\", post=\"http://127.0.0.1:40719/trends.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/changes.html\", post=\"http://127.0.0.1:41615/trends.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2545,7 +2545,7 @@
           "expectedOutcome": "/drilldown.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/changes.html\", post=\"http://127.0.0.1:40719/drilldown.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/changes.html\", post=\"http://127.0.0.1:41615/drilldown.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2559,7 +2559,7 @@
           "expectedOutcome": "/provenance.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/changes.html\", post=\"http://127.0.0.1:40719/provenance.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/changes.html\", post=\"http://127.0.0.1:41615/provenance.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         }
@@ -2610,7 +2610,7 @@
           "expectedOutcome": "the URL targets #content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/hotspots.html\", post=\"http://127.0.0.1:40719/hotspots.html#content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/hotspots.html\", post=\"http://127.0.0.1:41615/hotspots.html#content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2624,7 +2624,7 @@
           "expectedOutcome": "/index.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/hotspots.html\", post=\"http://127.0.0.1:40719/index.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/hotspots.html\", post=\"http://127.0.0.1:41615/index.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2638,7 +2638,7 @@
           "expectedOutcome": "/changes.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/hotspots.html\", post=\"http://127.0.0.1:40719/changes.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/hotspots.html\", post=\"http://127.0.0.1:41615/changes.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2652,7 +2652,7 @@
           "expectedOutcome": "/hotspots.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/hotspots.html#ui-conformance-start\", post=\"http://127.0.0.1:40719/hotspots.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/hotspots.html#ui-conformance-start\", post=\"http://127.0.0.1:41615/hotspots.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2666,7 +2666,7 @@
           "expectedOutcome": "/findings.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/hotspots.html\", post=\"http://127.0.0.1:40719/findings.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/hotspots.html\", post=\"http://127.0.0.1:41615/findings.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2680,7 +2680,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/hotspots.html\", post=\"http://127.0.0.1:40719/trends.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/hotspots.html\", post=\"http://127.0.0.1:41615/trends.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2694,7 +2694,7 @@
           "expectedOutcome": "/drilldown.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/hotspots.html\", post=\"http://127.0.0.1:40719/drilldown.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/hotspots.html\", post=\"http://127.0.0.1:41615/drilldown.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2708,7 +2708,7 @@
           "expectedOutcome": "/provenance.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/hotspots.html\", post=\"http://127.0.0.1:40719/provenance.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/hotspots.html\", post=\"http://127.0.0.1:41615/provenance.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         }
@@ -2759,7 +2759,7 @@
           "expectedOutcome": "the URL targets #content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/findings.html\", post=\"http://127.0.0.1:40719/findings.html#content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/findings.html\", post=\"http://127.0.0.1:41615/findings.html#content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2773,7 +2773,7 @@
           "expectedOutcome": "/index.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/findings.html\", post=\"http://127.0.0.1:40719/index.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/findings.html\", post=\"http://127.0.0.1:41615/index.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2787,7 +2787,7 @@
           "expectedOutcome": "/changes.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/findings.html\", post=\"http://127.0.0.1:40719/changes.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/findings.html\", post=\"http://127.0.0.1:41615/changes.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2801,7 +2801,7 @@
           "expectedOutcome": "/hotspots.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/findings.html\", post=\"http://127.0.0.1:40719/hotspots.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/findings.html\", post=\"http://127.0.0.1:41615/hotspots.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2815,7 +2815,7 @@
           "expectedOutcome": "/findings.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/findings.html#ui-conformance-start\", post=\"http://127.0.0.1:40719/findings.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/findings.html#ui-conformance-start\", post=\"http://127.0.0.1:41615/findings.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2829,7 +2829,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/findings.html\", post=\"http://127.0.0.1:40719/trends.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/findings.html\", post=\"http://127.0.0.1:41615/trends.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2843,7 +2843,7 @@
           "expectedOutcome": "/drilldown.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/findings.html\", post=\"http://127.0.0.1:40719/drilldown.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/findings.html\", post=\"http://127.0.0.1:41615/drilldown.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2857,7 +2857,7 @@
           "expectedOutcome": "/provenance.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/findings.html\", post=\"http://127.0.0.1:40719/provenance.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/findings.html\", post=\"http://127.0.0.1:41615/provenance.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         }
@@ -2908,7 +2908,7 @@
           "expectedOutcome": "the URL targets #content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/trends.html\", post=\"http://127.0.0.1:40719/trends.html#content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/trends.html\", post=\"http://127.0.0.1:41615/trends.html#content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2922,7 +2922,7 @@
           "expectedOutcome": "/index.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/trends.html\", post=\"http://127.0.0.1:40719/index.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/trends.html\", post=\"http://127.0.0.1:41615/index.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2936,7 +2936,7 @@
           "expectedOutcome": "/changes.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/trends.html\", post=\"http://127.0.0.1:40719/changes.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/trends.html\", post=\"http://127.0.0.1:41615/changes.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2950,7 +2950,7 @@
           "expectedOutcome": "/hotspots.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/trends.html\", post=\"http://127.0.0.1:40719/hotspots.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/trends.html\", post=\"http://127.0.0.1:41615/hotspots.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2964,7 +2964,7 @@
           "expectedOutcome": "/findings.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/trends.html\", post=\"http://127.0.0.1:40719/findings.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/trends.html\", post=\"http://127.0.0.1:41615/findings.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2978,7 +2978,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/trends.html#ui-conformance-start\", post=\"http://127.0.0.1:40719/trends.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/trends.html#ui-conformance-start\", post=\"http://127.0.0.1:41615/trends.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -2992,7 +2992,7 @@
           "expectedOutcome": "/drilldown.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/trends.html\", post=\"http://127.0.0.1:40719/drilldown.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/trends.html\", post=\"http://127.0.0.1:41615/drilldown.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3006,7 +3006,7 @@
           "expectedOutcome": "/provenance.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/trends.html\", post=\"http://127.0.0.1:40719/provenance.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/trends.html\", post=\"http://127.0.0.1:41615/provenance.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         }
@@ -3057,7 +3057,7 @@
           "expectedOutcome": "the URL targets #content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/drilldown.html#content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/drilldown.html#content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3071,7 +3071,7 @@
           "expectedOutcome": "/index.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/index.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/index.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3085,7 +3085,7 @@
           "expectedOutcome": "/changes.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/changes.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/changes.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3099,7 +3099,7 @@
           "expectedOutcome": "/hotspots.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/hotspots.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/hotspots.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3113,7 +3113,7 @@
           "expectedOutcome": "/findings.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/findings.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/findings.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3127,7 +3127,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3141,7 +3141,7 @@
           "expectedOutcome": "/drilldown.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html#ui-conformance-start\", post=\"http://127.0.0.1:40719/drilldown.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html#ui-conformance-start\", post=\"http://127.0.0.1:41615/drilldown.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3155,7 +3155,7 @@
           "expectedOutcome": "/provenance.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/provenance.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/provenance.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3169,7 +3169,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-build-compiler-errors-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-build-compiler-errors-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3183,7 +3183,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-build-compiler-warnings-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-build-compiler-warnings-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3197,7 +3197,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-tests-total-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-tests-total-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3211,7 +3211,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-tests-passed-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-tests-passed-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3225,7 +3225,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-tests-failed-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-tests-failed-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3239,7 +3239,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-tests-skipped-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-tests-skipped-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3253,7 +3253,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-coverage-line-rate-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-coverage-line-rate-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3267,7 +3267,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-duplication-block-occurrences-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-duplication-block-occurrences-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3281,7 +3281,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-change-region-commits-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-change-region-commits-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3295,7 +3295,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-debt-age-days-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-debt-age-days-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3309,7 +3309,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-debt-staleness-days-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-debt-staleness-days-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3323,7 +3323,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-api-added-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-api-added-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3337,7 +3337,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-api-removed-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-api-removed-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3351,7 +3351,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/drilldown.html\", post=\"http://127.0.0.1:40719/trends.html#series-api-signature-changed-repository\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"2 points\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/drilldown.html\", post=\"http://127.0.0.1:41615/trends.html#series-api-signature-changed-repository\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         }
@@ -3402,7 +3402,7 @@
           "expectedOutcome": "the URL targets #content and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/provenance.html\", post=\"http://127.0.0.1:40719/provenance.html#content\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Skip to content\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/provenance.html\", post=\"http://127.0.0.1:41615/provenance.html#content\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3416,7 +3416,7 @@
           "expectedOutcome": "/index.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/provenance.html\", post=\"http://127.0.0.1:40719/index.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Overview\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/provenance.html\", post=\"http://127.0.0.1:41615/index.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3430,7 +3430,7 @@
           "expectedOutcome": "/changes.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/provenance.html\", post=\"http://127.0.0.1:40719/changes.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Changes\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/provenance.html\", post=\"http://127.0.0.1:41615/changes.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3444,7 +3444,7 @@
           "expectedOutcome": "/hotspots.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/provenance.html\", post=\"http://127.0.0.1:40719/hotspots.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/provenance.html\", post=\"http://127.0.0.1:41615/hotspots.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3458,7 +3458,7 @@
           "expectedOutcome": "/findings.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/provenance.html\", post=\"http://127.0.0.1:40719/findings.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Findings\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/provenance.html\", post=\"http://127.0.0.1:41615/findings.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3472,7 +3472,7 @@
           "expectedOutcome": "/trends.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/provenance.html\", post=\"http://127.0.0.1:40719/trends.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/provenance.html\", post=\"http://127.0.0.1:41615/trends.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3486,7 +3486,7 @@
           "expectedOutcome": "/drilldown.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/provenance.html\", post=\"http://127.0.0.1:40719/drilldown.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Files and metrics\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/provenance.html\", post=\"http://127.0.0.1:41615/drilldown.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3500,7 +3500,7 @@
           "expectedOutcome": "/provenance.html loads and answers 200",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/provenance.html#ui-conformance-start\", post=\"http://127.0.0.1:40719/provenance.html\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Provenance\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/provenance.html#ui-conformance-start\", post=\"http://127.0.0.1:41615/provenance.html\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         }
@@ -3551,7 +3551,7 @@
           "expectedOutcome": "the URL targets #summary and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Summary and integrity\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/report.html\", post=\"http://127.0.0.1:40719/report.html#summary\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Summary and integrity\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/report.html\", post=\"http://127.0.0.1:41615/report.html#summary\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3565,7 +3565,7 @@
           "expectedOutcome": "the URL targets #outcomes and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Outcomes that did not pass\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/report.html\", post=\"http://127.0.0.1:40719/report.html#outcomes\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Outcomes that did not pass\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/report.html\", post=\"http://127.0.0.1:41615/report.html#outcomes\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3579,7 +3579,7 @@
           "expectedOutcome": "the URL targets #changes and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Changes against the baseline\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/report.html\", post=\"http://127.0.0.1:40719/report.html#changes\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Changes against the baseline\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/report.html\", post=\"http://127.0.0.1:41615/report.html#changes\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3593,7 +3593,7 @@
           "expectedOutcome": "the URL targets #hotspots and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/report.html\", post=\"http://127.0.0.1:40719/report.html#hotspots\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Hotspots\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/report.html\", post=\"http://127.0.0.1:41615/report.html#hotspots\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3607,7 +3607,7 @@
           "expectedOutcome": "the URL targets #findings and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Finding lifecycle\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/report.html\", post=\"http://127.0.0.1:40719/report.html#findings\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Finding lifecycle\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/report.html\", post=\"http://127.0.0.1:41615/report.html#findings\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3621,7 +3621,7 @@
           "expectedOutcome": "the URL targets #trends and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Repository trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/report.html\", post=\"http://127.0.0.1:40719/report.html#trends\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Repository trends\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/report.html\", post=\"http://127.0.0.1:41615/report.html#trends\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         },
@@ -3635,21 +3635,21 @@
           "expectedOutcome": "the URL targets #provenance and the target exists",
           "status": "pass",
           "evidence": [
-            "ULI-A02 PASS: link \"Provenance and unavailable evidence\": expected post-state observed after activation (pre=\"http://127.0.0.1:40719/report.html\", post=\"http://127.0.0.1:40719/report.html#provenance\"); destination HTTP 200"
+            "ULI-A02 PASS: link \"Provenance and unavailable evidence\": expected post-state observed after activation (pre=\"http://127.0.0.1:41615/report.html\", post=\"http://127.0.0.1:41615/report.html#provenance\"); destination HTTP 200"
           ],
           "resetStrategy": "navigate back to the surface"
         }
       ],
       "evidence": [
-        "ULI-L05 EXCEPTION @320px page overflow: document scrollWidth 564 vs clientWidth 320; 3 text run(s) escaping the viewport or a clipping container (p \"Exit code 4. Report contract dokimos.res\" 0.0..338.3 | dd \"0.1.0+2c1555ef8e6558dd52866e989f7e6f1deb\" 40.0..374.4 | dd \"schema 1.1.0, baseline BASELINE-0001, sh\" 40.0..564.5)",
+        "ULI-L05 PASS @320px page overflow: document scrollWidth 320 vs clientWidth 320; 0 text run(s) escaping the viewport or a clipping container",
         "ULI-L09 EXCEPTION @320px inline gutter: content touches a viewport edge: p \"Dokimos · Code-quality evidenc\" 0..320; h1 \"echelon/fixture: quality gate \" 0..320; p \"Revision 2222222 on main, coll\" 0..320; p \"Compared with baseline 1111111\" 0..320; p \"Exit code 4. Report contract d\" 0..320; h1 \"Contents\" 0..320; a \"Summary and integrity\" 0..308; a \"Outcomes that did not pass\" 0..308",
-        "ULI-L06 EXCEPTION @320px word integrity in tables: words split across lines: Scope, State, repository, unavailable, ratchet, failed, regression, warning, Baseline, Current, Delta, demonstrated",
-        "ULI-L05 EXCEPTION @390px page overflow: document scrollWidth 564 vs clientWidth 390; 1 text run(s) escaping the viewport or a clipping container (dd \"schema 1.1.0, baseline BASELINE-0001, sh\" 40.0..564.5)",
+        "ULI-L06 EXCEPTION @320px word integrity in tables: words split across lines: repository, unavailable, regression, warning",
+        "ULI-L05 PASS @390px page overflow: document scrollWidth 390 vs clientWidth 390; 0 text run(s) escaping the viewport or a clipping container",
         "ULI-L09 EXCEPTION @390px inline gutter: content touches a viewport edge: p \"Dokimos · Code-quality evidenc\" 0..390; h1 \"echelon/fixture: quality gate \" 0..390; p \"Revision 2222222 on main, coll\" 0..390; p \"Compared with baseline 1111111\" 0..390; p \"Exit code 4. Report contract d\" 0..390; h1 \"Contents\" 0..390; a \"Summary and integrity\" 0..378; a \"Outcomes that did not pass\" 0..378",
-        "ULI-L06 EXCEPTION @390px word integrity in tables: words split across lines: Scope, State, repository, unavailable, ratchet, failed, regression, warning, Baseline, Current, Delta, demonstrated",
+        "ULI-L06 EXCEPTION @390px word integrity in tables: words split across lines: repository, unavailable, regression, warning",
         "ULI-L05 PASS @768px page overflow: document scrollWidth 768 vs clientWidth 768; 0 text run(s) escaping the viewport or a clipping container",
         "ULI-L09 EXCEPTION @768px inline gutter: content touches a viewport edge: p \"Dokimos · Code-quality evidenc\" 0..768; h1 \"echelon/fixture: quality gate \" 0..768; p \"Revision 2222222 on main, coll\" 0..768; p \"Compared with baseline 1111111\" 0..768; p \"Exit code 4. Report contract d\" 0..768; h1 \"Contents\" 0..768; a \"Summary and integrity\" 0..756; a \"Outcomes that did not pass\" 0..756",
-        "ULI-L06 EXCEPTION @768px word integrity in tables: words split across lines: repository, unavailable, regression, warning",
+        "ULI-L06 EXCEPTION @768px word integrity in tables: words split across lines: unavailable, repository",
         "ULI-L05 PASS @1280px page overflow: document scrollWidth 1280 vs clientWidth 1280; 0 text run(s) escaping the viewport or a clipping container",
         "ULI-L09 EXCEPTION @1280px inline gutter: content touches a viewport edge: p \"Dokimos · Code-quality evidenc\" 0..1280; h1 \"echelon/fixture: quality gate \" 0..1280; p \"Revision 2222222 on main, coll\" 0..1280; p \"Compared with baseline 1111111\" 0..1280; p \"Exit code 4. Report contract d\" 0..1280; h1 \"Contents\" 0..1280; a \"Summary and integrity\" 0..1268; a \"Outcomes that did not pass\" 0..1268",
         "ULI-L06 EXCEPTION @1280px word integrity in tables: words split across lines: unavailable",
@@ -3658,7 +3658,7 @@
         "ULI-L05 UNKNOWN @1280px page overflow at 200% text: the root font size is fixed in absolute units, so the browser's default text size cannot enlarge this page; reflow at 200% text is unmeasured",
         "ULI-A01 PASS @1280px in-page destinations: every in-page link names an existing element",
         "ULI-L05 PASS @794px print media A4 overflow: document scrollWidth 794 vs clientWidth 794; 0 text run(s) escaping the viewport or a clipping container",
-        "ULI-L12 PASS @794px PDF export: A4 PDF rendered by Chromium: 70703 bytes, 12 page(s)",
+        "ULI-L12 PASS @794px PDF export: A4 PDF rendered by Chromium: 51489 bytes, 12 page(s)",
         "ULI-A10: 7 enabled action(s) inventoried; every one exercised or destination-verified"
       ],
       "unknownScope": [
@@ -3670,8 +3670,8 @@
     {
       "ruleId": "ULI-L06",
       "surface": "results-index",
-      "reason": "Forma sets `:where(td, th) { overflow-wrap: anywhere }`, so the automatic table layout squeezes data-grid columns until short words split across lines (\"require|d-eviden|ce\", \"reposit|ory\"). Data-grid wrapping is Forma's primitive (ULI-L03).",
-      "owner": "Forma (kemiller2002/forma); the results UI renders the pinned Forma 0.3.0 release",
+      "reason": "Forma sets `:where(h1, …, td, th, …) { overflow-wrap: anywhere }`, so the automatic table layout squeezes data-grid columns until short words split across lines (\"require|d-eviden|ce\", \"reposit|ory\"). Data-grid wrapping is Forma's primitive (ULI-L03).",
+      "owner": "Forma (kemiller2002/forma); the results UI renders the pinned Forma 1.0.1 release",
       "reviewTrigger": "the next Forma release the results UI pins: re-run ui:conformance and remove this exception when the check passes",
       "evidence": [
         "@768px word integrity in tables: words split across lines: repository, ratchet, regression",
@@ -3681,22 +3681,12 @@
     {
       "ruleId": "ULI-L06",
       "surface": "results-provenance",
-      "reason": "Forma sets `:where(td, th) { overflow-wrap: anywhere }`, so the automatic table layout squeezes data-grid columns until short words split across lines (\"require|d-eviden|ce\", \"reposit|ory\"). Data-grid wrapping is Forma's primitive (ULI-L03).",
-      "owner": "Forma (kemiller2002/forma); the results UI renders the pinned Forma 0.3.0 release",
+      "reason": "Forma sets `:where(h1, …, td, th, …) { overflow-wrap: anywhere }`, so the automatic table layout squeezes data-grid columns until short words split across lines (\"require|d-eviden|ce\", \"reposit|ory\"). Data-grid wrapping is Forma's primitive (ULI-L03).",
+      "owner": "Forma (kemiller2002/forma); the results UI renders the pinned Forma 1.0.1 release",
       "reviewTrigger": "the next Forma release the results UI pins: re-run ui:conformance and remove this exception when the check passes",
       "evidence": [
         "@768px word integrity in tables: words split across lines: Version, repository, unavailable",
         "@1280px word integrity in tables: words split across lines: repository, unavailable"
-      ]
-    },
-    {
-      "ruleId": "ULI-L05",
-      "surface": "results-index",
-      "reason": "At 200% text Forma's stacked data grid keeps its label track at `minmax(6.5rem, 0.4fr)`, leaving status lozenges no room, so they escape the viewport. The stacked data-grid composition is Forma's primitive (ULI-L03/L09).",
-      "owner": "Forma (kemiller2002/forma); the results UI renders the pinned Forma 0.3.0 release",
-      "reviewTrigger": "the next Forma release the results UI pins: re-run ui:conformance and remove this exception when the check passes",
-      "evidence": [
-        "@390px page overflow at 200% text: document scrollWidth 560 vs clientWidth 390; 26 text run(s) escaping the viewport or a clipping container"
       ]
     },
     {
@@ -3767,30 +3757,19 @@
     {
       "ruleId": "ULI-L05",
       "surface": "site-home",
-      "reason": "False positive in the forma-conformance overflow helper: chart SVG labels sit inside the trajectory and hotspot charts' labelled, focusable `role=region` scroller (the contract's permitted contained scroller; the page itself does not scroll). The helper stops at the SVG's own `overflow: hidden` and never reaches that scroller, so it reports the labels as escaping.",
+      "reason": "False positive in the forma-conformance overflow helper: at phone widths the 600px chart SVGs sit inside the trajectory and hotspot charts' labelled, focusable `role=region` scroller (the contract's permitted contained scroller; the page itself does not scroll), so labels past the viewport edge are reachable by scrolling that region. The helper stops at the SVG's own `overflow: hidden` and never reaches the scroller, so it reports those labels as escaping. Covers only text runs that end beyond the viewport.",
       "owner": "Forma (kemiller2002/forma): @echelon-foundry/forma-conformance measureOverflow",
       "reviewTrigger": "the next forma-conformance release: re-vendor it, re-run ui:conformance and remove this exception when the check passes",
       "evidence": [
         "@320px page overflow: document scrollWidth 320 vs clientWidth 320; 21 text run(s) escaping the viewport or a clipping container",
-        "@390px page overflow: document scrollWidth 390 vs clientWidth 390; 16 text run(s) escaping the viewport or a clipping container"
-      ]
-    },
-    {
-      "ruleId": "ULI-L05",
-      "surface": "results-report",
-      "reason": "On a phone-width screen preview Folio's print stylesheet wraps tables in a contained scroller but leaves long unbreakable identifiers (sha256 digests, build versions) in the title page and integrity list unwrapped, so the preview scrolls horizontally. Printed A4 output and the PDF have no overflow (measured).",
-      "owner": "Folio (kemiller2002/folio); the report renders @echelon-foundry/print-components 0.3.0",
-      "reviewTrigger": "the next print-components release Dokimos pins: re-run ui:conformance and remove this exception when the check passes",
-      "evidence": [
-        "@320px page overflow: document scrollWidth 564 vs clientWidth 320; 3 text run(s) escaping the viewport or a clipping container",
-        "@390px page overflow: document scrollWidth 564 vs clientWidth 390; 1 text run(s) escaping the viewport or a clipping container"
+        "@390px page overflow: document scrollWidth 390 vs clientWidth 390; 15 text run(s) escaping the viewport or a clipping container"
       ]
     },
     {
       "ruleId": "ULI-L09",
       "surface": "results-report",
       "reason": "Folio's `ef-print-document` gives the screen preview no inline padding (page margins exist only in print), so report text runs to both viewport edges at every screen width. Printed A4 output and the PDF keep their page margins.",
-      "owner": "Folio (kemiller2002/folio); the report renders @echelon-foundry/print-components 0.3.0",
+      "owner": "Folio (kemiller2002/folio); the report renders @echelon-foundry/print-components 0.4.1",
       "reviewTrigger": "the next print-components release Dokimos pins: re-run ui:conformance and remove this exception when the check passes",
       "evidence": [
         "@320px inline gutter: content touches a viewport edge: p \"Dokimos · Code-quality evidenc\" 0..320; h1 \"echelon/fixture: quality gate \" 0..320; p \"Revision 2222222 on main, coll\" 0..320; p \"Compared with baseline 1111111\" 0..320; p \"Exit code 4. Report contract d\" 0..320; h1 \"Contents\" 0..320; a \"Summary and integrity\" 0..308; a \"Outcomes that did not pass\" 0..308",
@@ -3803,12 +3782,12 @@
       "ruleId": "ULI-L06",
       "surface": "results-report",
       "reason": "Folio's screen preview of `ef-print-table` lets the automatic table layout split short words across lines (\"reposit|ory\", \"unavail|able\"); table cell wrapping is Folio's print primitive.",
-      "owner": "Folio (kemiller2002/folio); the report renders @echelon-foundry/print-components 0.3.0",
+      "owner": "Folio (kemiller2002/folio); the report renders @echelon-foundry/print-components 0.4.1",
       "reviewTrigger": "the next print-components release Dokimos pins: re-run ui:conformance and remove this exception when the check passes",
       "evidence": [
-        "@320px word integrity in tables: words split across lines: Scope, State, repository, unavailable, ratchet, failed, regression, warning, Baseline, Current, Delta, demonstrated",
-        "@390px word integrity in tables: words split across lines: Scope, State, repository, unavailable, ratchet, failed, regression, warning, Baseline, Current, Delta, demonstrated",
-        "@768px word integrity in tables: words split across lines: repository, unavailable, regression, warning",
+        "@320px word integrity in tables: words split across lines: repository, unavailable, regression, warning",
+        "@390px word integrity in tables: words split across lines: repository, unavailable, regression, warning",
+        "@768px word integrity in tables: words split across lines: unavailable, repository",
         "@1280px word integrity in tables: words split across lines: unavailable"
       ]
     }

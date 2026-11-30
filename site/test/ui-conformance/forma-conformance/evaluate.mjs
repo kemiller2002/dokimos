@@ -1,7 +1,8 @@
-// Vendored verbatim from @echelon-foundry/forma-conformance 0.1.0 (unpublished;
-// kemiller2002/forma PR #158, packages/conformance/src/evaluate.mjs at commit
-// 8a0bfac8a2941e638c0b29ad67ccfd4405c4278b). Replace this directory with the
-// published package when it is released; do not edit below this header.
+// Vendored verbatim from @echelon-foundry/forma-conformance 0.1.0:
+// kemiller2002/forma packages/conformance/src/evaluate.mjs at merge commit
+// f37be1661c13670ccf38746b14e2783624bfdeca (PR #158; byte-identical to the
+// PR head 8a0bfac). Replace this directory with the published package when
+// it is released; do not edit below this header.
 
 // Pure evaluation for visual-engineering/UI-LAYOUT-INTERACTION@1.0.0
 // (rule IDs ULI-L01..L13, ULI-A01..A10). No browser, no I/O, no mutation:
