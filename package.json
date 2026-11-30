@@ -14,6 +14,7 @@
     "echelon:visual:verify": "visual-engineering verify --strict",
     "praxis:validate": "./praxis validate",
     "audit": "node site/audit.mjs",
+    "ui:conformance": "npm run build && playwright test -c site/test/ui-conformance/playwright.config.mjs",
     "results:render": "node results-ui/render.mjs",
     "results:audit": "node results-ui/audit.mjs",
     "results:report": "node results-ui/report.mjs",
@@ -26,6 +27,7 @@
     "@echelon-foundry/echelon-theme": "https://github.com/kemiller2002/echelon-design-system/releases/download/v1.1.0/echelon-foundry-echelon-theme-1.1.0.tgz",
     "@echelon-foundry/print-components": "https://github.com/kemiller2002/folio/releases/download/v0.4.1/echelon-foundry-print-components-0.4.1.tgz",
     "@echelon-foundry/visual-engineering": "1.0.1",
+    "@playwright/test": "1.63.0",
     "axe-core": "4.13.0",
     "playwright": "1.63.0"
   }

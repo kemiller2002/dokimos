@@ -18,10 +18,27 @@ const runs = (points) =>
     .reduce((acc, point) => (point.value === null ? [...acc, []] : [...acc.slice(0, -1), [...acc.at(-1), point]]), [[]])
     .filter((run) => run.length > 0);
 
+// SVG text cannot wrap, and `--mono` falls back to whichever monospace font
+// the platform has (IBM Plex Mono is not shipped), so a label column sized
+// to one font's metrics clips its longest label under another. Size the
+// column from the labels it holds at a conservative per-character advance:
+// common monospace fonts measure 0.55-0.63em; 0.7em leaves headroom.
+const LABEL_FONT_PX = 12; // `.chart text` in site/assets/css/dokimos.css
+const MONO_ADVANCE_EM = 0.7;
+const LABEL_GAP = 10;
+const labelColumn = (labels) => LABEL_GAP + Math.ceil(Math.max(...labels.map((label) => label.length)) * LABEL_FONT_PX * MONO_ADVANCE_EM);
+
 export const trajectoryChart = ({ id, trajectory, threshold, unit, title, description, caption }) => {
   const width = 760;
   const height = 340;
-  const margin = { top: 24, right: 188, bottom: 64, left: 52 };
+  const labels = {
+    threshold: `Warn threshold ${threshold.warn}`,
+    baseline: `Baseline (${trajectory.baseline.commit}) ${trajectory.baseline.value}`,
+    best: `Best demonstrated (${trajectory.best.commit}) ${trajectory.best.value}`,
+    gap: `+${trajectory.sinceBest.delta} over best`,
+  };
+  // The reference labels and the gap label share the right-hand column.
+  const margin = { top: 24, right: labelColumn(Object.values(labels)), bottom: 64, left: 52 };
   const values = trajectory.points.map((point) => point.value).filter((value) => value !== null);
   const yMin = floorTo(5, Math.min(...values) - 4);
   const yMax = ceilTo(5, Math.max(...values, threshold.warn) + 2);
@@ -33,7 +50,7 @@ export const trajectoryChart = ({ id, trajectory, threshold, unit, title, descri
   const reference = (className, value, label) => html`
     <g class="chart-reference ${className}">
       <line x1="${margin.left}" x2="${width - margin.right}" y1="${y(value)}" y2="${y(value)}" />
-      <text x="${width - margin.right + 10}" y="${y(value) + 4}">${label}</text>
+      <text x="${width - margin.right + LABEL_GAP}" y="${y(value) + 4}">${label}</text>
     </g>`;
   const failAbove = threshold.fail > yMax;
 
@@ -47,12 +64,12 @@ export const trajectoryChart = ({ id, trajectory, threshold, unit, title, descri
       ${ticks.map((tick) => html`<line x1="${margin.left}" x2="${width - margin.right}" y1="${y(tick)}" y2="${y(tick)}" /><text class="chart-tick" x="${margin.left - 10}" y="${y(tick) + 4}" text-anchor="end">${tick}</text>`)}
     </g>
     <g aria-hidden="true">
-      ${reference("is-threshold", threshold.warn, `Warn threshold ${threshold.warn}`)}
-      ${reference("is-baseline", trajectory.baseline.value, `Baseline (${trajectory.baseline.commit}) ${trajectory.baseline.value}`)}
-      ${reference("is-best", trajectory.best.value, `Best demonstrated (${trajectory.best.commit}) ${trajectory.best.value}`)}
+      ${reference("is-threshold", threshold.warn, labels.threshold)}
+      ${reference("is-baseline", trajectory.baseline.value, labels.baseline)}
+      ${reference("is-best", trajectory.best.value, labels.best)}
       <g class="chart-gap">
         <line x1="${currentX}" x2="${currentX}" y1="${y(trajectory.best.value)}" y2="${y(trajectory.current.value)}" />
-        <text x="${currentX + 10}" y="${round((y(trajectory.best.value) + y(trajectory.current.value)) / 2) + 4}">+${trajectory.sinceBest.delta} over best</text>
+        <text x="${currentX + LABEL_GAP}" y="${round((y(trajectory.best.value) + y(trajectory.current.value)) / 2) + 4}">${labels.gap}</text>
       </g>
       ${runs(trajectory.points).map(
         (run) => html`<polyline class="chart-series" points="${run.map((point) => `${x(indexOf(point.commit))},${y(point.value)}`).join(" ")}" />`,
