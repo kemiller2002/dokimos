@@ -8,6 +8,11 @@ open System.Text.RegularExpressions
 /// script bodies are masked (never moved, so line numbers stay exact) and the
 /// remaining markup becomes a tree. It is not a conforming HTML parser.
 module internal IconHtml =
+    /// HtmlDecode is nullable-annotated differently across SDK 8 feature bands.
+    let internal decode (text: string) : string =
+        let decoded = WebUtility.HtmlDecode text
+        if isNull (box decoded) then "" else decoded
+
     type internal Element =
         { Tag: string
           Attrs: Map<string, string>
@@ -45,7 +50,7 @@ module internal IconHtml =
     let internal attributes (raw: string) =
         attrRx.Matches raw
         |> Seq.map (fun m ->
-            let value = [ m.Groups[2]; m.Groups[3]; m.Groups[4] ] |> List.tryFind (fun g -> g.Success) |> Option.map (fun g -> WebUtility.HtmlDecode g.Value |> Option.ofObj |> Option.defaultValue "")
+            let value = [ m.Groups[2]; m.Groups[3]; m.Groups[4] ] |> List.tryFind (fun g -> g.Success) |> Option.map (fun g -> string (WebUtility.HtmlDecode g.Value))
             m.Groups[1].Value.ToLowerInvariant(), Option.defaultValue "" value)
         |> Seq.fold (fun acc (name, value) -> if Map.containsKey name acc then acc else Map.add name value acc) Map.empty
 
@@ -73,7 +78,7 @@ module internal IconHtml =
         let rec children depth (ancestors: string list) (input: Token list) (acc: Node list) =
             match input with
             | [] -> List.rev acc, []
-            | Chars text :: rest -> children depth ancestors rest (Text(WebUtility.HtmlDecode text |> Option.ofObj |> Option.defaultValue "") :: acc)
+            | Chars text :: rest -> children depth ancestors rest (Text(string (WebUtility.HtmlDecode text)) :: acc)
             | Close tag :: rest when not (List.contains tag ancestors) -> children depth ancestors rest acc
             | Close _ :: _ -> List.rev acc, input
             | Open(tag, attrs, index, selfClosing) :: rest when selfClosing || voidTags.Contains tag || depth >= maxDepth ->
