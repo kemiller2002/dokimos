@@ -59,7 +59,7 @@ module IconAudit =
 
     let private stringOf (element: JsonElement) =
         match element.ValueKind with
-        | JsonValueKind.String -> Option.ofObj (element.GetString())
+        | JsonValueKind.String -> (match element.GetString() with null -> None | text -> Some text)
         | _ -> None
 
     let private parse (what: string) (text: string) =

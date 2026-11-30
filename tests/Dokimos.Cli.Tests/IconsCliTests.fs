@@ -7,6 +7,9 @@ open Xunit
 /// Contract tests for `dokimos icons audit` (dokimos issue #25): opt-in,
 /// local-only, machine-readable, with an exit code that carries the verdict.
 module IconsCliTests =
+    let expectEqual (expected: 'a list, actual: 'a list) =
+        Assert.True((expected = actual), sprintf "expected %A but got %A" expected actual)
+
     let registry =
         """{"schemaVersion":1,"formaVersion":"1.0.1","grid":24,"icons":[{"name":"add"},{"name":"close"},{"name":"search"}]}"""
 
@@ -44,7 +47,7 @@ module IconsCliTests =
         Assert.Equal(4, output.ExitCode)
         Support.assertSchemaValid "dokimos-icon-audit.schema.json" output.Stdout.Value
         let findings = (report output).GetProperty("Findings").EnumerateArray() |> Seq.map (fun f -> f.GetProperty("File").Text, f.GetProperty("Line").GetInt32(), f.GetProperty("Rule").Text) |> List.ofSeq
-        Assert.Equal<(string * int * string) list>([ "a/page.html", 2, "icon-unknown"; "b.html", 1, "icon-control-name" ], findings)
+        expectEqual([ "a/page.html", 2, "icon-unknown"; "b.html", 1, "icon-control-name" ], findings)
         Assert.Equal<string list>([ "a/page.html"; "b.html" ], (report output).GetProperty("FilesScanned").EnumerateArray() |> Seq.map _.Text |> List.ofSeq)
 
     [<Fact>]
@@ -94,7 +97,7 @@ module IconsCliTests =
         let snapshot () = Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories) |> Seq.sort |> Seq.map (fun f -> f, File.ReadAllText f, File.GetLastWriteTimeUtc f) |> List.ofSeq
         let before = snapshot ()
         audit root [] |> ignore
-        Assert.Equal<(string * string * System.DateTime) list>(before, snapshot ())
+        expectEqual(before, snapshot ())
 
     [<Fact>]
     let ``the process exit code is the verdict`` () =

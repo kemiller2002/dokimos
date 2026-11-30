@@ -10,8 +10,7 @@ open System.Text.RegularExpressions
 module internal IconHtml =
     /// HtmlDecode is nullable-annotated differently across SDK 8 feature bands.
     let internal decode (text: string) : string =
-        let decoded = WebUtility.HtmlDecode text
-        if isNull (box decoded) then "" else decoded
+        String.Concat("", WebUtility.HtmlDecode text)
 
     type internal Element =
         { Tag: string
@@ -50,7 +49,7 @@ module internal IconHtml =
     let internal attributes (raw: string) =
         attrRx.Matches raw
         |> Seq.map (fun m ->
-            let value = [ m.Groups[2]; m.Groups[3]; m.Groups[4] ] |> List.tryFind (fun g -> g.Success) |> Option.map (fun g -> string (WebUtility.HtmlDecode g.Value))
+            let value = [ m.Groups[2]; m.Groups[3]; m.Groups[4] ] |> List.tryFind (fun g -> g.Success) |> Option.map (fun g -> decode g.Value)
             m.Groups[1].Value.ToLowerInvariant(), Option.defaultValue "" value)
         |> Seq.fold (fun acc (name, value) -> if Map.containsKey name acc then acc else Map.add name value acc) Map.empty
 
@@ -78,7 +77,7 @@ module internal IconHtml =
         let rec children depth (ancestors: string list) (input: Token list) (acc: Node list) =
             match input with
             | [] -> List.rev acc, []
-            | Chars text :: rest -> children depth ancestors rest (Text(string (WebUtility.HtmlDecode text)) :: acc)
+            | Chars text :: rest -> children depth ancestors rest (Text(decode text) :: acc)
             | Close tag :: rest when not (List.contains tag ancestors) -> children depth ancestors rest acc
             | Close _ :: _ -> List.rev acc, input
             | Open(tag, attrs, index, selfClosing) :: rest when selfClosing || voidTags.Contains tag || depth >= maxDepth ->

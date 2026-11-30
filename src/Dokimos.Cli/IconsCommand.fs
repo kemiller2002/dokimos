@@ -27,7 +27,7 @@ module IconsCommand =
         }
 
     let private htmlFiles (root: string) =
-        if File.Exists root then [ Path.GetFileName root |> Option.ofObj |> Option.defaultValue root ]
+        if File.Exists root then [ Path.GetFileName(root.AsSpan()).ToString() ]
         else walk root root |> Seq.sortWith (fun a b -> String.CompareOrdinal(a, b)) |> List.ofSeq
 
     let private textReport (findings: IconFinding list) =
@@ -64,7 +64,9 @@ module IconsCommand =
                     | Ok registry ->
                         let directory =
                             if File.Exists root then
-                                Path.GetDirectoryName(Path.GetFullPath root) |> Option.ofObj |> Option.defaultValue "."
+                                (match Path.GetDirectoryName((Path.GetFullPath root).AsSpan()).ToString() with
+                                 | "" -> "."
+                                 | name -> name)
                             else
                                 root
                         let files =

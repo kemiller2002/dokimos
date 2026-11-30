@@ -7,6 +7,10 @@ open System
 open Xunit
 open Dokimos.Core
 
+/// Structural list equality that does not depend on xUnit overload resolution.
+let private expectEqual (expected: 'a list, actual: 'a list) =
+    Assert.True((expected = actual), sprintf "expected %A but got %A" expected actual)
+
 let private registryJson =
     """{"schemaVersion":1,"formaVersion":"1.0.1","grid":24,"icons":[{"name":"add"},{"name":"close"},{"name":"email"},{"name":"search"},{"name":"arrow-left"}]}"""
 
@@ -79,7 +83,7 @@ let ``registered icons produce no finding`` () =
 [<Fact>]
 let ``unknown icon ids are reported with their line`` () =
     let found = audit "<p>ok</p>\n\n<span data-forma-icon=\"sparkle\"></span>"
-    Assert.Equal<(int * string)>([ 3, "icon-unknown" ], found |> List.map (fun f -> f.Line, f.Rule))
+    expectEqual([ 3, "icon-unknown" ], found |> List.map (fun f -> f.Line, f.Rule))
     Assert.Contains("sparkle", found.Head.Message)
 
 [<Theory>]
@@ -119,13 +123,13 @@ let ``a deprecated name that is still registered is still deprecated`` () =
 [<InlineData("<%= icon %>")>]
 let ``dynamic names are warnings that never pass as known or fail as unknown`` (name: string) =
     let found = audit ($"<span data-forma-icon=\"{name}\"></span>")
-    Assert.Equal<(string * string) list>([ "icon-dynamic", "warning" ], found |> List.map (fun f -> f.Rule, f.Severity))
+    expectEqual([ "icon-dynamic", "warning" ], found |> List.map (fun f -> f.Rule, f.Severity))
 
 [<Fact>]
 let ``comments and script bodies are not markup`` () =
     let html = "<!--\n<span data-forma-icon=\"ghost\"></span>\n-->\n<script>\nconst t = '<span data-forma-icon=\"ghost2\"></span>'\n</script>\n<span data-forma-icon=\"real-ghost\"></span>"
     let found = audit html
-    Assert.Equal<(int * string) list>([ 7, "icon-unknown" ], found |> List.map (fun f -> f.Line, f.Rule))
+    expectEqual([ 7, "icon-unknown" ], found |> List.map (fun f -> f.Line, f.Rule))
 
 [<Fact>]
 let ``an unterminated comment masks to the end without throwing`` () =
@@ -167,7 +171,7 @@ let ``entity-only whitespace does not count as text`` () =
 [<Fact>]
 let ``a title-only control is a warning, not a pass and not an error`` () =
     let found = audit $"<button title=\"Add\">{icon}</button>"
-    Assert.Equal<(string * string) list>([ "icon-control-title-only", "warning" ], found |> List.map (fun f -> f.Rule, f.Severity))
+    expectEqual([ "icon-control-title-only", "warning" ], found |> List.map (fun f -> f.Rule, f.Severity))
 
 [<Fact>]
 let ``controls without icons and icons outside controls are not control findings`` () =
@@ -191,7 +195,7 @@ let ``a nested labelled control does not lend its name to its unlabelled parent 
 [<Fact>]
 let ``an unclosed button is tolerated and reported at its own line`` () =
     let found = audit $"<div>\n<button>{icon}\n</div>\n<p>two</p>"
-    Assert.Equal<(int * string) list>([ 2, "icon-control-name" ], found |> List.map (fun f -> f.Line, f.Rule))
+    expectEqual([ 2, "icon-control-name" ], found |> List.map (fun f -> f.Line, f.Rule))
 
 // --- explicit sizes ------------------------------------------------------------
 
@@ -230,12 +234,12 @@ let ``unsupported pixel sizes are errors`` (size: string) =
 [<InlineData("2vw")>]
 let ``sizes that cannot be proven are warnings`` (size: string) =
     let found = audit $"<span style=\"--forma-icon-size:{size}\" data-forma-icon=\"add\"></span>"
-    Assert.Equal<(string * string) list>([ "icon-size-review", "warning" ], found |> List.map (fun f -> f.Rule, f.Severity))
+    expectEqual([ "icon-size-review", "warning" ], found |> List.map (fun f -> f.Rule, f.Severity))
 
 [<Fact>]
 let ``sizes in stylesheets are read with their own line`` () =
     let html = "<style>\n.big {\n  --forma-icon-size: 40px;\n}\n.ok { --forma-icon-size: 24px }\n</style>"
-    Assert.Equal<(int * string) list>([ 3, "icon-size" ], audit html |> List.map (fun f -> f.Line, f.Rule))
+    expectEqual([ 3, "icon-size" ], audit html |> List.map (fun f -> f.Line, f.Rule))
 
 [<Fact>]
 let ``a size inside a script string or comment is not a declaration`` () =
@@ -258,7 +262,7 @@ let ``findings are ordered by file then line then rule regardless of input order
     let one = IconAudit.auditFiles registry [ "b.html", b; "a.html", a ]
     let two = IconAudit.auditFiles registry [ "a.html", a; "b.html", b ]
     Assert.Equal<IconFinding list>(one, two)
-    Assert.Equal<(string * int * string) list>(
+    expectEqual(
         [ "a.html", 1, "icon-unknown"; "a.html", 2, "icon-control-name"; "b.html", 1, "icon-unknown" ],
         one |> List.map (fun f -> f.File, f.Line, f.Rule)
     )
