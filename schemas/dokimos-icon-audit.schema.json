@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echelonfoundry.com/dokimos/schemas/icon-audit",
+  "title": "Dokimos Forma icon audit report (dokimos.icon-audit/1)",
+  "description": "Output of `dokimos icons audit` (dokimos issue #25). Static markup evidence against an explicitly pinned Forma icon registry; never proof of runtime behaviour.",
+  "type": "object",
+  "required": ["Contract", "FormaVersion", "RegistrySha256", "IconCount", "FilesScanned", "Errors", "Warnings", "Verdict", "Findings", "Limitations"],
+  "additionalProperties": false,
+  "properties": {
+    "Contract": { "const": "dokimos.icon-audit/1" },
+    "FormaVersion": { "type": "string", "minLength": 1 },
+    "RegistrySha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "IconCount": { "type": "integer", "minimum": 1 },
+    "FilesScanned": { "type": "array", "items": { "type": "string" } },
+    "Errors": { "type": "integer", "minimum": 0 },
+    "Warnings": { "type": "integer", "minimum": 0 },
+    "Verdict": { "enum": ["pass", "fail"] },
+    "Limitations": { "type": "string" },
+    "Findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["File", "Line", "Rule", "Severity", "Message"],
+        "additionalProperties": false,
+        "properties": {
+          "File": { "type": "string" },
+          "Line": { "type": "integer", "minimum": 1 },
+          "Rule": {
+            "enum": ["icon-unknown", "icon-deprecated", "icon-control-name", "icon-link-target", "icon-size", "icon-control-title-only", "icon-dynamic", "icon-size-review"]
+          },
+          "Severity": { "enum": ["error", "warning"] },
+          "Message": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

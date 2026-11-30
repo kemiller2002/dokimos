@@ -22,6 +22,7 @@
     <Compile Include="VerificationCommand.fs" />
     <Compile Include="CliInputs.fs" />
     <Compile Include="EcirCommand.fs" />
+    <Compile Include="IconsCommand.fs" />
     <Compile Include="ConstructionGit.fs" />
     <Compile Include="ConstructionOracleRunner.fs" />
     <Compile Include="ConstructionCommand.fs" />

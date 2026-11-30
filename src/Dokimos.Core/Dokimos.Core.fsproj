@@ -72,6 +72,8 @@
     <Compile Include="ConstructionVerification.fs" />
     <Compile Include="ConstructionWire.fs" />
     <Compile Include="RecognitionAudit.fs" />
+    <Compile Include="IconHtml.fs" />
+    <Compile Include="IconAudit.fs" />
     <Compile Include="BehaviorOracle.fs" />
     <Compile Include="BehaviorVerification.fs" />
     <Compile Include="BehaviorWire.fs" />

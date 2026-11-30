@@ -468,6 +468,7 @@ module Program =
               "  ratchet check|baseline init|baseline update|baseline diff|rules   baseline-derived change-quality ratchet (see `dokimos ratchet`)"
               "  architecture check [--root .] [--json]   reliability architecture rules DOK-ARCH-001/005/006 (see `dokimos architecture`)"
               "  verification compile|scaffold|coverage|probe|requirements ...   verification compiler: plan intake, test scaffolds, exact coverage, fault probes, manifest-driven requirement verification (see `dokimos verification`)"
+              "  icons audit --root DIR --registry FILE --forma-version V [--deprecated FILE] [--fail-on-warning] [--text]   opt-in static audit of HTML against a pinned Forma icon registry (see docs/forma-icon-audit.md)"
               "  identity [--root .] [--expected id] [--remote url]   ros.json repository identity conformance (0 consistent, 4 mismatch, 3 undetermined)"
               "exit codes: 0 continue, 1 unexpected fault, 2 invalid invocation, 3 evidence unavailable/invalid, 4 policy failure or ratchet regression, 5 store conflict, 6 invalid or expired quality exceptions" ]
 
@@ -502,6 +503,7 @@ module Program =
         | "verification" :: rest -> VerificationCommand.dispatch rest
         | "ratchet" :: rest -> RatchetCommand.dispatch rest
         | "architecture" :: rest -> ArchitectureCommand.dispatch rest
+        | "icons" :: rest -> IconsCommand.dispatch rest
         | _ -> Output.invalid "invalid-arguments" usage
 
     /// Aegis configuration for the CLI process. Faults are written as Aegis

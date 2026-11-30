@@ -1,0 +1,52 @@
+name: Forma icon audit
+
+# Opt-in. Runs only when the repository variable DOKIMOS_ICON_AUDIT is 'true'
+# (or when dispatched by hand). Audits the built site against the Forma
+# icon registry pinned in package.json. Read-only; fetches nothing beyond the
+# pinned npm install.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  icon-audit:
+    if: vars.DOKIMOS_ICON_AUDIT == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build Dokimos
+        run: dotnet build src/Dokimos.Cli/Dokimos.Cli.fsproj -c Release
+      - name: Install the pinned Forma package and build the site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Audit icon usage against the pinned registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          forma_version="$(node -p "require('./node_modules/@echelon-foundry/design-system/package.json').version")"
+          mkdir -p artifacts
+          status=0
+          dotnet src/Dokimos.Cli/bin/Release/net8.0/Dokimos.Cli.dll icons audit \
+            --root dist \
+            --registry node_modules/@echelon-foundry/design-system/dist/icons/registry.json \
+            --forma-version "$forma_version" > artifacts/icon-audit.json || status=$?
+          cat artifacts/icon-audit.json
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: icon-audit-${{ github.run_id }}
+          path: artifacts/icon-audit.json
+          if-no-files-found: warn
