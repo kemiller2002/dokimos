@@ -20,12 +20,12 @@ tools="${RUNNER_TEMP}/dokimos-tool"
 mkdir -p "$feed" "$tools"
 nupkg="${feed}/${package}.${DOKIMOS_VERSION}.nupkg"
 
-curl --fail --silent --show-error --location --retry 3 -o "$nupkg" "${release}/${package}.${DOKIMOS_VERSION}.nupkg"
+curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 -o "$nupkg" "${release}/${package}.${DOKIMOS_VERSION}.nupkg"
 actual=$(sha256sum "$nupkg" | cut -d' ' -f1)
 if [ -n "${DOKIMOS_PACKAGE_SHA256:-}" ]; then
   expected="${DOKIMOS_PACKAGE_SHA256}"
 else
-  curl --fail --silent --show-error --location --retry 3 -o "${feed}/dokimos-checksums.txt" "${release}/dokimos-checksums.txt"
+  curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 -o "${feed}/dokimos-checksums.txt" "${release}/dokimos-checksums.txt"
   expected=$(grep " ${package}.${DOKIMOS_VERSION}.nupkg\$" "${feed}/dokimos-checksums.txt" | cut -d' ' -f1)
   echo "::notice title=Dokimos::Verified against the release checksum file; pin package-sha256 for a stronger guarantee."
 fi
