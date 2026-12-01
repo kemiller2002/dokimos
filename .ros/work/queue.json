@@ -1245,10 +1245,10 @@
       "description": null,
       "tags": [],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-01T00:16:28Z",
-      "updatedAt": "2026-12-01T00:16:28Z",
+      "updatedAt": "2026-12-01T00:16:41Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",

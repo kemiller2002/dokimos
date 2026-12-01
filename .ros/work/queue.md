@@ -71,4 +71,4 @@
 | WI-0024 | DOK-VC-ADV-001: coverage keeps the worst outcome for a repeated test identity (TRX theory rows, retries, reruns); supersedes PR #71 whose WI-0018 collided with main | complete |  | medium |
 | WI-0025 | Conformance check for Conditor Claude Code defaults (Praxis #316) | complete |  | medium |
 | WI-0026 | Re-baseline GH-34 UI conformance after merging main (Forma 1.0.1, Folio 0.4.1, Playwright 1.63.0) and fix the site-home 768px chart-label overflow CI failure | complete |  | medium |
-| WI-0040 | quality-gate install: retry all transient download errors (HTTP 618 from release assets) | ready |  | high |
+| WI-0040 | quality-gate install: retry all transient download errors (HTTP 618 from release assets) | complete |  | high |
