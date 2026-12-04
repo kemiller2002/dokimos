@@ -1,6 +1,6 @@
 # Current State
 
-Updated: 2026-10-02
+Updated: 2026-12-04
 
 ## Established
 
@@ -46,16 +46,40 @@ Standard Echelon distribution (DOK-OPS-026 … 029) is proven:
 - Cataloged in Echelon Registry (kemiller2002/echelon-registry#21) with the `dokimos-proof` 0.1.0 profile.
 - Conditor's generic Registry lifecycle path (kemiller2002/conditor#23) installed, initialized, verified and re-applied Dokimos 0.2.0 on a clean linux-x64 host with zero drift (Actions run 37003356848). Conditor contains no Dokimos-specific code.
 
+Registry profile membership:
+
+- `echelon-engineering` 0.2.0 (kemiller2002/echelon-registry#23, merged 2026-10-14) pins Dokimos 0.2.0 as a `repository-lifecycle` component; its linux-x64 set passed Conditor's clean-host proof with zero drift (Actions run 37019901126). `echelon-engineering` 0.1.0 and the frozen Indy Init 2026 profile are unchanged.
+- `echelon-current` 1.43.0 requires Dokimos in the range `>=0.2.0 <1.0.0`.
+- Registry catalogs Dokimos 0.2.0 and 0.6.0 through 0.12.0; 0.3.0, 0.4.0 and 0.5.0 are released but not cataloged.
+
+## Releases since 0.2.0
+
+The current release is `dokimos-v0.12.0` (2026-12-01, commit `3cbb1df`); `Directory.Build.props` declares 0.12.0. Each release was published by the release workflow from `main`.
+
+| Release | Date | Headline (merged PRs) |
+|---|---|---|
+| 0.3.0 | 2026-10-13 | Change-quality ratchet and exceptions (#18), Forma icon enforcement (#26, #27), source-conservation audit (#29), construction verification (#31, #33), behavioral oracle (#32) |
+| 0.4.0, 0.5.0 | 2026-10-13 | Ordo pattern-recognition audit (#37), decision-completeness verification (#38) |
+| 0.6.0 | 2026-10-19 | Independent completion verification (#44, #45, #46) |
+| 0.7.0 | 2026-10-20 | Attested completion evidence (#47) |
+| 0.8.0 | 2026-10-27 | Evidence reuse with content-addressed identity and freshness (#56, #57) |
+| 0.9.0 | 2026-10-28 | Failures block reuse; release checkpoint refuses reuse (#58, #59, #60) |
+| 0.10.0 | 2026-11-02 | Verification compiler (#62, #63, #64) |
+| 0.11.0, 0.11.1 | 2026-11-03/04 | Manifest-driven requirement verification, url-input component (#65, #67, #69) |
+| 0.12.0 | 2026-12-01 | Forma icon usage audit (#79), quality-gate install retries (#80) |
+
+Unreleased on `main`: none (the 0.12.0 release is the `main` head, `3cbb1df`).
+
 Open, external or owner decisions:
 
-- Stable-profile membership: Dokimos is selected only by `dokimos-proof`; adding it to an `echelon-engineering` successor version is an owner decision. The frozen Indy Init 2026 profile is not modified.
-- A macOS clean-host proof is not yet run.
-- Provenance contract adoption is separate work (issue #12).
+- A macOS clean-host proof of the Registry lifecycle path has not been run.
+- Open issues: #12 (Praxis provenance adoption), #16 (change-quality ratchet and architectural delta evidence), #17 (copied Praxis repository identity), #22 (test-value and anti-greenwash signals), #28 (ECIR-004 coverage and drift), #30 (CONSTRUCT-005 provenance), #34 (UI layout/action conformance), #41 (color token conformance). Several were partly addressed by merged PRs; check each issue before treating it as unstarted.
+- Conditor's broader Registry consumption remains kemiller2002/conditor#12.
 - nuget.org publication needs Trusted Publishing (`DOKIMOS_NUGET_PUBLISH`, `DOKIMOS_NUGET_USER`, environment `nuget`).
 - Source available under PolyForm Noncommercial 1.0.0 for permitted noncommercial uses. Commercial use requires a separate license from Echelon Foundry. Previously distributed versions remain subject to the licenses under which they were released.
 
 ## Resume point
 
-1. Merge kemiller2002/echelon-registry#21 (catalog + proof profile) and kemiller2002/conditor#23 (generic lifecycle + proof) with merge commits so pinned commits stay reachable.
-2. Decide stable-profile membership for Dokimos.
-3. Bump consumers' pinned version, action ref and package SHA-256 to 0.2.0 where wanted.
+1. Pick the next item from `./praxis work ready` or the open issues above.
+2. Catalog future releases in Echelon Registry from the exact published `dokimos.release.json`, and decide whether `echelon-engineering` should move to a successor version that pins a newer Dokimos.
+3. Run a macOS clean-host proof when infrastructure is available.
