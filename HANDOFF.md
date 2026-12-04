@@ -7,10 +7,9 @@ Operate Dokimos as Echelon Foundry's longitudinal code-quality evidence system a
 ## Current state
 
 - Dokimos is operational: self-measurement, immutable snapshots, comparison, policy evaluation, durable evidence history, quality gates, results projection, Forma UI, and Folio output are implemented.
-- Release `dokimos-v0.1.0` is published and was proven in a second repository (Aegis).
-- Dokimos is registered in Echelon Registry.
-- Praxis CI batching and end-biased agent CI checks were merged in PR #7.
-- `dokimos-v0.2.0` is published (commit `e641048`), cataloged in Registry (echelon-registry#21), declares `echelon.repository-lifecycle` v1, and passed Conditor's clean-host proof with zero drift on linux-x64 (conditor#23, run 37003356848). Do not duplicate Conditor's resolver inside Dokimos.
+- The current release is `dokimos-v0.12.0` (2026-12-01, `main` commit `3cbb1df`). Releases 0.3.0 through 0.12.0 added construction, completion and requirement verification, evidence reuse, the verification compiler and the Forma icon audit; `context/CURRENT-STATE.md` lists them.
+- Standard Echelon distribution is complete: `dokimos-v0.2.0` declared `echelon.repository-lifecycle` v1 and passed Conditor's clean-host proof with zero drift (conditor#23). Do not duplicate Conditor's resolver inside Dokimos.
+- Dokimos is a member of Registry profile `echelon-engineering` 0.2.0 (pinned at 0.2.0) and of `echelon-current` 1.43.0 (range `>=0.2.0 <1.0.0`).
 
 ## Validation
 
@@ -35,7 +34,7 @@ Release validation additionally runs Dokimos's own gate, package installation, n
 
 ## Next action
 
-1. Merge echelon-registry#21 and conditor#23 (merge commits keep the proof's pinned Registry commit reachable).
-2. Owner decision: add Dokimos to an `echelon-engineering` successor profile version, or keep it optional.
-3. Add a macOS clean-host proof when infrastructure exists.
+1. Pick the next item from `./praxis work ready` or the open issues listed in `context/CURRENT-STATE.md`.
+2. Catalog future releases in Echelon Registry from the exact published `dokimos.release.json`; decide whether `echelon-engineering` should move to a successor version pinning a newer Dokimos.
+3. Run a macOS clean-host proof when infrastructure exists.
 4. Provenance adoption remains issue #12.

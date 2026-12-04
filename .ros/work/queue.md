@@ -32,7 +32,7 @@
 | DOK-REL-0100 | DOK-REL-0100 | complete |  |  |
 | DOK-REL-0110 | DOK-REL-0110 | complete |  |  |
 | DOK-REL-0111 | Release 0.11.1: url-input requirement component (dokimos#67) for Rehearsal 010 | complete | release | high |
-| DOK-REL-0120 | DOK-REL-0120 | active |  |  |
+| DOK-REL-0120 | DOK-REL-0120 | complete |  |  |
 | DOK-VC-001 | DOK-VC-001 | complete |  |  |
 | DOK-WEB-001 | Public Dokimos website on GitHub Pages | active | website | high |
 | DOK-WEB-002 | Adopt the Echelon Foundry stylesheet and background on the Dokimos site | active | website | high |
@@ -73,3 +73,4 @@
 | WI-0025 | Conformance check for Conditor Claude Code defaults (Praxis #316) | complete |  | medium |
 | WI-0026 | Re-baseline GH-34 UI conformance after merging main (Forma 1.0.1, Folio 0.4.1, Playwright 1.63.0) and fix the site-home 768px chart-label overflow CI failure | complete |  | medium |
 | WI-0040 | quality-gate install: retry all transient download errors (HTTP 618 from release assets) | complete |  | high |
+| WI-0041 | Rewrite HANDOFF.md and context/CURRENT-STATE.md resume point to reflect Dokimos 0.12.0 and the completed distribution/profile work (closed PR #14 follow-up) | complete |  | medium |
