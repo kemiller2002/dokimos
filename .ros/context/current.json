@@ -4,7 +4,7 @@
   "repository": "dokimos",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-28T15:17:34.602Z",
-  "updatedAt": "2026-12-08T10:42:46.495Z",
+  "updatedAt": "2026-12-08T14:07:18.232Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -2334,6 +2334,60 @@
         }
       },
       "completedAt": "2026-12-08T10:42:46.495Z"
+    },
+    {
+      "id": "WI-0043",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/Installation.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Cli.Tests/InstallationCliTests.fs"
+        },
+        {
+          "type": "tests",
+          "path": "artifacts/dokimos/test-results/_vm_2026-12-08_14_05_31_net8.0.trx"
+        },
+        {
+          "type": "tests",
+          "path": "artifacts/dokimos/test-results/_vm_2026-12-08_14_05_32_net8.0.trx"
+        },
+        {
+          "type": "tests",
+          "path": "artifacts/dokimos/test-results/_vm_2026-12-08_14_05_32_net8.0[1].trx"
+        }
+      ],
+      "updatedAt": "2026-12-08T14:07:18.232Z",
+      "telemetryExecutionIds": [
+        "EXE-20261208T140140446Z-3c3dab68"
+      ],
+      "latestCheckpoint": {
+        "id": "fd1e792ef5dc4edae9a951b6",
+        "recordedAt": "2026-12-08T14:07:12.733Z",
+        "executionId": "EXE-20261208T140140446Z-3c3dab68",
+        "repository": "dokimos",
+        "branch": "claude/workflow-ci-policy",
+        "commit": "44bd069e59da8d02117e598b2af59379f67ee0e7",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos.git"
+        },
+        "remoteBranch": "claude/workflow-ci-policy",
+        "remoteCommit": "44bd069e59da8d02117e598b2af59379f67ee0e7",
+        "summary": "Managed workflow template has per-ref workflow-level concurrency and quality timeout-minutes 30; Conditor 0.10.34 ci-policy check passes for init and upgrade; tests 757/757; version 0.13.0 and CHANGELOG prepared",
+        "nextAction": "Open draft PR; after merge, release 0.13.0 by pushing tag dokimos-v0.13.0 on the merge commit or dispatching release.yml from main with version 0.13.0",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-08T14:07:18.232Z",
+      "conclusion": "Conditor ci-policy check: FAIL (CIP-002, CIP-005) before, PASS after for init and for upgrade of an existing managed workflow; full .NET suite 757 passed, 0 failed"
     }
   ]
 }

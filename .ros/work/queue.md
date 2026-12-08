@@ -74,3 +74,4 @@
 | WI-0026 | Re-baseline GH-34 UI conformance after merging main (Forma 1.0.1, Folio 0.4.1, Playwright 1.63.0) and fix the site-home 768px chart-label overflow CI failure | complete |  | medium |
 | WI-0040 | quality-gate install: retry all transient download errors (HTTP 618 from release assets) | complete |  | high |
 | WI-0042 | Completion-gate negative control: verification coverage without --candidate must judge results against the scanned tree's commit | complete |  | medium |
+| WI-0043 | Dokimos init workflow template: workflow-level per-ref concurrency and quality job timeout (Conditor CIP-002/CIP-005); release 0.13.0 | complete |  | medium |

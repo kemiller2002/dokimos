@@ -40,6 +40,11 @@ module Installation =
     [<Literal>]
     let ActionPath = "kemiller2002/dokimos/actions/quality-gate"
 
+    /// Upper bound for the managed `quality` job (build, test and gate). A hung
+    /// build or test run fails visibly instead of holding a runner for six hours.
+    [<Literal>]
+    let QualityJobTimeoutMinutes = 30
+
     let private sha = Regex("^[0-9a-f]{40}$")
     let private semver = Regex(@"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$")
 
@@ -104,9 +109,17 @@ module Installation =
               "permissions:"
               "  contents: write"
               ""
+              "# One group per workflow, event and ref (never per commit): a newer run"
+              "# supersedes an older one on pull requests and branches, while runs on the"
+              "# default branch, including baseline-acceptance dispatches, are never cancelled."
+              "concurrency:"
+              "  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}"
+              $"  cancel-in-progress: ${{{{ github.ref != 'refs/heads/{request.DefaultBranch}' }}}}"
+              ""
               "jobs:"
               "  quality:"
               "    runs-on: ubuntu-latest"
+              $"    timeout-minutes: {QualityJobTimeoutMinutes}"
               "    steps:"
               "      - uses: actions/checkout@v4"
               "        with:"

@@ -38,6 +38,17 @@ existing file. `dokimos status`, `dokimos verify`, and `dokimos doctor` are
 read-only health checks. `dokimos upgrade` changes only Dokimos-owned lifecycle
 files and preserves the policy, which becomes user-owned after creation.
 
+The generated workflow satisfies Conditor's portfolio CI policy: it declares a
+workflow-level concurrency group per workflow, event and ref
+(`${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}`, never per
+commit), cancels superseded runs everywhere except the default branch, and
+bounds the `quality` job with `timeout-minutes`. A baseline-acceptance
+`workflow_dispatch` on the default branch runs in its own group and is never
+cancelled. `dokimos upgrade` regenerates the workflow from its arguments, not
+from the installation record, so pass the same `--source`, `--build-target`,
+`--evidence-branch`, `--default-branch` and `--package-sha256` values the
+installation was created with.
+
 These operations implement Echelon Registry's generic repository lifecycle
 contract `echelon.repository-lifecycle` v1, declared in the release `provides`.
 A Registry-driven installer such as Conditor invokes only

@@ -89,3 +89,115 @@ module InstallationCliTests =
         let result = Support.run [ "upgrade"; "--root"; root; "--version"; "0.2.0"; "--action-ref"; String.replicate 40 "b" ]
         Assert.Equal(3, result.ExitCode)
         Assert.Contains("installation-ownership-conflict", result.Stderr.Value)
+
+/// Conditor portfolio CI policy (CIP-001, CIP-002, CIP-005) for the managed
+/// workflow that every Dokimos adopter inherits from `dokimos init`.
+module ManagedWorkflowCiPolicyTests =
+    let private workflowPath root = Path.Combine(root, ".github/workflows/dokimos.yml")
+
+    let private lines (text: string) = text.Replace("\r\n", "\n").Split('\n') |> List.ofArray
+
+    let private indentOf (line: string) = line.Length - line.TrimStart(' ').Length
+
+    let private isContent (line: string) =
+        let trimmed = line.Trim()
+        trimmed <> "" && not (trimmed.StartsWith "#")
+
+    /// The lines nested under a top-level key, e.g. "concurrency:" or "jobs:".
+    let private topLevelBlock key text =
+        lines text
+        |> List.skipWhile (fun line -> line <> key + ":")
+        |> function
+            | [] -> None
+            | _ :: body -> Some(body |> List.takeWhile (fun line -> not (isContent line) || indentOf line > 0))
+
+    /// Each job under `jobs:` with the lines of its body.
+    let private jobs text =
+        let body = topLevelBlock "jobs" text |> Option.defaultValue [] |> List.filter isContent
+        let jobIndent = body |> List.map indentOf |> List.fold min System.Int32.MaxValue
+        body
+        |> List.fold
+            (fun acc line ->
+                match acc with
+                | _ when indentOf line = jobIndent -> (line.Trim().TrimEnd(':'), []) :: acc
+                | (name, current) :: rest -> (name, line :: current) :: rest
+                | [] -> acc)
+            []
+        |> List.rev
+        |> List.map (fun (name, body) -> name, List.rev body)
+
+    let private generated (args: string list) =
+        let root = Support.tempDirectory ()
+        let result = Support.run (InstallationCliTests.pinned root @ args)
+        Assert.Equal(0, result.ExitCode)
+        File.ReadAllText(workflowPath root)
+
+    [<Fact>]
+    let ``generated workflow has a workflow-level concurrency group per ref and never per commit`` () =
+        let workflow = generated []
+        let concurrency = topLevelBlock "concurrency" workflow
+        Assert.True(concurrency.IsSome, "the workflow must declare a top-level concurrency block (CIP-002)")
+        let group =
+            concurrency.Value |> List.map _.Trim() |> List.tryFind (fun line -> line.StartsWith "group:")
+        Assert.Equal(Some "group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}", group)
+        Assert.DoesNotContain("github.sha", String.concat "\n" concurrency.Value)
+        Assert.DoesNotContain("github.run_id", String.concat "\n" concurrency.Value)
+
+    [<Fact>]
+    let ``generated workflow cancels superseded runs except on the default branch`` () =
+        let cancel workflow =
+            topLevelBlock "concurrency" workflow
+            |> Option.defaultValue []
+            |> List.map _.Trim()
+            |> List.tryFind (fun line -> line.StartsWith "cancel-in-progress:")
+        Assert.Equal(Some "cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}", cancel (generated []))
+        Assert.Equal(
+            Some "cancel-in-progress: ${{ github.ref != 'refs/heads/trunk' }}",
+            cancel (generated [ "--default-branch"; "trunk" ]))
+
+    [<Fact>]
+    let ``generated workflow sets a timeout on every job`` () =
+        let all = jobs (generated [])
+        Assert.NotEmpty all
+        Assert.Contains("quality", all |> List.map fst)
+        for name, body in all do
+            let timeout =
+                body
+                |> List.map _.Trim()
+                |> List.tryPick (fun line ->
+                    match line.Split(':', 2) with
+                    | [| "timeout-minutes"; value |] ->
+                        match System.Int32.TryParse(value.Trim()) with
+                        | true, minutes -> Some minutes
+                        | _ -> None
+                    | _ -> None)
+            Assert.True(timeout.IsSome, $"job `{name}` has no numeric timeout-minutes (CIP-005)")
+            Assert.InRange(timeout.Value, 1, 360)
+
+    [<Fact>]
+    let ``baseline acceptance by workflow_dispatch on the default branch is preserved`` () =
+        let workflow = generated []
+        Assert.Contains("  workflow_dispatch:", workflow)
+        Assert.Contains("      accept-baseline:", workflow)
+        Assert.Contains("persist: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') && 'true' || 'auto' }}", workflow)
+        Assert.Contains("accept-baseline: ${{ inputs.accept-baseline == true && 'true' || 'false' }}", workflow)
+
+    [<Fact>]
+    let ``upgrade replaces a managed workflow from an earlier template with the CI-policy template`` () =
+        let root = Support.tempDirectory ()
+        Support.run (InstallationCliTests.pinned root) |> ignore
+        let current = File.ReadAllText(workflowPath root)
+        // The pre-0.13.0 template: no workflow-level concurrency and no job timeout.
+        let earlier =
+            lines current
+            |> List.filter (fun line ->
+                not (line.StartsWith "concurrency:" || line.StartsWith "  group:" || line.StartsWith "  cancel-in-progress:"
+                     || line.Trim().StartsWith "timeout-minutes:"))
+            |> String.concat "\n"
+        File.WriteAllText(workflowPath root, earlier)
+        Assert.True((topLevelBlock "concurrency" earlier).IsNone)
+
+        let upgrade = Support.run [ "upgrade"; "--root"; root; "--version"; "0.1.0"; "--action-ref"; String.replicate 40 "a"; "--source"; "src" ]
+        Assert.Equal(0, upgrade.ExitCode)
+        Assert.Contains("\"updated\"", upgrade.Stdout.Value)
+        Assert.Equal(current, File.ReadAllText(workflowPath root))
