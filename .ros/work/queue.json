@@ -1266,10 +1266,10 @@
       "description": null,
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-08T10:42:17.639Z",
-      "updatedAt": "2026-12-08T10:42:18.023Z",
+      "updatedAt": "2026-12-08T10:42:46.495Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
