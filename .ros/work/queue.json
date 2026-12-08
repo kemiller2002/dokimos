@@ -1287,10 +1287,10 @@
       "description": null,
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-08T14:01:39.233Z",
-      "updatedAt": "2026-12-08T14:01:39.570Z",
+      "updatedAt": "2026-12-08T14:07:18.232Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
