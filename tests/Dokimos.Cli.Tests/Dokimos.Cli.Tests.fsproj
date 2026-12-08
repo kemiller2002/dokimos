@@ -27,5 +27,6 @@
     <Compile Include="CompletionVerifyCliTests.fs" />
     <Compile Include="CompletionAttestedCliTests.fs" />
     <Compile Include="EvidencePlanCliTests.fs" />
+    <Compile Include="VerificationCoverageCliTests.fs" />
   </ItemGroup>
 </Project>

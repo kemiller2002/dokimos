@@ -95,7 +95,7 @@ module VerificationCommand =
             readFile manifestPath
             |> Result.bind TestResults.parseManifest
             |> Result.bind (fun manifest ->
-                let candidate = candidate |> Option.defaultValue manifest.Candidate
+                let candidate = candidate |> Option.orElse (GitHead.ofRoot root) |> Option.defaultValue manifest.Candidate
                 let baseDir = Path.GetDirectoryName(Path.GetFullPath manifestPath) |> nonNull
                 manifest.Runs
                 |> List.map (fun run ->

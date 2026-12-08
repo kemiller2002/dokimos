@@ -40,7 +40,7 @@ Quality is reported separately:
 - `passing (fault sensitivity not demonstrated)`: no probe was run.
 - A probe that **survived** withdraws `verified` and makes the obligation `invalid`.
 
-Results are admitted only when `sourceSha` equals the candidate. No result is carried forward from another SHA.
+Results are admitted only when `sourceSha` equals the candidate. No result is carried forward from another SHA. Without `--candidate`, the candidate is the commit `--root` is checked out at when it is inside a Git work tree (the tree that was scanned), so a manifest cannot name its own candidate for a tree at another commit; outside Git the manifest's `candidate` is used.
 
 ## Scheduling
 
