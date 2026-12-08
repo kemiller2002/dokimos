@@ -1280,6 +1280,27 @@
       },
       "source": "manual",
       "sourceReference": null
+    },
+    {
+      "id": "WI-0043",
+      "title": "Dokimos init workflow template: workflow-level per-ref concurrency and quality job timeout (Conditor CIP-002/CIP-005); release 0.13.0",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "ready",
+      "attachments": [],
+      "createdAt": "2026-12-08T14:01:39.233Z",
+      "updatedAt": "2026-12-08T14:01:39.570Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
     }
   ]
 }
