@@ -46,8 +46,8 @@ jobs:
     # release-asset feed does); SDK 10.0.4xx refuses --add-source there.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: |
             8.0.x
@@ -63,10 +63,10 @@ jobs:
     needs: debounce
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: '8.0.x'
       - name: Restore
@@ -132,14 +132,14 @@ jobs:
           fi
       - name: Upload the ratchet report
         if: always() && steps.build.outcome == 'success'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: dokimos-ratchet-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/dokimos/ratchet.json
           if-no-files-found: warn
       - name: Set up Node for the results UI
         if: always() && steps.gate.outputs.snapshot-id != ''
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -156,7 +156,7 @@ jobs:
           node results-ui/report.mjs artifacts/dokimos/results.json artifacts/results-ui
       - name: Upload the results UI
         if: always() && steps.gate.outputs.snapshot-id != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: dokimos-results-ui-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/results-ui

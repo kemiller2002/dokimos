@@ -116,7 +116,7 @@ runs:
       run: bash "${{ github.action_path }}/gate.sh"
     - name: Upload Dokimos evidence
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       with:
         name: dokimos-evidence-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
         path: ${{ inputs.output-directory }}
