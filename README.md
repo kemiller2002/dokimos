@@ -10,7 +10,7 @@ It measures code quality, preserves observations over time, detects regressions 
 
 ## Responsibilities
 
-Dokimos owns code-quality measurement and longitudinal quality evidence. Security remains owned by Aegis/Tutors; engineering execution/process telemetry remains owned by Praxis/ROS; application state legality remains owned by Ordo.
+Dokimos owns code-quality measurement and longitudinal quality evidence. Security remains owned by Tutela; engineering execution/process telemetry remains owned by Praxis/ROS; application state legality remains owned by Ordo.
 
 ## Initial architecture
 

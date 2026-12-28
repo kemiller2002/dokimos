@@ -336,7 +336,7 @@ Read, in order:
 - Ordo/SDE governs engineering/state methodology.
 - ROS governs repository work and execution evidence.
 - Praxis/ROS owns engineering-process telemetry.
-- Aegis/Tutors owns security-specific authority.
+- Tutela owns security-specific authority.
 - Forma owns reusable application presentation.
 - Folio owns reusable print/report presentation.
 - Dokimos owns code-quality evidence, history, comparison, and quality policy evaluation.
