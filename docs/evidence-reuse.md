@@ -131,7 +131,7 @@ changed, so a missing or stale change list can never cause a wrong reuse.
 A request test may declare `Category` (optional, added after 0.8.0; absent
 means `functional`). Only functional evidence is ever carried forward:
 
-- `security`: security-specific authority belongs to Aegis/Tutors
+- `security`: security-specific authority belongs to Tutela
   (AGENTS.md, "Echelon boundaries": Dokimos must not duplicate another
   system's authority). Dokimos cannot certify that a security result is still
   valid, so the test runs every time (`REUSE.SECURITY_NEVER_REUSED`).

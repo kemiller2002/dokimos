@@ -28,7 +28,7 @@
       "installation": "deferred-until-report-slice"
     },
     {
-      "name": "aegis-tutors",
+      "name": "tutela",
       "status": "integration-boundary-required",
       "installation": "not-copied; security authority remains external"
     },

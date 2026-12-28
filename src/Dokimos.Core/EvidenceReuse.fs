@@ -45,7 +45,7 @@ module EvidenceReuse =
 
     /// What kind of evidence a test produces. Only `Functional` evidence can
     /// be carried forward:
-    /// - Security: security-specific authority belongs to Aegis/Tutors
+    /// - Security: security-specific authority belongs to Tutela
     ///   (AGENTS.md, "Echelon boundaries"); Dokimos cannot certify that a
     ///   security result is still valid, so it is produced by every run.
     /// - IndependentAcceptance: reuse is not acceptance (docs/evidence-reuse.md);
