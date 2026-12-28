@@ -4,7 +4,7 @@
   "repository": "dokimos",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-09-28T15:17:34.602Z",
-  "updatedAt": "2026-12-28T01:47:03Z",
+  "updatedAt": "2026-12-28T01:47:08Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -2475,13 +2475,44 @@
     {
       "id": "WI-0046",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-28T01:47:03Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/Dokimos.Core/Collection.fs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/Dokimos.Core.Tests/CollectorsTests.fs"
+        }
+      ],
+      "updatedAt": "2026-12-28T01:47:08Z",
       "telemetryExecutionIds": [
         "EXE-20261228T014703978Z-6756b33f"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "4a65570dde6c20f57b3508d1",
+        "recordedAt": "2026-12-28T01:47:06Z",
+        "executionId": "EXE-20261228T014703978Z-6756b33f",
+        "repository": "dokimos",
+        "branch": "claude/wave8-fixes",
+        "commit": "1e25ab53df5fa6bafc0dc6348d87fc8122384095",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/dokimos"
+        },
+        "remoteBranch": "claude/wave8-fixes",
+        "remoteCommit": "1e25ab53df5fa6bafc0dc6348d87fc8122384095",
+        "summary": "Seven reviewed defects fixed with tests that failed first; all suites pass",
+        "nextAction": "Complete",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-28T01:47:08Z",
+      "conclusion": "Seven reviewed defects fixed with tests that failed first; all suites pass"
     }
   ]
 }
