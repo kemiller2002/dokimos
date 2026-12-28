@@ -201,3 +201,23 @@ module ManagedWorkflowCiPolicyTests =
         Assert.Equal(0, upgrade.ExitCode)
         Assert.Contains("\"updated\"", upgrade.Stdout.Value)
         Assert.Equal(current, File.ReadAllText(workflowPath root))
+
+    [<Fact>]
+    let ``generated workflow tells the gate how the test step ended`` () =
+        let body = lines (generated []) |> List.map _.Trim()
+        Assert.Contains("id: test", body)
+        Assert.Contains("test-outcome: ${{ steps.test.outcome }}", body)
+
+    [<Fact>]
+    let ``the default policy does not pass a crashed test run`` () =
+        let root = Support.tempDirectory ()
+        Support.run (InstallationCliTests.pinned root) |> ignore
+        let source = Support.write root "src/A.fs" "module A\n"
+        let crashed = Support.write root "crashed.trx" ((Support.trx 0 0 0).Replace("Completed", "Failed"))
+        let log = Support.write root "build.log" (Support.buildLog 0 0)
+        let snapshot =
+            Support.run [ "snapshot"; Path.Combine(root, "src"); "--repository"; "o/r"; "--revision"; "r"; "--build-log"; log; "--test-results"; crashed ]
+        let current = Support.write root "current.json" snapshot.Stdout.Value
+        let result = Support.run [ "evaluate"; "--baseline"; current; "--current"; current; "--policy"; Path.Combine(root, ".dokimos/policy.json") ]
+        Assert.True(File.Exists source)
+        Assert.Equal(3, result.ExitCode)

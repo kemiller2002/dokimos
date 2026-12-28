@@ -87,6 +87,10 @@ module VerificationCommand =
 
     // ---------------------------------------------------------------- results
 
+    /// Every value in order, or the first error.
+    let private sequence (results: Result<'a, string> list) =
+        List.foldBack (fun next rest -> next |> Result.bind (fun x -> rest |> Result.map (fun xs -> x :: xs))) results (Ok [])
+
     let private loadResults (set: ObligationSet) (parsed: Arguments) (root: string) : Result<ResultsInput, string> =
         let candidate = Arguments.tryOne "candidate" parsed
         match Arguments.tryOne "results" parsed with
@@ -108,25 +112,19 @@ module VerificationCommand =
                         | PlaywrightJson -> TestResults.parsePlaywrightJson text
                         | PlaywrightList -> Ok(TestResults.parsePlaywrightList testRoot text))
                     |> Result.map (fun outcomes -> run, outcomes))
-                |> List.fold
-                    (fun acc item ->
-                        match acc, item with
-                        | Ok items, Ok x -> Ok(x :: items)
-                        | Error e, _ | _, Error e -> Error e)
-                    (Ok [])
-                |> Result.map (List.rev >> Coverage.admit candidate))
+                |> sequence
+                |> Result.bind (fun runs -> GitHead.trackedChanges root |> Result.map (fun changed -> Coverage.admitTree candidate changed runs)))
 
     let private loadProbes (parsed: Arguments) =
         Arguments.many "probes" parsed
         |> List.map (fun p -> readFile p |> Result.bind FaultProbe.parseResults)
-        |> List.fold (fun acc r -> match acc, r with | Ok a, Ok b -> Ok(a @ b) | Error e, _ | _, Error e -> Error e) (Ok [])
+        |> sequence
+        |> Result.map List.concat
 
     let private write (path: string option) (json: string) =
-        match path with
-        | Some p ->
+        path |> Option.iter (fun p ->
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath p) |> nonNull) |> ignore
-            File.WriteAllText(p, json)
-        | None -> ()
+            File.WriteAllText(p, json))
 
     // ---------------------------------------------------------------- commands
 
@@ -165,10 +163,13 @@ module VerificationCommand =
             match loadObligations parsed with
             | Error e -> Output.unavailable "obligations-unreadable" e
             | Ok set ->
+              match Coverage.scopeOf set (Arguments.many "scope" parsed), Arguments.flag "require-verified" parsed with
+              | Error e, _ | _, Error e -> Output.invalid "invalid-arguments" e
+              | Ok _, Ok true when set.Obligations.IsEmpty -> Output.unavailable "obligations-empty" "the plan has no obligations, so --require-verified has nothing to verify"
+              | Ok scope, Ok gate ->
                 match loadResults set parsed root, loadProbes parsed with
                 | Error e, _ | _, Error e -> Output.unavailable "results-unreadable" e
                 | Ok results, Ok probes ->
-                    let scope = Arguments.many "scope" parsed |> List.collect (fun s -> s.Split(',') |> List.ofArray)
                     let report = Coverage.reconcile set (scan root set) results probes scope
                     let json = Coverage.toJson set report
                     write (Arguments.tryOne "out" parsed) json
@@ -177,7 +178,6 @@ module VerificationCommand =
                         let dimensions = Arguments.tryOne "dimensions" parsed |> Option.map (fun d -> d.Split(',') |> List.ofArray) |> Option.defaultValue [ "happy-path" ]
                         write (Some path) (Coverage.toPraxisMatrix set report workItem dimensions)
                     | _ -> ()
-                    let gate = Arguments.tryOne "require-verified" parsed = Some "true"
                     Output.dataWithCode (if gate && not (Coverage.allVerified report) then ExitCodes.PolicyFailure else ExitCodes.Continue) json)
 
     /// `scaffold`: ranked work packages for every missing or invalid identity; with `--write true`
@@ -322,7 +322,7 @@ module VerificationCommand =
                         |> Array.sort
                         |> Array.toList
                         |> List.map (fun file -> readFile file |> Result.bind RequirementVerification.parseObservations |> Result.mapError (fun e -> $"{file}: {e}"))
-                        |> List.fold (fun acc next -> acc |> Result.bind (fun xs -> next |> Result.map (fun x -> xs @ [ x ]))) (Ok [])
+                        |> sequence
                         |> Result.bind RequirementVerification.mergeObservations
                     | Some path -> readFile path |> Result.bind RequirementVerification.parseObservations
 

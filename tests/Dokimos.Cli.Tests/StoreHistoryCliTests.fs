@@ -87,3 +87,37 @@ module StoreHistoryCliTests =
         let output = Support.run [ "history"; "--store"; Path.Combine(Support.tempDirectory (), "none") ]
         Assert.Equal(3, output.ExitCode)
         Assert.Contains("store-not-initialized", output.Stderr.Value)
+
+    /// `store put` with every file it writes cut off at 4 KiB, standing in for a full disk.
+    let private putWithFullDisk store snapshot =
+        let dll = Path.Combine(System.AppContext.BaseDirectory, "Dokimos.Cli.dll")
+        let script = "trap '' XFSZ; ulimit -f 4; exec dotnet \"$0\" store put --store \"$1\" --snapshot \"$2\""
+        let info = System.Diagnostics.ProcessStartInfo("bash", RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false)
+        [ "-c"; script; dll; store; snapshot ] |> List.iter info.ArgumentList.Add
+        info.Environment["DOTNET_EnableWriteXorExecute"] <- "0"
+        info.Environment["DOTNET_EnableDiagnostics"] <- "0"
+        use proc =
+            match System.Diagnostics.Process.Start info with
+            | null -> failwith "bash did not start"
+            | started -> started
+        let stdout = proc.StandardOutput.ReadToEndAsync()
+        let stderr = proc.StandardError.ReadToEnd()
+        proc.WaitForExit()
+        stdout.Wait()
+        proc.ExitCode, stderr
+
+    [<Fact>]
+    let ``an interrupted write reports the write error and leaves the store usable`` () =
+        let store, a, _, _ = setup ()
+        let snapshots () = Directory.GetFiles(Path.Combine(store, "snapshots")) |> Array.sort
+        let before = snapshots ()
+        let root = Path.GetDirectoryName a |> Option.ofObj |> Option.defaultValue "."
+        let next = snapshotOf root (Path.Combine(root, "src")) "rev4" "let mutable d = 4\n"
+        let exitCode, stderr = putWithFullDisk store next
+        Assert.NotEqual(0, exitCode)
+        Assert.Contains("too large for the file system", stderr)
+        Assert.DoesNotContain("store-invalid-evidence", stderr)
+        Assert.Equal<string array>(before, snapshots ())
+        Assert.Equal(0, (Support.run [ "history"; "--store"; store ]).ExitCode)
+        let retry = Support.run [ "store"; "put"; "--store"; store; "--snapshot"; next ]
+        Assert.Contains("\"stored\"", retry.Stdout.Value)

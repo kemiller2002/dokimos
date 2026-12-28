@@ -65,3 +65,9 @@ module EvaluateCliTests =
         let refused = Support.run [ "evaluate"; "--baseline"; s; "--current"; s; "--policy"; policy; "--exceptions"; expired; "--at"; "2026-10-05T00:00:00Z" ]
         Assert.Equal(6, refused.ExitCode)
         Support.assertSchemaValid "dokimos-diagnostic.schema.json" refused.Stderr.Value
+
+    [<Fact>]
+    let ``the published policy schema refuses what a 1.0.0 policy cannot express`` () =
+        let policy rule = $"""{{"schemaVersion":"1.0.0","baseline":"B"{rule}}}"""
+        Support.assertSchemaValid "dokimos-policy.schema.json" (policy "")
+        Assert.NotEmpty(Support.schemaErrors "dokimos-policy.schema.json" (policy ""","thresholds":[]"""))

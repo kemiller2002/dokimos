@@ -17,7 +17,7 @@ type IdentityStatus =
     | NotExecuted
     | IdentityPassed
     | IdentityFailed of detail: string
-    /// Not judgeable here: record evidence, or results exist only for another SHA.
+    /// Not judgeable here: record evidence, or every result for its suite was rejected.
     | Blocked of reason: string
 
 type ObligationStatus =
@@ -93,6 +93,28 @@ module Coverage =
             |> List.map (fun (suite, group) -> suite, group |> List.collect snd |> TestResults.mergeWorst |> Map.ofList)
             |> Map.ofList
           Rejected = rejected |> List.map (fun (run, _) -> run, $"results are for {run.SourceSha}, candidate is {candidate}") }
+
+    /// As `admit`, for a scanned tree whose tracked files `changed` since the candidate commit. Such
+    /// a tree is not the one the results ran on, so every run is rejected.
+    let admitTree (candidate: string) (changed: string list) (runs: (ResultRun * (string * Outcome) list) list) : ResultsInput =
+        match changed with
+        | [] -> admit candidate runs
+        | _ ->
+            let named = String.Join(", ", List.truncate 5 changed)
+            let more = if changed.Length > 5 then $" and {changed.Length - 5} more" else ""
+            let reason = $"the tree has tracked changes, so it is not {candidate}: {named}{more}"
+            { Candidate = candidate; Accepted = Map.empty; Rejected = runs |> List.map (fun (run, _) -> run, reason) }
+
+    /// The requirements the `--scope` values name, comma-separated and trimmed. A name the plan does
+    /// not have, or a scope that names nothing, is refused: either would silently shrink the gate.
+    let scopeOf (set: ObligationSet) (values: string list) : Result<string list, string> =
+        let names =
+            values |> List.collect (fun v -> v.Split(',', StringSplitOptions.TrimEntries ||| StringSplitOptions.RemoveEmptyEntries) |> List.ofArray)
+        let known = set.Obligations |> List.map _.Requirement |> Set.ofList
+        match names |> List.filter (known.Contains >> not) with
+        | _ when names.IsEmpty && not values.IsEmpty -> Error "--scope names no requirement"
+        | [] -> Ok names
+        | unknown -> Error $"""--scope names requirements the plan does not have: {String.Join(", ", unknown)}"""
 
     let private levenshtein (a: string) (b: string) =
         let d = Array2D.init (a.Length + 1) (b.Length + 1) (fun i j -> if i = 0 then j elif j = 0 then i else 0)
@@ -170,9 +192,10 @@ module Coverage =
                         | Some Outcome.Skipped -> Invalid [ "skipped at run time" ]
                         | Some Outcome.NotExecuted
                         | None -> IdentityStatus.NotExecuted
-                    | None when results.Rejected |> List.exists (fun (run, _) -> run.Suite = test.Suite) ->
-                        Blocked "results exist only for another SHA"
-                    | None -> Generated
+                    | None ->
+                        match results.Rejected |> List.tryFind (fun (run, _) -> run.Suite = test.Suite) with
+                        | Some(_, why) -> Blocked why
+                        | None -> Generated
             | _, many -> Invalid [ $"declared {many.Length} times" ]
 
         { Identity = test.Id

@@ -2,6 +2,7 @@ namespace Dokimos.Core
 
 open System
 open System.IO
+open System.Runtime.InteropServices
 
 /// A named, immutable baseline acceptance. A newer acceptance supersedes an
 /// older one for the same name; neither is ever rewritten.
@@ -120,18 +121,49 @@ module FileSystemStore =
             Error(InvalidStoredEvidence(name, "baseline names may contain only letters, digits, '-' and '_'"))
         else Ok name
 
+    let private writeDurably (path: string) (content: string) =
+        use stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write)
+        stream.Write(ReadOnlySpan(Text.Encoding.UTF8.GetBytes content))
+        stream.Flush true
+
+    let private discard (path: string) =
+        try File.Delete path
+        with
+        | :? IOException
+        | :? UnauthorizedAccessException -> () // a leftover *.tmp file is never read as evidence
+
+    [<DllImport("libc")>]
+    extern int private link(string existing, string created)
+
+    /// Gives a file its final name unless that name is taken. Outside Windows
+    /// File.Move checks and then renames, which could replace a concurrent
+    /// writer's file; a hard link cannot. File systems without hard links use
+    /// File.Move.
+    let private moveNew (temporary: string) (path: string) =
+        if not (OperatingSystem.IsWindows()) && link (temporary, path) = 0 then true
+        else
+            try
+                File.Move(temporary, path)
+                true
+            with :? IOException when File.Exists path ->
+                false
+
     /// Creates a file only if it does not exist. Returns false when it does.
+    /// The content is written to a temporary file and moved into place without
+    /// replacing, so an interrupted write never holds the final name, and a
+    /// failed write escapes as the I/O error it is.
     let private createNew (path: string) (content: string) =
         match Path.GetDirectoryName path with
         | null -> ()
         | directory -> Directory.CreateDirectory directory |> ignore
-        try
-            use stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write)
-            use writer = new StreamWriter(stream)
-            writer.Write content
-            true
-        with :? IOException when File.Exists path ->
-            false
+        if File.Exists path then false
+        else
+            let temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp"
+            try
+                writeDurably temporary content
+                moveNew temporary path
+            finally
+                discard temporary
 
     let init root =
         Directory.CreateDirectory(Path.Combine(root, "snapshots")) |> ignore

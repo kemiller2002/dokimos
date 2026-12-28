@@ -619,8 +619,6 @@ module Contracts =
 
     // --- policy decode ------------------------------------------------------
 
-    let private dispositionRule = field "disposition" PolicyDecoders.disposition
-
     let policyDecoder identity : Decoder<QualityPolicy> =
         fun e ->
             result {
@@ -635,10 +633,10 @@ module Contracts =
                 do! if unavailable = "not-evaluated" then Ok() else Error $"unsupported unavailableBehavior '{unavailable}'"
                 let v11 = schema = "1.1.0" || schema = "1.2.0"
                 let! thresholds = if v11 then fieldOr "thresholds" [] (list PolicyDecoders.threshold) e else Ok []
-                let! regressions = if v11 then optionalField "regressions" dispositionRule e else Ok None
-                let! findings = if v11 then optionalField "introducedFindings" dispositionRule e else Ok None
+                let! regressions = if v11 then optionalField "regressions" PolicyDecoders.dispositionRule e else Ok None
+                let! findings = if v11 then optionalField "introducedFindings" PolicyDecoders.dispositionRule e else Ok None
                 let! required = if v11 then fieldOr "requiredEvidence" [] (list nonEmptyString) e else Ok []
-                do! PolicyDecoders.noSuppressionsFrom120 schema e
+                do! PolicyDecoders.knownMembers schema e
                 let! suppressions = if schema = "1.1.0" then fieldOr "suppressions" [] (list PolicyDecoders.suppression) e else Ok []
                 return
                     { SchemaVersion = schema

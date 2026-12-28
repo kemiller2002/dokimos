@@ -303,7 +303,7 @@ const start = ({ site }) => html`
   <pre class="code-block" tabindex="0"><code>git clone ${site.repository}.git
 cd dokimos
 dotnet build Dokimos.sln
-git log --numstat --find-renames --format='commit %H %aI' -- src &gt; history.txt
+git log -z --numstat --find-renames --format='commit %H %aI' -- src &gt; history.txt
 dotnet run --project src/Dokimos.Cli -- snapshot src --git-history history.txt \\
   --repository owner/repo --revision "$(git rev-parse HEAD)" --ref main</code></pre>
   <div class="actions">

@@ -10,6 +10,10 @@ module PolicyDecoders =
     let disposition =
         oneOf [ "observe-only", ObserveOnly; "warn", Warn; "fail", Fail ]
 
+    /// The `regressions` and `introducedFindings` rules.
+    let dispositionRule: Decoder<ThresholdDisposition> =
+        fun e -> onlyFields [ "disposition" ] e |> Result.bind (fun () -> field "disposition" disposition e)
+
     let preference =
         oneOf [ "lower-is-better", LowerIsBetter; "higher-is-better", HigherIsBetter ]
 
@@ -24,6 +28,7 @@ module PolicyDecoders =
     let ratchet baselineBound : Decoder<RatchetRule> =
         fun e ->
             result {
+                do! onlyFields [ "metricId"; "metricVersion"; "bestAccepted"; "preference"; "disposition" ] e
                 let! id = field "metricId" nonEmptyString e
                 let! version = field "metricVersion" int e
                 let! best = field "bestAccepted" (bound baselineBound) e
@@ -35,6 +40,7 @@ module PolicyDecoders =
     let threshold: Decoder<ThresholdRule> =
         fun e ->
             result {
+                do! onlyFields [ "metricId"; "metricVersion"; "maximum"; "disposition" ] e
                 let! id = field "metricId" nonEmptyString e
                 let! version = field "metricVersion" int e
                 let! maximum = field "maximum" decimal e
@@ -45,6 +51,7 @@ module PolicyDecoders =
     let suppression: Decoder<Suppression> =
         fun e ->
             result {
+                do! onlyFields [ "findingId"; "reason"; "scope"; "actor"; "created"; "expires"; "status" ] e
                 let! id = field "findingId" nonEmptyString e
                 let! reason = field "reason" nonEmptyString e
                 let! scope = field "scope" nonEmptyString e
@@ -55,9 +62,13 @@ module PolicyDecoders =
                 return { FindingId = id; Reason = reason; Scope = scope; Actor = actor; Created = created; Expires = expires; Status = status }
             }
 
-    /// Policy 1.2.0 moves waivers to the exceptions file (DOK-G001); a 1.2.0
-    /// policy carrying `suppressions` is rejected rather than silently ignored.
-    let noSuppressionsFrom120 schema (e: JsonElement) =
+    /// The members each policy schema has. Policy 1.2.0 moves waivers to the
+    /// exceptions file (DOK-G001).
+    let knownMembers schema (e: JsonElement) =
+        let common = [ "$schema"; "schemaVersion"; "baseline"; "ratchets"; "observedNotRatcheted"; "unavailableBehavior" ]
+        let from110 = common @ [ "thresholds"; "regressions"; "introducedFindings"; "requiredEvidence" ]
         match schema, e.TryGetProperty "suppressions" with
         | "1.2.0", (true, _) -> Error "suppressions moved to quality/exceptions.json (DOK-G001) in policy 1.2.0"
-        | _ -> Ok()
+        | "1.2.0", _ -> onlyFields from110 e
+        | "1.1.0", _ -> onlyFields (from110 @ [ "suppressions" ]) e
+        | _ -> onlyFields common e

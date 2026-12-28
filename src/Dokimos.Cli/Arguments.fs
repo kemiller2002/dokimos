@@ -50,6 +50,14 @@ module Arguments =
         | Some value -> Ok value
         | None -> Error $"missing required option --{name}"
 
+    /// An option that is `true` or `false`; absent is false. Any other value is refused.
+    let flag name args =
+        match tryOne name args with
+        | None
+        | Some "false" -> Ok false
+        | Some "true" -> Ok true
+        | Some other -> Error $"--{name} must be true or false, not '{other}'"
+
     let allowOnly (known: string list) args =
         match args.Options |> Map.keys |> Seq.filter (fun k -> not (List.contains k known)) |> Seq.tryHead with
         | Some unknown -> Error $"unknown option --{unknown}"

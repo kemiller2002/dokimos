@@ -90,3 +90,31 @@ module ContractsTests =
         match Contracts.readPolicy """{"schemaVersion":"1.1.0","baseline":"B","regressions":{"disposition":"maybe"}}""" with
         | Error e -> Assert.Contains("unknown value 'maybe'", e)
         | Ok _ -> failwith "expected rejection"
+
+    [<Theory>]
+    [<InlineData("""{"schemaVersion":"1.1.0","baseline":"B","ratchet":[]}""", "ratchet")>]
+    [<InlineData("""{"schemaVersion":"1.1.0","baseline":"B","Ratchets":[]}""", "Ratchets")>]
+    [<InlineData("""{"schemaVersion":"1.2.0","baseline":"B","comment":"c"}""", "comment")>]
+    [<InlineData("""{"schemaVersion":"1.1.0","baseline":"B","ratchets":[{"metricId":"m","metricVersion":1,"bestAccepted":0,"preference":"lower-is-better","disposition":"fail","note":"n"}]}""", "note")>]
+    [<InlineData("""{"schemaVersion":"1.1.0","baseline":"B","thresholds":[{"metricId":"m","metricVersion":1,"maximum":0,"disposition":"fail","scope":"s"}]}""", "scope")>]
+    [<InlineData("""{"schemaVersion":"1.1.0","baseline":"B","regressions":{"disposition":"warn","metric":"m"}}""", "metric")>]
+    [<InlineData("""{"schemaVersion":"1.1.0","baseline":"B","introducedFindings":{"disposition":"warn","kind":"k"}}""", "kind")>]
+    [<InlineData("""{"schemaVersion":"1.1.0","baseline":"B","suppressions":[{"findingId":"f","reason":"r","scope":"s","created":"2026-09-01T00:00:00Z","status":"active","expiry":"2026-09-02T00:00:00Z"}]}""", "expiry")>]
+    let ``a policy member the schema does not name is refused, never dropped`` (policy: string, name: string) =
+        match Contracts.readPolicy policy with
+        | Error e -> Assert.Contains($"unknown member '{name}'", e)
+        | Ok _ -> failwith $"expected '{name}' to be refused"
+
+    [<Theory>]
+    [<InlineData("thresholds")>]
+    [<InlineData("requiredEvidence")>]
+    [<InlineData("suppressions")>]
+    let ``a 1.0.0 policy with a later schema's rules is refused, never ignored`` (name: string) =
+        match Contracts.readPolicy $"""{{"schemaVersion":"1.0.0","baseline":"B","{name}":[]}}""" with
+        | Error e -> Assert.Contains($"unknown member '{name}'", e)
+        | Ok _ -> failwith $"expected '{name}' to be refused"
+
+    [<Fact>]
+    let ``a policy may name its schema`` () =
+        for version in [ "1.0.0"; "1.1.0"; "1.2.0" ] do
+            Assert.True(Result.isOk (Contracts.readPolicy $"""{{"$schema":"s","schemaVersion":"{version}","baseline":"B"}}"""))

@@ -29,6 +29,7 @@ The smallest pinned declaration:
     policy: .dokimos/policy.json
     build-log: artifacts/dokimos/build.log
     test-results: artifacts/dokimos/test-results
+    test-outcome: ${{ steps.test.outcome }}   # when the test step continues on error
 ```
 
 `dokimos init` writes a complete pinned workflow (`.github/workflows/dokimos.yml`),
@@ -63,14 +64,29 @@ The action:
 2. unshallows the checkout when needed and captures Git history;
 3. snapshots the configured sources with the supplied build/test/coverage evidence
    (absent evidence is recorded as unavailable, never zero);
-4. checks out the evidence branch into a separate worktree;
+4. checks out the evidence branch into a separate worktree, or starts a new
+   store when the remote confirms the branch does not exist;
 5. resolves the baseline: store acceptance → `initial-baseline` file → the run
-   itself (first run, reported explicitly);
+   itself (first run, reported explicitly). The last two apply only when no
+   baseline was ever accepted;
 6. compares, evaluates, writes a job summary with every non-passing outcome;
 7. on pushes to the default branch (or `persist: true`) stores the snapshot,
    optionally accepts it as baseline, commits and pushes the evidence branch;
 8. uploads all evidence files as a run artifact, even when later stages fail;
 9. exits with the Dokimos exit code (`enforce: true`).
+
+### When evidence cannot be used
+
+These end with exit 3, never with a comparison against the run itself:
+
+- The evidence branch cannot be reached or fetched.
+- The store or its accepted baseline is damaged or missing a snapshot. Restore
+  the evidence branch to its last good commit.
+- A TRX file has no total, executed, passed and failed counts, or its run failed
+  without a failed test (a crashed test host), and the policy requires test
+  evidence. The default policy does.
+- `test-outcome` is `failure` and no failed test was reported, for example
+  because a test project crashed before it wrote a TRX file.
 
 The consumer job needs `permissions: contents: write` to persist evidence.
 Pull requests never persist.
@@ -95,6 +111,14 @@ store; the newest acceptance is the current baseline.
 | 6 | Invalid, incomplete or expired quality exception (`ratchet check`, `evaluate/results --exceptions`) |
 
 Canonical JSON is written to stdout; `dokimos.diagnostic` JSON to stderr.
+
+## Policy file
+
+A policy member that `schemas/dokimos-policy.schema.json` does not name, at any
+level, is refused with exit 2, so a misspelled rule is never dropped. `$schema`
+is allowed; comments are not. Schema 1.0.0 supports ratchets only: a policy with
+`thresholds`, `regressions`, `introducedFindings` or `requiredEvidence` must
+declare 1.1.0 or later.
 
 ## Change-quality ratchet
 
@@ -126,7 +150,9 @@ snapshots/<sha256(snapshot-id)[0..24]>.json   one immutable file per snapshot
 baselines/<name>/<accepted-at>.json            immutable baseline acceptances
 ```
 
-Files are created with create-new semantics. Re-storing identical evidence is a
+Each file is written under a temporary `*.tmp` name and then given its final
+name, never replacing an existing file. An interrupted write can leave a `*.tmp`
+file; it is never read or committed by the action, and can be deleted. Re-storing identical evidence is a
 no-op; a different snapshot under an existing identity, or a snapshot whose
 claimed identity does not match its content, is rejected (exit 5). Comparison,
 evaluation and history depend only on the `EvidenceStore` record, so a
