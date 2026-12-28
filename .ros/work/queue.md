@@ -76,4 +76,4 @@
 | WI-0042 | Completion-gate negative control: verification coverage without --candidate must judge results against the scanned tree's commit | complete |  | medium |
 | WI-0043 | Dokimos init workflow template: workflow-level per-ref concurrency and quality job timeout (Conditor CIP-002/CIP-005); release 0.13.0 | complete |  | medium |
 | WI-0044 | Pin workflow actions to commits | complete |  | medium |
-| WI-0045 | Name Tutela as the owner of security authority | ready |  | low |
+| WI-0045 | Name Tutela as the owner of security authority | complete |  | low |

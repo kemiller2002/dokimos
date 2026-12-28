@@ -1329,10 +1329,10 @@
       "description": "Five current files still say Aegis/Tutors, an old name; requirements/REQUIREMENTS.md already says Tutela.",
       "tags": [],
       "priority": "low",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-28T00:16:41.000Z",
-      "updatedAt": "2026-12-28T00:16:41.000Z",
+      "updatedAt": "2026-12-28T00:16:59.000Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
