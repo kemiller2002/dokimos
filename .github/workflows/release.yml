@@ -86,6 +86,7 @@ jobs:
           mkdir -p artifacts/dokimos
           dotnet build Dokimos.sln --configuration Release --no-restore -p:SourceRevisionId=$GITHUB_SHA 2>&1 | tee artifacts/dokimos/build.log
       - name: Test
+        id: test
         continue-on-error: true
         run: dotnet test Dokimos.sln --configuration Release --no-build --logger trx --results-directory artifacts/dokimos/test-results
       - name: Evaluate Dokimos's own quality gate
@@ -96,6 +97,7 @@ jobs:
           policy: config/dokimos-policy.json
           build-log: artifacts/dokimos/build.log
           test-results: artifacts/dokimos/test-results
+          test-outcome: ${{ steps.test.outcome }}
           initial-baseline: baselines/accepted-snapshot.json
           persist: 'false'
       - name: Pack and validate installation from the package

@@ -32,6 +32,12 @@ inputs:
     description: TRX file or directory. Empty means test evidence is unavailable.
     required: false
     default: ''
+  test-outcome:
+    description: >-
+      Outcome of the step that ran the tests (steps.<id>.outcome). When it is failure but no failed test was
+      reported, test collection failed and the gate exits 3. Empty skips this check.
+    required: false
+    default: ''
   coverage:
     description: Cobertura report. Empty means coverage is unavailable.
     required: false
@@ -104,6 +110,7 @@ runs:
         DOKIMOS_POLICY: ${{ inputs.policy }}
         DOKIMOS_BUILD_LOG: ${{ inputs.build-log }}
         DOKIMOS_TEST_RESULTS: ${{ inputs.test-results }}
+        DOKIMOS_TEST_OUTCOME: ${{ inputs.test-outcome }}
         DOKIMOS_COVERAGE: ${{ inputs.coverage }}
         DOKIMOS_INITIAL_BASELINE: ${{ inputs.initial-baseline }}
         DOKIMOS_EVIDENCE_BRANCH: ${{ inputs.evidence-branch }}

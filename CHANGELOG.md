@@ -4,6 +4,37 @@ Dokimos release versions are declared by `<Version>` in `Directory.Build.props`
 and published as the GitHub release `dokimos-v<Version>` by
 `.github/workflows/release.yml`.
 
+## Unreleased
+
+### Changed
+
+- A policy member the published schema does not name, at any level, is refused
+  (exit 2) instead of dropped; `$schema` is allowed. A 1.0.0 policy with rules
+  that need 1.1.0 is refused too, and the schema now says so.
+- `dokimos verification coverage` refuses unknown `--scope` names, an empty
+  scope and `--require-verified` values other than `true` or `false` (exit 2),
+  and a plan without obligations under `--require-verified true` (exit 3).
+  Scope names are trimmed.
+- `dokimos verification coverage` rejects every result when the tree has tracked
+  changes, and names the changed files in `rejectedRuns`.
+- Git history is exported with `-z`, and a rename counts under the new name, so
+  change counts of renamed files and of files with non-ASCII names rise from 0.
+  History exported without `-z` is still read. `dokimos.git-temporal` is now
+  version 2.
+- The quality-gate action has a `test-outcome` input, set by the workflow that
+  `dokimos init` writes. Existing adopters receive it with `dokimos upgrade`.
+
+### Fixed
+
+- A TRX file whose run failed without a failed test, or that lacks its main
+  counts, is a failed collection instead of zero failed tests.
+  `dokimos.dotnet-test-results` is now version 2.
+- The quality gate compares a run with itself only when no baseline was ever
+  accepted or the evidence branch does not exist. A damaged or unreachable
+  evidence store exits 3.
+- An interrupted evidence-store write no longer blocks the store, and a failed
+  write reports the write error.
+
 ## 0.13.0
 
 ### Changed

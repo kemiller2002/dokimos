@@ -13,7 +13,7 @@ const source = (site, file) => html`<a href="${site.repository}/blob/main/${file
 const steps = (site) => [
   {
     title: "Collect source and history",
-    body: html`<p>Dokimos reads source files under a directory (F# today; analyzers are adapters, and the domain is language-neutral) and a Git history exported with <code>git log --numstat --find-renames</code>. History is an input, not an afterthought: churn, commit frequency, first and last change, and renames come from it.</p><p>Source: ${source(site, "src/Dokimos.Core/GitHistory.fs")}, ${source(site, "src/Dokimos.Core/Temporal.fs")}.</p>`,
+    body: html`<p>Dokimos reads source files under a directory (F# today; analyzers are adapters, and the domain is language-neutral) and a Git history exported with <code>git log -z --numstat --find-renames</code>. History is an input, not an afterthought: churn, commit frequency, first and last change, and renames come from it.</p><p>Source: ${source(site, "src/Dokimos.Core/GitHistory.fs")}, ${source(site, "src/Dokimos.Core/Temporal.fs")}.</p>`,
   },
   {
     title: "Measure",
@@ -84,7 +84,7 @@ ${pageIntro({
   </div>
   <pre class="code-block" tabindex="0"><code>dotnet build Dokimos.sln --configuration Release
 dotnet test Dokimos.sln --configuration Release --no-build
-git log --numstat --find-renames --format='commit %H %aI' -- src &gt; artifacts/dokimos/git-history.txt
+git log -z --numstat --find-renames --format='commit %H %aI' -- src &gt; artifacts/dokimos/git-history.txt
 dotnet run --project src/Dokimos.Cli/Dokimos.Cli.fsproj -- snapshot src \\
   --git-history artifacts/dokimos/git-history.txt \\
   --repository "$GITHUB_REPOSITORY" --revision "$GITHUB_SHA" --ref "$GITHUB_REF_NAME" \\

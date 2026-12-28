@@ -217,6 +217,27 @@
       "if": {
         "properties": {
           "schemaVersion": {
+            "const": "1.0.0"
+          }
+        },
+        "required": [
+          "schemaVersion"
+        ]
+      },
+      "then": {
+        "properties": {
+          "thresholds": false,
+          "regressions": false,
+          "introducedFindings": false,
+          "requiredEvidence": false,
+          "suppressions": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
             "const": "1.2.0"
           }
         },

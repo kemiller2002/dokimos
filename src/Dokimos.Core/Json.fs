@@ -102,6 +102,16 @@ module Json =
                     decoder value |> Result.map Some |> Result.mapError (fun e -> $"{name}: {e}")
                 | _ -> Ok None
 
+    /// Refuses a member the contract does not name, so a misspelled one is an
+    /// error, never dropped.
+    let onlyFields (known: string list) : Decoder<unit> =
+        fun element ->
+            if element.ValueKind <> JsonValueKind.Object then Error $"expected object, found {element.ValueKind}"
+            else
+                match element.EnumerateObject() |> Seq.map _.Name |> Seq.tryFind (fun name -> not (List.contains name known)) with
+                | Some unknown -> Error $"""unknown member '{unknown}' (expected one of: {String.concat ", " known})"""
+                | None -> Ok()
+
     let fieldOr name fallback decoder = optionalField name decoder |> map (Option.defaultValue fallback)
 
     let oneOf (cases: (string * 'a) list) : Decoder<'a> =

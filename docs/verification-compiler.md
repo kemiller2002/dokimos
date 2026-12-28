@@ -11,7 +11,7 @@ The application-specific test bodies are written after kickoff (by agents). Doki
 | `compile --indy-execution-plan F --indy-verification-plan F [--out F]` | the frozen Indy Init plan, read as it is | `dokimos.verification-obligations/1` | 0; 4 with `dokimos.verification-refusals/1` when an obligation has no requirement, criterion or bound identity |
 | `compile --obligations F` | an obligation set | the set, validated | as above |
 | `scaffold --obligations F [--root .] [--first REQ,...] [--write true] [--append true] [--import M] [--work F]` | the obligation set and the source tree | `dokimos.verification-work/1`: ranked work packages and `unmapped` identities; with `--write true`, skeleton files | 0 |
-| `coverage --obligations F [--root .] [--results MANIFEST] [--candidate SHA] [--probes F]... [--scope REQ,...] [--require-verified true] [--out F]` | the set, the tree, `dokimos.verification-results/1`, and `dokimos.fault-probe-results/1` | `dokimos.verification-coverage/1` | 0; with `--require-verified true`, 4 unless every in-scope obligation is verified |
+| `coverage --obligations F [--root .] [--results MANIFEST] [--candidate SHA] [--probes F]... [--scope REQ,...] [--require-verified true] [--out F]` | the set, the tree, `dokimos.verification-results/1`, and `dokimos.fault-probe-results/1` | `dokimos.verification-coverage/1` | 0; with `--require-verified true`, 4 unless every in-scope obligation is verified, and 3 when the plan has no obligations |
 | `probe --spec F --sha SHA [--root .] [--timeout-seconds N] [--out F]` | `dokimos.fault-probes/1` | `dokimos.fault-probe-results/1` | 0 when every fault is detected, 4 otherwise |
 
 ## Identities
@@ -31,7 +31,7 @@ Identity statuses:
 | `generated` | Valid, but its suite has no result at the candidate. |
 | `not-executed` | The suite ran at the candidate, but this identity has no result. |
 | `passed` / `failed` | The result at the candidate. A flaky or retried test counts as failed. |
-| `blocked` | Record evidence, or results that exist only for another SHA. |
+| `blocked` | Record evidence, or results that were all rejected: recorded for another SHA, or the tree has tracked changes. |
 
 Obligation statuses, by precedence: `failed` > `invalid` > `not-generated` > `blocked` > `not-run`; `verified` only when every bound identity passed.
 
@@ -41,6 +41,12 @@ Quality is reported separately:
 - A probe that **survived** withdraws `verified` and makes the obligation `invalid`.
 
 Results are admitted only when `sourceSha` equals the candidate. No result is carried forward from another SHA. Without `--candidate`, the candidate is the commit `--root` is checked out at when it is inside a Git work tree (the tree that was scanned), so a manifest cannot name its own candidate for a tree at another commit; outside Git the manifest's `candidate` is used.
+
+A tree whose tracked files differ from `HEAD` is not the commit the results ran on, so every run is rejected and nothing is verified, with or without `--candidate`. `rejectedRuns` names the changed files. Commit or restore them, then run the tests again. Untracked files do not count, and a root outside Git is not checked. A repository Git cannot read exits 3.
+
+`--candidate` is taken as given. It is not compared with `HEAD`, so results for an older commit can verify a tree at a newer one. Leave it out when `--root` is the tree you are judging.
+
+`--scope` names are comma-separated and trimmed. A name the plan does not have, a scope that names nothing, or a `--require-verified` value other than `true` or `false` exits 2 before any report or matrix is written.
 
 ## Scheduling
 

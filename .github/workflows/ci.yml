@@ -58,6 +58,8 @@ jobs:
         run: tests/actions/install-with-source-mapping.sh
       - name: Quality-gate revision binding
         run: tests/actions/gate-revision.sh
+      - name: Quality gate evidence regression test
+        run: tests/actions/gate-evidence.sh
 
   build-test-gate:
     needs: debounce
@@ -102,6 +104,7 @@ jobs:
           policy: config/dokimos-policy.json
           build-log: artifacts/dokimos/build.log
           test-results: artifacts/dokimos/test-results
+          test-outcome: ${{ steps.test.outcome }}
           initial-baseline: baselines/accepted-snapshot.json
           persist: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') && 'true' || 'auto' }}
           accept-baseline: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.accept-baseline) && 'true' || 'false' }}

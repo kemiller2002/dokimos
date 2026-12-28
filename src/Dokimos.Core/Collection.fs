@@ -36,19 +36,41 @@ module Collectors =
                  CanonicalMetric.available "build.compiler-warnings" repo "count" warnings Capabilities.DotnetBuild ]
         | _ -> Error { Code = "build-summary-missing"; Message = "The build log has no MSBuild 'Warning(s)'/'Error(s)' summary." }
 
+    let private failure code message : Failure = { Code = code; Message = message }
+
+    let private attribute name (element: XElement) =
+        element.Attribute(XName.Get name) |> Option.ofObj |> Option.map _.Value
+
+    let private parseCount (text: string) =
+        match Int32.TryParse text with
+        | true, value -> Some value
+        | _ -> None
+
+    /// Run outcomes that say the run itself failed, whatever its counts say.
+    let private failedRunOutcomes = [ "Failed"; "Error"; "Aborted"; "Timeout"; "PassedButRunAborted"; "Disconnected"; "InProgress" ]
+
+    /// Total, executed, passed and failed. Those four counts are required;
+    /// error, timeout and aborted are optional. A failed run that names no
+    /// failed test (a crashed test host) measured nothing.
     let private trxCounters (xml: string) =
         try
             let doc = XDocument.Parse xml
-            let counters = doc.Descendants() |> Seq.tryFind (fun e -> e.Name.LocalName = "Counters")
-            match counters with
-            | None -> Error "trx-counters-missing"
-            | Some element ->
-                let attr name =
-                    match element.Attribute(XName.Get name) with
-                    | null -> 0
-                    | a -> int a.Value
-                Ok(attr "total", attr "executed", attr "passed", attr "failed" + attr "error" + attr "timeout" + attr "aborted")
-        with :? System.Xml.XmlException -> Error "trx-malformed"
+            let named name = doc.Descendants() |> Seq.tryFind (fun e -> e.Name.LocalName = name)
+            let required name = named "Counters" |> Option.bind (attribute name) |> Option.bind parseCount
+            let optional name =
+                match named "Counters" |> Option.bind (attribute name) with
+                | None -> Some 0
+                | Some text -> parseCount text
+            let runFailed =
+                named "ResultSummary" |> Option.bind (attribute "outcome") |> Option.exists (fun o -> List.contains o failedRunOutcomes)
+            match required "total", required "executed", required "passed", [ required "failed"; optional "error"; optional "timeout"; optional "aborted" ] with
+            | Some total, Some executed, Some passed, failures when failures |> List.forall _.IsSome ->
+                let failed = failures |> List.sumBy (Option.defaultValue 0)
+                if runFailed && failed = 0 then
+                    Error(failure "trx-run-failed" "A test run failed without reporting a failed test; its results are incomplete.")
+                else Ok(total, executed, passed, failed)
+            | _ -> Error(failure "trx-counters-missing" "A TRX result file has no usable total, executed, passed and failed counts.")
+        with :? System.Xml.XmlException -> Error(failure "trx-malformed" "A TRX result file could not be read.")
 
     let testResults (trxFiles: string list) =
         match trxFiles with
@@ -56,7 +78,7 @@ module Collectors =
         | files ->
             let parsed = files |> List.map trxCounters
             match parsed |> List.tryPick (function Error e -> Some e | Ok _ -> None) with
-            | Some code -> Error { Code = code; Message = "A TRX result file could not be read." }
+            | Some failure -> Error failure
             | None ->
                 let values = parsed |> List.choose (function Ok v -> Some v | Error _ -> None)
                 let total = values |> List.sumBy (fun (t, _, _, _) -> t)

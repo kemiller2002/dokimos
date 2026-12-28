@@ -77,3 +77,4 @@
 | WI-0043 | Dokimos init workflow template: workflow-level per-ref concurrency and quality job timeout (Conditor CIP-002/CIP-005); release 0.13.0 | complete |  | medium |
 | WI-0044 | Pin workflow actions to commits | complete |  | medium |
 | WI-0045 | Name Tutela as the owner of security authority | complete |  | low |
+| WI-0046 | Fix seven gates and reports that passed on missing or stale evidence | ready |  | medium |

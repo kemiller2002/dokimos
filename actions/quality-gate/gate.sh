@@ -59,7 +59,11 @@ if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
   git fetch --unshallow --quiet origin || echo "::warning title=Dokimos::Could not unshallow; temporal evidence reflects fetched history only."
 fi
 read -r -a sources <<< "${DOKIMOS_SOURCE:-src}"
-git log --numstat --find-renames --format='commit %H %aI' -- "${sources[@]}" > "$out/git-history.txt" \
+# -z keeps paths unquoted and renames readable. The CLI is pinned separately from
+# this action, so an earlier one that cannot read -z still gets the line format.
+nul=()
+dok capabilities 2>/dev/null | grep "git log -z" > /dev/null && nul=(-z)
+git log ${nul[@]+"${nul[@]}"} --numstat --find-renames --format='commit %H %aI' -- "${sources[@]}" > "$out/git-history.txt" \
   || { echo "::warning title=Dokimos::git log failed; temporal evidence will be unavailable."; rm -f "$out/git-history.txt"; }
 
 # --- Snapshot -----------------------------------------------------------------
@@ -71,11 +75,24 @@ args=(snapshot "${sources[@]}" --repository "$repo" --revision "$sha" --ref "$re
 dok "${args[@]}" > "$out/snapshot.json" 2> "$out/snapshot.stderr.json" || stage_failed snapshot $?
 snapshot_id=$(sed -n 's/^  "SnapshotId": "\(.*\)",$/\1/p' "$out/snapshot.json" | head -1)
 
+# A crashed test host can leave no TRX file, or one that names no failed test.
+if [ "${DOKIMOS_TEST_OUTCOME:-}" = "failure" ] \
+  && ! grep -A6 '"MetricId": "tests.failed"' "$out/snapshot.json" | grep '"Value": [1-9]' > /dev/null; then
+  echo '{"Code": "test-run-failed", "Message": "The test step failed, but no failed test was reported."}' > "$out/test-results.stderr.json"
+  stage_failed test-results 3
+fi
+
 # --- Evidence store (dedicated branch, never the product branch) -------------
 rm -rf "$store"
 git worktree prune
-if git fetch --quiet origin "refs/heads/${branch}:refs/remotes/origin/${branch}" 2>/dev/null; then
+git ls-remote --exit-code origin "refs/heads/${branch}" > /dev/null 2> "$out/store-fetch.stderr.json"
+remote_code=$?
+if [ "$remote_code" = "0" ]; then
+  git fetch --quiet origin "+refs/heads/${branch}:refs/remotes/origin/${branch}" 2> "$out/store-fetch.stderr.json" || stage_failed store-fetch 3
   git worktree add --quiet --detach "$store" "origin/${branch}" || stage_failed store-checkout $?
+elif [ "$remote_code" != "2" ]; then
+  # Only 2 means the branch does not exist; anything else leaves that unknown.
+  stage_failed store-fetch 3
 else
   git worktree add --quiet --detach "$store" || stage_failed store-checkout $?
   git -C "$store" checkout --quiet --orphan "$branch"
@@ -88,6 +105,9 @@ dok store init --store "$store" > /dev/null 2> "$out/store.stderr.json" || stage
 baseline="$out/baseline.json"
 if dok store baseline --store "$store" > "$baseline" 2> "$out/baseline.stderr.json"; then
   baseline_source="evidence-store:${branch}"
+elif ! grep -q '"Code": "baseline-not-accepted"' "$out/baseline.stderr.json"; then
+  # A damaged store is not a store without a baseline.
+  stage_failed baseline 3
 elif [ -n "${DOKIMOS_INITIAL_BASELINE:-}" ] && [ -f "$DOKIMOS_INITIAL_BASELINE" ]; then
   cp "$DOKIMOS_INITIAL_BASELINE" "$baseline"
   baseline_source="initial-baseline:${DOKIMOS_INITIAL_BASELINE}"
@@ -125,7 +145,7 @@ if [ "$persist" = "true" ]; then
     dok store accept-baseline --store "$store" --snapshot-id "$snapshot_id" --actor "${GITHUB_ACTOR:-unknown}" \
       --reason "${DOKIMOS_BASELINE_REASON:-accepted via workflow run ${GITHUB_RUN_ID:-}}" > "$out/store-accept.json" 2> "$out/store-accept.stderr.json" || stage_failed store-accept $?
   fi
-  git -C "$store" add -A
+  git -C "$store" add -A -- . ':(exclude)*.tmp'  # temporary files of an interrupted write
   if ! git -C "$store" diff --cached --quiet; then
     git -C "$store" -c user.name="dokimos-evidence" -c user.email="dokimos-evidence@users.noreply.github.com" \
       commit --quiet -m "Dokimos evidence for ${repo}@${sha}" -m "Snapshot: ${snapshot_id}" -m "Run: ${GITHUB_SERVER_URL:-}/${repo}/actions/runs/${GITHUB_RUN_ID:-}"

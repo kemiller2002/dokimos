@@ -54,6 +54,19 @@ module EvidenceStoreTests =
         Assert.Equal(2, Directory.GetFiles(Path.Combine(root, "snapshots")).Length)
 
     [<Fact>]
+    let ``of concurrent writers under one identity exactly one stores, and it is never replaced`` () =
+        let _, store = freshStore ()
+        let s = snap "a" "let x = 1"
+        for round in 1 .. 100 do
+            let candidates =
+                [| for writer in 1 .. 8 ->
+                       { s with SchemaVersion = "1.0.0"; Producer = None; Performance = None; SnapshotId = $"o/r:{round}"; Revision = string writer } |]
+            let outcomes = candidates |> Array.Parallel.map store.Put
+            let stored = Array.zip candidates outcomes |> Array.filter (snd >> (=) (Ok Stored)) |> Array.map fst
+            Assert.Single stored |> ignore
+            Assert.Equal(Ok(Some stored[0]), store.TryGet stored[0].SnapshotId)
+
+    [<Fact>]
     let ``a claimed identity that does not match the content is rejected`` () =
         let _, store = freshStore ()
         let s = snap "a" "let x = 1"
